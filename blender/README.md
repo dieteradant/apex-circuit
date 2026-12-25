@@ -7,6 +7,7 @@ Everything here is script; no model was drawn by hand or downloaded.
 | `hero4` | The two race cars (`ostra`, `coupe`), fourth version. `hero4/REVIEW-round3.txt` lists the faults it has to cure. |
 | `fleet` | Road car kit: one file of numbers per car. Start with [fleet/HOWTO.md](fleet/HOWTO.md). |
 | `fleet/design` | Drawings, sizes and starting numbers for all 74 cars. `PLAN.txt` is the order to build them in. |
+| `models` | The full-size models, before packing: near, middle and far version of the two race cars (`race-cars`) and the hatchback (`hatchback`). |
 | `machine` | Scripts for the machine that renders. |
 
 What comes next is in [ROADMAP.md](https://github.com/dieteradant/apex-circuit/blob/main/ROADMAP.md).
@@ -28,6 +29,8 @@ The paths were made general when the project was published. The scripts have not
 ## Race cars
 
 `hero4/all.sh ostra+coupe` builds both cars, tests the meshes, bakes the sheets and packs them. The packer `scripts/packHero.ts` writes `public/cars/<kind>.glb` and its three sheets.
+
+To pack again without building: put the files of `models/race-cars` and the sheets `public/cars/*_mask.webp`, `*_normal.webp` and `*_surface.webp` in one new folder and run `node_modules/.bin/tsx scripts/packHero.ts <that folder> ostra coupe`. This was tried and gives exactly the files in `public/cars`.
 
 ## Road cars
 
