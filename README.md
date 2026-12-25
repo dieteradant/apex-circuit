@@ -2,6 +2,10 @@
 
 A sim-style "collect, tune and race" car game for desktop browsers. TypeScript, Three.js, Vite. Tracks, textures, sounds and most car bodies are generated in code; the only assets are the modelled car bodies in `public/cars`.
 
+![Race at noon](docs/race-day.jpg)
+
+The game is playable and still being worked on. [ROADMAP.md](ROADMAP.md) says what is done and what comes next. Two branches hold unfinished work: `blender-cars` (car bodies made in Blender by script, and the scripts) and `trackside-people` (spectators, marshals and pit crew).
+
 ## Run it
 
 ```bash
@@ -48,8 +52,21 @@ Physics, track, AI, race rules and saving never import the renderer, so the test
 
 **After changing pit stops, tyre wear or the pit lane:** run `scripts/pits.sh`, which calls whole fields in for tyres on all 16 layouts. Rivals decide when to stop in `src/ai/strategy.ts`; how fast an event eats tyres is its `wear` in `src/data/career.ts`.
 
+**After changing anything near the driving:** run `node_modules/.bin/tsx scripts/solo.ts`. It drives single cars on every track and prints one checksum; the expected one is in [ROADMAP.md](ROADMAP.md).
+
 **After changing physics:** rerun `scripts/licences.ts`, which measures the 20 medal times with the game's own AI, and `scripts/fleet.ts`, which laps every car.
 
 ## Development pages
 
 With the dev server running: `/dev/cars.html` (every body), `/dev/tracks.html` (every map), and `/dev/race.html?ai&n=11&t=redstone` (a race without the menus).
+
+## Pictures of the unfinished branches
+
+| | |
+|---|---|
+| ![Race car from the front](docs/blender-car-front.jpg) `blender-cars`: race car in the game | ![Race car from behind](docs/blender-car-chase.jpg) `blender-cars`: the second car, chase view |
+| ![Hatchback](docs/blender-hatchback.jpg) `blender-cars`: hatchback, Blender picture | ![Start line](docs/people-start.jpg) `trackside-people`: start line |
+
+## Licence
+
+No licence has been chosen yet, so all rights are reserved for now. The npm packages keep their own licences.
