@@ -1,3 +1,6 @@
+import type { Pose } from '../../race/replay';
+import type { Entrant } from '../../race/session';
+import type { CarModel } from '../carModel';
 import * as THREE from 'three';
 import { clamp, lerp, Rng, wrap } from '../../core/math';
 import type { TimeOfDay, Weather } from '../../data/types';
@@ -30,7 +33,7 @@ class Nearby extends THREE.Object3D {
 
 /** What every part of the scenery needs to know about the circuit: the land, clearances and helpers to lay things along the lap. */
 export class Stage {
-  readonly group = new THREE.Group(); private near = new Nearby(); readonly disposables: { dispose(): void }[] = []; readonly updates: ((dt: number, cam: THREE.Vector3) => void)[] = []; /** Lamps and signs whose light the wet road throws back, see Streaks. */ lamps: FixedLamps | null = null;
+  readonly group = new THREE.Group(); private near = new Nearby(); readonly disposables: { dispose(): void }[] = []; readonly updates: ((dt: number, cam: THREE.Vector3) => void)[] = []; /** Lamps and signs whose light the wet road throws back, see Streaks. */ lamps: FixedLamps | null = null; /** Moves the mechanics to cars that stop in the pits, see structuresCrew. */ stops: ((dt: number, cars: CarModel[], poses: Pose[], who: Entrant[]) => void) | null = null;
   /** Filled in by ground.ts before anything else is placed. near = metres outside the barrier line. */
   grid!: { n: number; x0: number; z0: number; cell: number; y: Float32Array; near: Float32Array };
   /** Height of the drawn ground beside the road at sample i, d metres from the centre; null beyond the strip along the road. Filled in by ground.ts. */

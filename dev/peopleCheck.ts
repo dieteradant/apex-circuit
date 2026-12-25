@@ -1,0 +1,17 @@
+import { DoubleSide, Mesh, Raycaster, Vector3, type InstancedMesh, type Material, type Object3D } from 'three';
+import type { Crowd } from '../src/render/scene/structuresPeople';
+
+/** Does everybody stand on something, outside of walls and rails, and clear of his neighbour? Says who does not. dev/race.html?check=<at most so many people> */
+export function checkPeople(scene: Object3D, most: number) {
+  scene.updateMatrixWorld(true); const crowd: Crowd[] = [], solid: Mesh[] = [], all: { x: number; y: number; z: number; name: string }[] = [];
+  scene.traverse((o) => { const m = o as Mesh, i = o as InstancedMesh; if (!m.isMesh) return; if ((o as Crowd).who) { crowd.push(o as Crowd); return; } if (m.geometry.getAttribute('iWho')) { const c = crowd[0]; for (let k = 0; k < i.count; k++) { const e = i.instanceMatrix.array, q = k * 16; all.push({ x: e[q + 12], y: e[q + 13], z: e[q + 14], name: String(Math.floor(m.geometry.getAttribute('iWho').getX(k) + 0.5)) }); } void c; return; } if (i.isInstancedMesh || o.userData.moving || (m.material as Material).transparent || !m.geometry.index) return; solid.push(m); });
+  const near: string[] = [], C = crowd[0]; if (!C) return 'nobody'; const list = C.c.far.list; for (let a = 0; a < all.length; a++) for (let b = a + 1; b < all.length; b++) { const p = all[a], q = all[b]; if (Math.abs(p.y - q.y) < 1 && Math.abs(p.x - q.x) < 0.36 && Math.abs(p.z - q.z) < 0.36) { const d = Math.hypot(p.x - q.x, p.z - q.z); if (d < 0.36) near.push(`${list[+p.name].name}+${list[+q.name].name} ${d.toFixed(2)}`); } }
+  for (const m of solid) { for (const k of ([] as Material[]).concat(m.material)) k.side = DoubleSide; m.geometry.computeBoundingBox(); }
+  const ray = new Raycaster(), P = new Vector3(), D = new Vector3(), who = C.who.filter((w) => w.here === undefined), step = Math.max(1, Math.floor(who.length / most)), float: string[] = [], inside: string[] = []; let n = 0; const gaps: number[] = [];
+  for (let k = 0; k < who.length; k += step) {
+    const w = who[k], name = list[w.fig].name, at = `${name}@${w.x.toFixed(1)},${w.y.toFixed(1)},${w.z.toFixed(1)}`, close = solid.filter((m) => { const b = m.geometry.boundingBox!; return w.x > b.min.x - 1 + m.matrixWorld.elements[12] && w.x < b.max.x + 1 + m.matrixWorld.elements[12] && w.z > b.min.z - 1 + m.matrixWorld.elements[14] && w.z < b.max.z + 1 + m.matrixWorld.elements[14]; }); n++;
+    ray.near = 0; ray.far = 2; ray.set(P.set(w.x, w.y + 0.35, w.z), D.set(0, -1, 0)); const h = ray.intersectObjects(close, false)[0], gap = h ? h.distance - 0.35 : 9; gaps.push(gap); if (Math.abs(gap) > 0.07 && !name.startsWith('s')) float.push(`${at} ${gap.toFixed(2)}`);
+    for (const y of [0.75, 1.3]) for (let a = 0; a < 6; a++) { ray.far = 0.17; ray.set(P.set(w.x, w.y + y * w.size, w.z), D.set(Math.sin(a * 1.047), 0, Math.cos(a * 1.047))); if (name.startsWith('s') && y < 1) continue; const hit = ray.intersectObjects(close, false)[0]; if (hit) { const m = hit.object as Mesh; inside.push(`${at} h${y} ${a} ${(m.material as Material).type} ${(m.material as Material).customProgramCacheKey().slice(0, 24)} ${hit.point.toArray().map((v) => v.toFixed(1))}`); break; } }
+  }
+  gaps.sort((a, b) => a - b); return JSON.stringify({ people: all.length, shapes: who.length, looked: n, tooNear: near.length, near: near.slice(0, 6), gap50: gaps[n >> 1], gap5: gaps[Math.floor(n * 0.05)], gap95: gaps[Math.floor(n * 0.95)], float: float.length, floats: float.slice(0, 8), inside: inside.length, insides: inside.slice(0, 8) });
+}

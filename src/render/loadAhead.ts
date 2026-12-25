@@ -1,5 +1,7 @@
 import type { Scenery } from '../track/track';
 import { unpack } from './loadPack';
+import { fetchDriver } from './driverFile';
+import { fetchPeople } from './peopleFile';
 import type { Step } from './loadSteps';
 import { sheet, sheetAhead } from './scene/structuresSheet';
 import { kept } from './texgen';
@@ -20,7 +22,7 @@ function next(h: (typeof hands)[number]) { h.at = todo.shift() ?? null; if (h.at
 /** The printed sheet needs the page's own typeface, so it is drawn here, a few milliseconds at a time. */
 function sheetSteps() { const t = performance.now(); let more = true; while (more && performance.now() - t < 5) more = sheetAhead(); if (more) setTimeout(sheetSteps, 30); }
 export function drawAhead() {
-  setTimeout(sheetSteps, 500);
+  setTimeout(sheetSteps, 500); void fetchPeople(); void fetchDriver();
   if (hands.length || typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined') return; todo = [...PLAN];
   try {
     for (let i = Math.min(5, Math.max(2, (navigator.hardwareConcurrency || 4) - 1)); i--; ) {
@@ -32,6 +34,6 @@ export function drawAhead() {
 /** Resolves once everything drawn ahead for this landscape is there. It moves to the front of the queue; a worker that says nothing for four seconds is given up. */
 export async function drawn(at: Scenery) {
   const needed = (q: (typeof PLAN)[number] | null) => !!q && (!q[1] || q[1].includes(at)); todo = [...todo.filter(needed), ...todo.filter((q) => !needed(q))]; news = performance.now();
-  sheet();
+  sheet(); await Promise.race([Promise.all([fetchPeople(), fetchDriver()]), new Promise((r) => setTimeout(r, 4000))]);
   while (todo.some(needed) || hands.some((h) => needed(h.at))) { if (performance.now() - news > 4000) return stop(); await new Promise<void>((r) => { const t = setTimeout(r, 1000); asleep.push(() => { clearTimeout(t); r(); }); }); }
 }

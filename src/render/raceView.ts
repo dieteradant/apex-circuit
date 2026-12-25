@@ -76,6 +76,7 @@ export class RaceView {
     if (!this.q.post) { const d = density(this.q) * this.pacer.scale; if (Math.abs(this.r.getPixelRatio() - d) > 1e-3) this.r.setPixelRatio(d); } // low draws straight to the screen, so the screen itself gets coarser
     air.airMix.value[0].z += dt; air.airCloud.value[0].x += dt * 7; air.airCloud.value[0].y += dt * 3; this.trackScene.update(dt, this.eye); this.rain?.update(dt);
     this.models.forEach((m, i) => { const p = this.poses[i]; this.pose(m, p); m.setLights(this.lampsOn, p.brake); if (this.wheel[i]) this.wheel[i].rotation.z = -p.steer * 5; });
+    this.trackScene.stage.stops?.(dt, this.models, this.poses, this.session.cars);
     this.movers.forEach((v, i) => { v.old.copy(v.now); const r = this.models[i].root; r.updateMatrix(); v.now.copy(r.matrix); if (!v.old.elements[0] && !v.old.elements[2]) v.old.copy(v.now); });
     this.carFx.update(dt, this.poses, this.eye, wheelInfo);
     this.contact.update(); this.sky.update(air.airMix.value[0].z); if (this.lampsOn) this.headlights();

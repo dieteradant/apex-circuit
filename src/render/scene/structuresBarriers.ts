@@ -1,10 +1,11 @@
 import * as THREE from 'three';
 import { clamp, lerp, loopDelta, Rng, wrap } from '../../core/math';
+import type { Track } from '../../track/track';
 import { NO_METAL } from '../atmosphere';
 import { keep, surface, tileCells, tileFbm, tileNoise } from '../texgen';
-import { person } from './structuresCrowd';
+import { keepOff, person } from './structuresCrowd';
 import { flag } from './structuresFlags';
-import { beside, casts, F, fin, grime, Kit, kitMaterial, REACH, tint, unlit, vergeY, yard, type Finish, type Print } from './structuresKit';
+import { beside, casts, F, fin, grime, Kit, kitMaterial, occupy, REACH, tint, unlit, vergeY, yard, type Finish, type Print } from './structuresKit';
 import { AD, ADS_N, sheet, SIGN } from './structuresSheet';
 import type { Stage } from './stage';
 
@@ -185,6 +186,8 @@ export function tyreWalls(S: Stage) {
   }
 }
 
+/** Where marshals keep watch: sample of the lap and side of the road, always outside the bend. */
+export const posts = (t: Track) => { const n = Math.max(3, Math.round(t.length / 420)); return Array.from({ length: n }, (_, q) => { const i = Math.round(((q + 0.5) / n) * t.n); return { i, sg: (t.kappa[wrap(i, t.n)] > 0 ? -1 : 1) as 1 | -1 }; }); };
 /** Boards that count down to the braking point, bend markers, marshal posts, and cameras on scaffolds. */
 export function trackside(S: Stage) {
   const t = S.t, P = plan(S), Y = yard(S), rng = new Rng(t.def.id + 'side'), clear = (i: number, sg: number) => !(t.inPitRange(wrap(i, t.n)) && sg === t.pit.side);
@@ -193,10 +196,11 @@ export function trackside(S: Stage) {
     if (c.drop > 15 && !S.theme.cliff) [150, 100, 50].forEach((m, q) => { const i = c.turn - Math.round(m / t.ds); if (!clear(i, c.out)) return; const D = c.out > 0 ? P.L : P.R, up = D.fence[wrap(i, t.n)] ? 1.1 : 1.2, k = facing(i, c.out, D.off[wrap(i, t.n)] + 0.62); for (const x of [-0.36, 0.36]) k.box(0.06, up + 1.5, 0.05, x, -0.6, -0.06, F.galv); k.box(1, 1, 0.03, 0, up, 0, F.white, SIGN(q)); });
     if (S.theme.city || S.theme.cliff) for (let q = 0; q < 3; q++) { const i = c.apex - 6 + q * 6, D = c.out > 0 ? P.L : P.R; if (!clear(i, c.out)) continue; const p = beside(S, i, c.out, D.off[wrap(i, t.n)] + 0.5), k = Y.kit(p.x, p.y, p.z, p.yaw, 'small'); for (const x of [-0.6, 0.6]) k.box(0.07, 2.3, 0.06, x, -0.5, -0.06, F.galv); k.box(1.7, 0.85, 0.04, 0, 1.05, 0, F.white, SIGN(c.out > 0 ? 4 : 3)); }
   }
-  const posts = Math.max(3, Math.round(t.length / 420)); for (let q = 0; q < posts; q++) {
-    const i = Math.round(((q + 0.5) / posts) * t.n), j = wrap(i, t.n), sg = t.kappa[j] > 0 ? -1 : 1; if (!clear(i, sg) || S.theme.city) continue; const p = beside(S, i, sg, 2.6), D = sg > 0 ? P.L : P.R; if (D.off[j] || S.clearance(p.x, p.z) < 1.8 || Math.abs(p.y - t.heightAt(j, sg * (sg > 0 ? t.barL[j] : t.barR[j]))) > 1.2) continue;
-    const k = Y.kit(p.x, p.y, p.z, p.yaw, 'near'), or = F.orange; k.box(2.6, 1.7, 2, 0, -1.4, 0, F.concrete); for (const x of [-1.2, 1.2]) for (const z of [-0.9, 0.9]) k.box(0.07, 2.5, 0.07, x, 0.3, z, F.galv); k.box(2.8, 0.09, 2.3, 0, 2.75, 0, or); k.box(2.5, 1, 0.05, 0, 0.3, 0.92, F.white, SIGN(6)); k.box(2.5, 1.9, 0.05, 0, 0.6, -0.92, tint(F.white, 0x8f9499)); k.box(0.8, 0.8, 0.04, -0.8, 1.55, 0.95, F.white, SIGN(7)); k.bar([0.95, 0.3, 0.6], [0.95, 0.85, 0.6], 0.09, F.red, 7);
-    for (const x of [-0.7, 0.35]) person(S, { ...p, y: p.y + 0.3 }, x, 0, 0.35, 'stand', 0xb8480a, 0xb8480a); for (let r = 0; r < 3; r++) k.box(0.9, 0.06, 0.26, 1.75, -0.35 + r * 0.24, -0.3 - r * 0.02, F.galv); k.box(0.5, 0.45, 0.4, 0.9, 0.3, -0.55, tint(F.white, 0x3a4046)); flag(S, p.x + 1.32 * Math.cos(p.yaw), p.y + 0.3, p.z - 1.32 * Math.sin(p.yaw), 3.1, 0xd6a50c); // two on watch, their steps, box and flag
+  for (const { i, sg } of posts(t)) {
+    const j = wrap(i, t.n); if (!clear(i, sg) || S.theme.city) continue; const p = beside(S, i, sg, 2.6), D = sg > 0 ? P.L : P.R; if (D.off[j] || S.clearance(p.x, p.z) < 1.8 || Math.abs(p.y - t.heightAt(j, sg * (sg > 0 ? t.barL[j] : t.barR[j]))) > 1.2) continue;
+    p.y += 0.5; occupy(S, p.x, p.z, p.yaw, 3.6, 2.4); const k = Y.kit(p.x, p.y, p.z, p.yaw, 'near'), or = F.orange; k.box(2.6, 2.2, 2, 0, -1.9, 0, F.concrete); // high enough to see over the boards
+    for (const x of [-1.2, 1.2]) for (const z of [-0.9, 0.9]) k.box(0.07, 2.5, 0.07, x, 0.3, z, F.galv); k.box(2.8, 0.09, 2.3, 0, 2.75, 0, or); k.box(2.5, 1, 0.05, 0, 0.3, 0.92, F.white, SIGN(6)); k.box(2.5, 1.9, 0.05, 0, 0.6, -0.92, tint(F.white, 0x8f9499)); k.box(0.8, 0.8, 0.04, -0.8, 1.55, 0.95, F.white, SIGN(7)); k.bar([-1, 0.3, 0.6], [-1, 0.85, 0.6], 0.09, F.red, 7);
+    for (const x of [-0.12, 0.72]) person(S, { ...p, y: p.y + 0.3 }, x, 0, 0.35, 'marshal'); for (let r = 0; r < 4; r++) k.box(0.28, 0.05, 0.9, 2.35 - r * 0.27, -0.66 + r * 0.23, -0.3, F.galv); for (const z of [-0.73, 0.13]) k.bar([2.45, -0.72, z], [1.4, 0.2, z], 0.03, F.galv, 4); k.box(0.5, 0.45, 0.4, 0.9, 0.3, -0.55, tint(F.white, 0x3a4046)); flag(S, p.x + 1.32 * Math.cos(p.yaw), p.y + 0.3, p.z - 1.32 * Math.sin(p.yaw), 3.1, 0xd6a50c); // two on watch, their steps, box and flag
     const l = facing(i - 3, sg, 0.75, 'small'); l.box(0.09, 2.6, 0.07, 0, -0.5, -0.08, F.galv); l.box(0.95, 0.75, 0.09, 0, 1.7, 0, F.dark); l.box(1.01, 0.03, 0.24, 0, 2.45, 0.08, F.dark); l.panel(0.83, 0.63, 0, 1.76, 0.05, fin(0x0b100e, 0.3, 0, { dirt: 0.3 })); for (let r = 0; r < 12; r++) l.panel(0.07, 0.07, ((r % 4) - 1.5) * 0.2, 1.84 + (r >> 2) * 0.2, 0.055, fin(0x1f9a58, 0.4, 0, { glow: S.time === 'night' ? 0.7 : 0.4, dirt: 0 })); // a panel of lamps, green while the road is clear
   }
   let towers = 0; for (const c of [...P.corners].sort((a, b) => b.drop - a.drop)) {
@@ -209,9 +213,9 @@ export function trackside(S: Stage) {
 
 /** Free-standing advert boards on posts behind a rail. */
 export function boards(S: Stage) {
-  const t = S.t, P = plan(S), Y = yard(S), rng = new Rng(t.def.id + 'ads'), night = S.time === 'night'; if (S.theme.barrier === 'concrete') return;
+  const t = S.t, P = plan(S), Y = yard(S), post = S.theme.city ? [] : posts(t), rng = new Rng(t.def.id + 'ads'), night = S.time === 'night'; if (S.theme.barrier === 'concrete') return;
   for (let k = 0; k < S.theme.ads; k++) {
     const i0 = Math.floor(((k + rng.next() * 0.6) / S.theme.ads) * t.n), sg = rng.next() < 0.5 ? 1 : -1, a = rng.int(0, ADS_N - 1), count = rng.int(2, 5), D = sg > 0 ? P.L : P.R;
-    for (let q = 0; q < count; q++) { const i = i0 + q * 5, j = wrap(i, t.n); if ((t.inPitRange(j) && sg === t.pit.side) || Math.abs(t.kappa[j]) > 0.012 || D.off[j] || D.off[wrap(i + 3, t.n)] || D.off[wrap(i - 3, t.n)]) break; const p = beside(S, i, sg, D.fence[j] ? 0.75 : 0.95); if (S.clearance(p.x, p.z) < 0.4) break; const y = t.heightAt(j, sg * (sg > 0 ? t.barL[j] : t.barR[j])), f = fin(0xffffff, 0.55, 0, { glow: night ? 0.25 : 0, dirt: 0.55 }), b = Y.kit(p.x, y, p.z, p.yaw, 'near'); b.box(9, 1.12, 0.05, 0, 0.95, 0, F.alu); b.panel(8.94, 1.08, 0, 0.97, 0.035, f, AD((a + q * 5) % ADS_N)); for (const x of [-4, -1.35, 1.35, 4]) { b.box(0.08, 2.9, 0.08, x, -0.9, -0.08, F.galv); b.bar([x, 1.6, -0.1], [x, -0.4, -1], 0.03, F.galv); } }
+    for (let q = 0; q < count; q++) { const i = i0 + q * 5, j = wrap(i, t.n); if (post.some((m) => m.sg === sg && Math.abs(loopDelta(m.i, i, t.n)) * t.ds < 6.5)) continue; if ((t.inPitRange(j) && sg === t.pit.side) || Math.abs(t.kappa[j]) > 0.012 || D.off[j] || D.off[wrap(i + 3, t.n)] || D.off[wrap(i - 3, t.n)]) break; const p = beside(S, i, sg, D.fence[j] ? 0.75 : 0.95); if (S.clearance(p.x, p.z) < 0.4) break; const y = t.heightAt(j, sg * (sg > 0 ? t.barL[j] : t.barR[j])), f = fin(0xffffff, 0.55, 0, { glow: night ? 0.25 : 0, dirt: 0.55 }), b = Y.kit(p.x, y, p.z, p.yaw, 'near'); keepOff(S, { ...p, y }, 9.4, -1.5, 0.4); b.box(9, 1.12, 0.05, 0, 0.95, 0, F.alu); b.panel(8.94, 1.08, 0, 0.97, 0.035, f, AD((a + q * 5) % ADS_N)); for (const x of [-4, -1.35, 1.35, 4]) { b.box(0.08, 2.9, 0.08, x, -0.9, -0.08, F.galv); b.bar([x, 1.6, -0.1], [x, -0.4, -1], 0.03, F.galv); } }
   }
 }

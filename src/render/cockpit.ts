@@ -7,6 +7,7 @@ import type { CockpitHook } from './carEffects';
 import type { CarModel } from './carModel';
 import { Instruments, sign, signSheet, type Sign } from './cockpitDials';
 import { handGeometry, sleeveGeometry, WRIST, WRIST_AXIS } from './cockpitHands';
+import { arms as modelledArms, driverFile } from './driverFile';
 import { cabinMaterials, cabinSun, Kit, outline, shell, type CabinStyle, type V3 } from './cockpitParts';
 import { steeringWheel, wheelSize } from './cockpitWheel';
 import { airLight, DROP_LOOK, DROPS, KEEP_ALPHA, OUT, readLight } from './effects';
@@ -149,7 +150,8 @@ export function buildCockpit(m: CarModel, car: CarSpec, halfW: number): { group:
   w.build(mats, rim, false, made);
 
   // ---- Hands on the rim, arms from there to the elbows. The hands go round with the wheel until the arms would cross, then slide
-  const arms = [1, -1].map((s) => { const turn = new THREE.Group(), side = new THREE.Group(), hand = new THREE.Mesh(handGeometry(), mats.glove), arm = new THREE.Mesh(sleeveGeometry(), mats.suit), ha = race ? 0 : 0.3, hx = race ? R * 0.98 : R * Math.cos(ha); side.scale.x = s; hand.position.set(hx, race ? 0.015 : R * Math.sin(ha), 0); hand.rotation.z = ha; hand.scale.setScalar(1.04); side.add(hand); turn.add(side); rim.parent!.parent!.add(turn); turn.rotation.y = Math.PI; cab.add(arm); return { turn, hand, arm, s }; });
+  const df = driverFile(), pair = df && modelledArms(df, { wheel: [0, WY, -WD], tilt, R, ha: race ? 0.06 : 0.17 }, (mats.suit as THREE.MeshStandardMaterial).color.clone(), race); if (pair) { cab.add(...pair.meshes); }
+  const arms = (pair ? [] : [1, -1]).map((s) => { const turn = new THREE.Group(), side = new THREE.Group(), hand = new THREE.Mesh(handGeometry(), mats.glove), arm = new THREE.Mesh(sleeveGeometry(), mats.suit), ha = race ? 0 : 0.3, hx = race ? R * 0.98 : R * Math.cos(ha); side.scale.x = s; hand.position.set(hx, race ? 0.015 : R * Math.sin(ha), 0); hand.rotation.z = ha; hand.scale.setScalar(1.04); side.add(hand); turn.add(side); rim.parent!.parent!.add(turn); turn.rotation.y = Math.PI; cab.add(arm); return { turn, hand, arm, s }; });
   k.build(mats, cab, false, made);
   // Never seen: casts the shadow of the roof, which keeps the sun out of the cabin
   if (!open) { const lid = new THREE.Mesh(new THREE.BoxGeometry(wi * 1.7, 0.02, 1.5), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false })); lid.position.set(xc, roofY + 0.09, 0.42); lid.castShadow = true; cab.add(lid); made.push(lid.geometry); glows.push(lid.material as THREE.Material); }
@@ -159,7 +161,7 @@ export function buildCockpit(m: CarModel, car: CarSpec, halfW: number): { group:
   const hook: CockpitHook = {
     update(dt, p) {
       if (!group.visible) return; ins.update(dt, p); for (const q of needles) { const want = clamp(q.read(p) / q.max, 0, 1.02); q.now += (want - q.now) * (dt > 0 ? 1 - Math.exp(-dt * 16) : 1); q.n.rotation.z = lerp(q.a0, q.a1, q.now); }
-      const a = clamp(wheel.rotation.z, -1.95, 1.95); group.updateWorldMatrix(true, false); for (const q of arms) { q.turn.rotation.z = a; q.turn.updateWorldMatrix(true, true); cab.updateWorldMatrix(true, false); A.copy(WRIST).applyMatrix4(q.hand.matrixWorld); cab.worldToLocal(A); B.set(q.s * 0.31, -0.6, 0.02); q.arm.position.copy(A); B.sub(A).normalize(); UP.copy(WRIST_AXIS); UP.transformDirection(q.hand.matrixWorld).transformDirection(cabinSun.inv.value.copy(cab.matrixWorld).invert()); q.arm.quaternion.setFromUnitVectors(Z, B.addScaledVector(UP, 2.4).normalize()); }
+      const a = clamp(wheel.rotation.z, -1.95, 1.95); pair?.set(a); group.updateWorldMatrix(true, false); for (const q of arms) { q.turn.rotation.z = a; q.turn.updateWorldMatrix(true, true); cab.updateWorldMatrix(true, false); A.copy(WRIST).applyMatrix4(q.hand.matrixWorld); cab.worldToLocal(A); B.set(q.s * 0.31, -0.6, 0.02); q.arm.position.copy(A); B.sub(A).normalize(); UP.copy(WRIST_AXIS); UP.transformDirection(q.hand.matrixWorld).transformDirection(cabinSun.inv.value.copy(cab.matrixWorld).invert()); q.arm.quaternion.setFromUnitVectors(Z, B.addScaledVector(UP, 2.4).normalize()); }
       if (wet()) { sweep.value += dt / 1.5; const t = sweep.value % 1, s = t < 0.22 ? t / 0.22 : t < 0.44 ? 1 - (t - 0.22) / 0.22 : 0; for (const q of wipers) q.rotation.z = -1.45 + 2.75 * s; } gm.uniforms.speed.value = Math.abs(p.speed);
     },
     before(r, scene, cam, busy) {
@@ -171,7 +173,7 @@ export function buildCockpit(m: CarModel, car: CarSpec, halfW: number): { group:
       const old = r.getRenderTarget(), auto = r.shadowMap.autoUpdate, clear = r.autoClear; r.shadowMap.autoUpdate = false; r.autoClear = true; m.root.visible = false; back.updateWorldMatrix(true, false); r.setRenderTarget(rt); r.render(scene, back); r.setRenderTarget(old); m.root.visible = true; for (const o of off) o.visible = true; for (const o of small) o.layers.mask = 1; for (const c of cars) c.lod.reach *= 4; r.shadowMap.autoUpdate = auto; r.autoClear = clear;
     },
   };
-  m.root.userData.cockpit = hook; const gone = m.dispose; m.dispose = () => { gone(); made.forEach((g) => g.dispose()); nose.group.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); }); signs.dispose(); [...Object.values(mats), ...glows, gm, seeing, ...doors.map((d) => d.material as THREE.Material)].forEach((q) => q.dispose()); ins.texture.dispose(); };
+  m.root.userData.cockpit = hook; const gone = m.dispose; m.dispose = () => { gone(); pair?.dispose(); made.forEach((g) => g.dispose()); nose.group.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); }); signs.dispose(); [...Object.values(mats), ...glows, gm, seeing, ...doors.map((d) => d.material as THREE.Material)].forEach((q) => q.dispose()); ins.texture.dispose(); };
   return { group, wheel };
 }
 const EDGE = 0.12, RED = new THREE.Color(0xd0230f), A = new THREE.Vector3(), B = new THREE.Vector3(), Z = new THREE.Vector3(0, 0, 1), UP = new THREE.Vector3();

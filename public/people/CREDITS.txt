@@ -1,0 +1,25 @@
+People in public/people (people.glb, driver.glb and their .webp pictures)
+
+Made for this game with Blender 5.3.1 by the scripts in scripts/people, from the parts below. Downloaded on 2026-12-25.
+None of the faces shows a real person: they are averages out of MakeHuman's own shape targets. No brand, logo or slogan of any source is used.
+
+PROGRAM
+MPFB 2.0.18 (MakeHuman Plugin For Blender), https://extensions.blender.org/add-ons/mpfb/ . Program code: GPL-3.0-or-later; it is not part of the game.
+  Its base mesh, targets, rigs and what is made with them: CC0 1.0, https://static.makehumancommunity.org/about/license.html
+
+PARTS, all CC0 1.0 (public domain, https://creativecommons.org/publicdomain/zero/1.0/) by the statement in each pack's packs/*.json.
+All from https://files.makehumancommunity.org/asset_packs/<pack>/<pack>_cc0.zip
+pack makehuman_system_assets, by the MakeHuman team:
+  clothes  male_casualsuit02 03 04 05 06, female_casualsuit01 02 (cut apart, prints replaced), shoes01 02 03 04 06, fedora01
+  hair     short01 short02 short03 short04 bob02 braid01 ponytail01, eyebrow001 002 003 007
+  skin     young, middle-aged and old skins (caucasian, african, asian), low-poly eyes
+pack hair01     toigo_inverted_bob, by MargaretToigo
+pack pants01    toigo_wool_pants, by MargaretToigo
+pack shoes01    toigo_ankle_boots_male, by MargaretToigo
+pack hats01     toigo_maga_hat, by MargaretToigo: only the bare shape of a baseball cap; its pictures and lettering are not used
+pack hats02     culturalibre_motorcycle_helmet, by culturalibre, after 'helmet' by kveidem (CC0): shape only
+pack suits02    donitz_monk_robe_hood, by Donitz: shape of the rain hood
+pack glasses01  spamrakuen_sagerfrogs_glasses_01 and 03, by spamrakuen after Sagerfrog (CC0); spamrakuen_tbm_glasses_frames_01, by spamrakuen after The Base Mesh (CC0)
+
+OWN WORK, no outside source
+Rain coats, knitwear, overalls of marshals, crew and driver, gloves, phone, cup, umbrella, flags, board, jack, wheel gun, wheel, ear defenders, belts, neck collar, all patterns and all colours.

@@ -9,7 +9,7 @@ import { plan } from './structuresBarriers';
 import { beside, casts, F, fin, type Finish, kitMaterial, Kit, occupy, tint, yard } from './structuresKit';
 import { CAST, GARAGE, GARAGE_N, RIBBED } from './structuresPrints';
 import { AD, BANNER, LIVERY, SCREEN, setBanner, SHUTTER, SIGN, TEAM, TEAMS_N } from './structuresSheet';
-import { person } from './structuresCrowd';
+import { person, type Pose } from './structuresCrowd';
 import { park } from './structuresCars';
 import { flag } from './structuresFlags';
 import type { Stage } from './stage';
@@ -84,12 +84,13 @@ export function pitBuilding(S: Stage) {
         // Outside: the boom that carries air and power over the car, a trolley of wheels, the timing stand
         const bx = -s * 1.9; e.bar([bx, H - 0.35, -0.3], [bx, H - 0.1, 3], 0.05, F.dark, 5); e.bar([bx, H + 0.55, 0.05], [bx, H - 0.1, 3], 0.012, F.steel, 3); e.box(0.3, 0.12, 0.5, bx, H - 0.24, 2.9, F.dark); e.bar([bx, H - 0.2, 2.9], [bx, 1.2, 3], 0.018, F.red, 4);
         if (rng.next() < 0.6) { const tx = s * 2.2; e.box(0.75, 0.06, 1.5, tx, 0.16, 0.95, F.dark); for (const q of [0.55, 1.3]) for (let r = 0; r < 3; r++) e.bar([tx, 0.24 + r * 0.31, q], [tx, 0.52 + r * 0.31, q], 0.33, r === 2 || rng.next() < 0.5 ? tint(F.rubber, col, { rough: 0.8 }) : F.rubber, 14); e.bar([tx, 0.2, 1.75], [tx, 1.1, 1.85], 0.02, F.alu, 4); }
-        if (rng.next() < 0.75) person(S, p, rng.range(-1.6, 1.6), 0.02, rng.range(-1.8, -0.9), 'stand', col, 0x1a1c20); if (rng.next() < 0.6) person(S, p, rng.range(-2, 2), 0.02, rng.range(0.3, 1.6), 'stand', col, 0x1a1c20); if (rng.next() < 0.35) person(S, p, rng.range(-2, 2), 0.02, rng.range(0.3, 1.6), 'stand', col, 0x1a1c20); }
+        const lane = (x: number, z: number) => { const c = Math.cos(p.yaw), s = Math.sin(p.yaw), j = p.j, dx = p.x + x * c + z * s - t.x[j], dz = p.z - x * s + z * c - t.z[j]; return t.heightAt(j, dx * t.lx[j] + dz * t.lz[j]) + t.slope[j] * (dx * t.tx[j] + dz * t.tz[j]) + 0.03 - p.y; }, out = (x0: number, x1: number, pose: Pose) => { const x = rng.range(x0, x1), z = rng.range(0.3, 1.6); person(S, p, x, lane(x, z), z, pose, col, 0x1a1c20, { ao: 0.8, lamp: night ? 0.25 : 0.05 }); };
+        if (rng.next() < 0.75) person(S, p, rng.range(-1.6, 1.6), 0.02, rng.range(-1.8, -0.9), 'mate', col, 0x1a1c20, { ao: 0.6, lamp: night ? 0.5 : 0.14 }); if (rng.next() < 0.6) out(-2, 0, rng.pick(['wheel', 'board', 'mate'] as const)); if (rng.next() < 0.45) out(0.3, 2, rng.pick(['mate', 'jack', 'stand'] as const)); }
     }
     if (big) { // lounge and balcony, flat roof on thin columns
       const y = H + 0.95, z = -1.5, c = Math.cos(p.yaw), s = Math.sin(p.yaw), P = (x: number, zz: number): [number, number] => [p.x + x * c + zz * s, p.z - x * s + zz * c], a = P(-w / 2, z), b = P(w / 2, z); walls.wall(a[0], a[1], b[0], b[1], p.y + y, p.y + top - 0.3, { wall: 0x3a3f44, bay: 1.6, floor: top - 0.3 - y + 0.01, win: [0.97, 0.94], shop: 0, lit: 1, kind: 4, seed: 40 + (g >> 2) }, g * w);
       k.box(w, 0.28, D + 2.6, 0, top - 0.3, -D / 2 + 1.2, fin(0xd4d4cf, 0.55)); k.box(w, 0.42, 0.08, 0, top - 0.38, 2, tint(F.white, col, { rough: 0.4 })); k.bar([-W / 2, H + 0.9, 1.1], [-W / 2, top - 0.3, 1.1], 0.07, F.alu, 7); k.bar([-w / 2, y + 1.05, 1.22], [w / 2, y + 1.05, 1.22], 0.03, F.alu, 5); for (let q = 0; q < 4; q++) k.box(0.035, 1.05, 0.035, -W / 2 + (q * W) / 4, y, 1.22, F.alu); for (const h of [0.25, 0.5, 0.75]) k.bar([-w / 2, y + h, 1.22], [w / 2, y + h, 1.22], 0.009, F.alu, 3);
-      if (night) for (const x of [-1.6, 1.6]) k.box(0.9, 0.05, 0.25, x, top - 0.36, 0.9, tube); if (rich) for (let q = 0; q < 2; q++) if (rng.next() < 0.6) person(S, p, rng.range(-2.8, 2.8), y, 0.8, rng.next() < 0.3 ? 'cheer' : 'stand');
+      if (night) for (const x of [-1.6, 1.6]) k.box(0.9, 0.05, 0.25, x, top - 0.36, 0.9, tube); if (rich) for (let q = 0; q < 2; q++) if (rng.next() < 0.6) person(S, p, rng.range(-2.8, 2.8), y, 0.86, rng.next() < 0.3 ? 'cheer' : 'rail', undefined, undefined, { ao: 0.85, lamp: night ? 0.2 : 0 });
       if (g % 4 === 1) { k.box(2.6, 1.3, 1.8, 0, top, -5, tint(F.galv, 0x9aa0a2)); k.bar([0.6, top + 1.3, -5], [0.6, top + 1.5, -5], 0.5, F.dark, 10); }
     } else k.box(w, 0.4, 0.08, 0, H + 0.62, 1.15, tint(F.white, col));
     // Paddock: transporters nose out, with awnings between
