@@ -1,0 +1,6 @@
+import { createHash } from 'node:crypto'; import { Session } from '../src/race/session'; import { Track } from '../src/track/track'; import { TRACKS } from '../src/data/tracks'; import { CARS } from '../src/data/cars'; import { TESTS } from '../src/data/licences'; import { carById } from '../src/data/cars'; import { trackById } from '../src/data/tracks';
+const h = createHash('sha1'); let n = 0; const b = new Float64Array(5);
+const go = (s: any, max: number) => { const e = s.cars[0]; while (!s.over && s.time < max) { s.step(); s.events.length = 0; const c = e.v.controls; b.set([c.steer, c.throttle, c.brake, e.v.pos.x, e.v.pos.z]); h.update(new Uint8Array(b.buffer)); n++; } };
+TRACKS.forEach((d, i) => [false, true].forEach((r, j) => go(new Session({ track: new Track(d, r), weather: j ? 'wet' : 'dry', laps: 1, mode: 'race', seed: 5, entrants: [{ name: 'a', car: CARS[(i * 9 + j * 4) % CARS.length], color: '#fff', level: 0.8 }] }), 200)));
+for (const t of TESTS) if (!t.stopZone) go(new Session({ track: new Track(trackById(t.track)), weather: t.weather ?? 'dry', laps: 1, mode: 'licence', segment: { from: t.from, to: t.to, speed: t.speed }, entrants: [{ name: 'AI', car: carById(t.car)!, color: '#fff', level: 1 }] } as any), 300);
+console.log(n, h.digest('hex'));
