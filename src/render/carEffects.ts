@@ -16,7 +16,7 @@ function lampSpots(m: CarModel) { const { head: h, tail: t } = m.root.userData.l
 
 /** Mouth of the outer tail pipe on the left, found by the soot inside it (see carBody). Cars without one get none lit, see `exhaust`. */
 function pipeMouth(root: THREE.Object3D, L: ReturnType<typeof lampSpots>) {
-  const at = [0, 0, 0]; let n = 0, side = 0; root.traverse((o) => {
+  if (root.userData.pipe) return root.userData.pipe as number[]; const at = [0, 0, 0]; let n = 0, side = 0; root.traverse((o) => {
     const g = (o as THREE.Mesh).geometry, p = g?.attributes.position, m = g?.attributes.aMat?.array, c = g?.attributes.aCol?.array; if (!p || !m || !c || n) return; const soot: number[] = []; for (let i = 0; i < p.count; i++) if (m[i * 4] === 230 && m[i * 4 + 1] === 51 && c[i * 4 + 3] === 51 && p.getZ(i) < 0) { soot.push(i); side = Math.max(side, p.getX(i)); }
     for (const i of soot) if (p.getX(i) > side - 0.08) { at[0] += p.getX(i); at[1] += p.getY(i); at[2] += p.getZ(i); n++; }
   }); return n ? [at[0] / n, at[1] / n, at[2] / n - 0.05] : [L.tx * 0.86, 0.27, L.tz - 0.05];

@@ -109,10 +109,10 @@ export const smearPicture = () => keep('wheel-smear', () => {
   const T = (d: Uint8Array<ArrayBuffer>) => { const t = new THREE.DataTexture(d, ALONG, H, THREE.RGBAFormat); t.wrapS = THREE.RepeatWrapping; t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; return t; }; return { col: T(col), nor: T(nor) };
 });
 /** Smeared spokes: a see-through disc lit by the mean of all the surfaces that pass by. */
-export function smearMaterial() {
+export function smearMaterial(own?: ReturnType<typeof smearPicture>) {
   const m = new THREE.MeshStandardMaterial({ roughness: 0.3, metalness: 0.7, transparent: true, depthWrite: false }); m.blending = THREE.CustomBlending; m.blendSrc = THREE.SrcAlphaFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor; m.blendSrcAlpha = THREE.ZeroFactor; m.blendDstAlpha = THREE.OneFactor;
   m.onBeforeCompile = (s) => {
-    const pic = smearPicture(); /* asked for only now: a car that stands still needs none, and by the first race a worker has drawn it */ s.uniforms.tSpin = { value: pic.col }; s.uniforms.tLean = { value: pic.nor };
+    const pic = own ?? smearPicture(); /* asked for only now: a car that stands still needs none, and by the first race a worker has drawn it */ s.uniforms.tSpin = { value: pic.col }; s.uniforms.tLean = { value: pic.nor };
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 chart; attribute vec4 aMat; varying vec2 vChart,vMat; varying vec3 vOut,vWay,vAxle;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvChart=chart; vMat=aMat.xy; vec2 q=normalize(position.yz+1e-6); vOut=normalMatrix*vec3(0.,q); vWay=normalMatrix*vec3(0.,-q.y,q.x); vAxle=normalMatrix*vec3(1.,0.,0.);');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tSpin,tLean; varying vec2 vChart,vMat; varying vec3 vOut,vWay,vAxle;').replace('#include <color_fragment>', 'vec4 spin=texture2D(tSpin,vChart),lean=texture2D(tLean,vChart); if(spin.a<.01) discard; diffuseColor=vec4(min(spin.rgb*spin.rgb*1.35,.9),spin.a); /* light thrown from spoke to spoke */')
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=min(max(vMat.x,.36)+lean.a,.85);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=vMat.y;').replace('#include <normal_fragment_maps>', '{ vec3 l=lean.xyz*2.-1.; normal=normalize(vOut*l.x*.6+vWay*l.y*.3+vAxle*max(l.z,.55)); } /* passing flanks even out: no mirror */');

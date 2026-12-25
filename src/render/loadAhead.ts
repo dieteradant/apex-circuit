@@ -1,4 +1,5 @@
 import type { Scenery } from '../track/track';
+import { fetchCars } from './carFile';
 import { unpack } from './loadPack';
 import type { Step } from './loadSteps';
 import { sheet, sheetAhead } from './scene/structuresSheet';
@@ -20,7 +21,7 @@ function next(h: (typeof hands)[number]) { h.at = todo.shift() ?? null; if (h.at
 /** The printed sheet needs the page's own typeface, so it is drawn here, a few milliseconds at a time. */
 function sheetSteps() { const t = performance.now(); let more = true; while (more && performance.now() - t < 5) more = sheetAhead(); if (more) setTimeout(sheetSteps, 30); }
 export function drawAhead() {
-  setTimeout(sheetSteps, 500);
+  setTimeout(sheetSteps, 500); fetchCars();
   if (hands.length || typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined') return; todo = [...PLAN];
   try {
     for (let i = Math.min(5, Math.max(2, (navigator.hardwareConcurrency || 4) - 1)); i--; ) {

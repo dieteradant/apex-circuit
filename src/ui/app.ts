@@ -6,6 +6,7 @@ import { carById } from '../data/cars';
 import { trackName } from '../data/career';
 import { trackById } from '../data/tracks';
 import type { CarSpec, TimeOfDay, Weather } from '../data/types';
+import { carsReady } from '../render/carFile';
 import { drawAhead, drawn } from '../render/loadAhead';
 import { density, QUALITY } from '../render/quality';
 import { Showroom } from '../render/showroom';
@@ -74,7 +75,7 @@ export class App {
     if (this.busy) return; this.busy = true; this.remember(); (document.activeElement as HTMLElement)?.blur(); const cover = h('div.loading', null, trackMap(req.trackKey, 200, '#ffffff', 5), h('h2', null, trackName(req.trackKey)), h('p', null, `${WEATHER_NAME[req.weather]}, ${TIME_NAME[req.time].toLowerCase()}`)); this.ui.append(cover);
     const paint = () => new Promise<void>((r) => { const t = setTimeout(r, 120); requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(t); r(); })); }); await paint();
     try {
-      this.drop(); if (this.shell) this.shell.hidden = true; this.room.show(null); this.focus.clear(); const track = this.track(req.trackKey), s = this.p.settings; await drawn(track.def.scenery);
+      this.drop(); if (this.shell) this.shell.hidden = true; this.room.show(null); this.focus.clear(); const track = this.track(req.trackKey), s = this.p.settings; await Promise.all([drawn(track.def.scenery), carsReady(req.entrants.map((e) => e.car))]);
       const leave = () => { this.drop(); this.r.setScissorTest(false); if (this.shell) this.shell.hidden = false; this.r.toneMapping = ACESFilmicToneMapping; this.draw(true); };
       const host: RaceHost = { r: this.r, input: this.input, focus: this.focus, sound: this.sound, ui: this.ui, quality: QUALITY[s.quality], mph: s.units === 'mph', line: s.line, view: s.view, size: this.size, onView: (v) => { s.view = v; this.persist(); }, results: (res, screen) => done(res, leave, screen), quit: () => { leave(); left?.(); }, retry: () => void this.play(req, done, left), settings: () => this.quickSettings(), onGhost: (g) => this.keepGhost(req.trackKey, req.weather, g) };
       this.race = new RaceScreen({ ...req, track }, host); this.race.view.prepare(new PerspectiveCamera()); this.holdPrograms(); await paint();

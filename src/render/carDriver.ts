@@ -5,14 +5,16 @@ import type { Built } from './carBody';
 import { join, Mesh } from './carMesh';
 import type { V3 } from './carShape';
 
+/** Middle of the head (sx, hy, zs) and of the steering wheel (sx, wy, wz). */
+export interface Seat { sx: number; hy: number; zs: number; wz: number; wy: number; race: boolean; open: boolean }
 /** Where the driver sits: middle of the head, and of the steering wheel. The same sums as for the seat in carBody. */
 function place({ surface: S }: Built) {
   const [c0, c1, c2] = S.sh.cabin, race = S.race, yb = S.Y(0, S.z(c0)), zd = S.z(c0) - 0.12, zs = S.proto ? S.z(lerp(c0, c1, 0.95)) - 0.14 : S.open ? S.z(lerp(c1, c2, 0.6)) + 0.12 : Math.min(S.z(lerp(c1, c2, race ? 0.36 : 0.22)), S.z(c1) - 0.18), top = S.open ? S.H + 0.05 : S.roofY(0.36, zs) - 0.055, hy = Math.min(lerp(yb, S.H, 0.6) + 0.03, top - 0.135);
   return { sx: S.proto ? 0 : S.W * 0.4, hy, zs, wz: Math.min(zd - 0.3, zs + 0.56), wy: Math.min(yb - 0.02, hy - 0.26) };
 }
 /** A driver at the wheel: full-face helmet with a visor, collar, shoulders, arms bent at the elbow, gloves on the rim. */
-function figure(car: CarSpec, b: Built, fine: boolean) {
-  const { sx, hy, zs, wz, wy } = place(b), S = b.surface, race = S.race, h = [...car.id].reduce((a, c) => (a * 33 + c.charCodeAt(0)) | 0, 5) >>> 0, ao = S.open ? 0.9 : 0.85, m = new Mesh(), n = fine ? 28 : 12, at = (x: number, y: number, z: number): V3 => [sx + x, hy + y, zs + z];
+export function figure(car: CarSpec, { sx, hy, zs, wz, wy, race, open }: Seat, fine: boolean) {
+  const h = [...car.id].reduce((a, c) => (a * 33 + c.charCodeAt(0)) | 0, 5) >>> 0, ao = open ? 0.9 : 0.85, m = new Mesh(), n = fine ? 28 : 12, at = (x: number, y: number, z: number): V3 => [sx + x, hy + y, zs + z];
   const suit = (race ? [0x9c2228, 0x23457e, 0xb9b7ae, 0x1b1d21] : [0x24272c, 0x2c3743, 0x4b2529, 0x353d37])[h % 4], [shell, band] = [[0xd9d8d2, 0xa81c22], [0x9c1a20, 0xd9d8d2], [0xc9a12c, 0x17191c], [0x23457e, 0xd9d8d2], [0x1b1d21, 0xc9742c], [0xd9d8d2, 0x23457e]][(h >>> 3) % 6];
   // ---- Helmet: up 0 at the neck, 1 at the crown. The chin guard juts out, the back of the neck runs down lower than the chin
   const skull = (a: number, t: number, out = 0): V3 => { const e = lerp(-0.92, Math.PI / 2, t), c = Math.max(Math.cos(e), 0) ** 0.92, f = Math.cos(a), jaw = smoothstep(0.1, 1, f) * smoothstep(0.42, 0.16, t), r = 1 + out; return at(Math.sin(a) * c * 0.128 * r * (1 - 0.06 * jaw), Math.sin(e) * 0.139 * r + 0.004 - 0.012 * smoothstep(0.2, 0, t) * (1 - f) * 0.5, f * c * 0.152 * r + jaw * 0.02 - 0.012); };
@@ -32,12 +34,12 @@ function figure(car: CarSpec, b: Built, fine: boolean) {
     if (race && fine) { m.use({ c: 0xa3181c, r: 0.7, m: 0, ao }); m.grid(6, 2, (i, j) => { const t = i / 5; return at(s * lerp(0.075, 0.03, t) + (j - 0.5) * s * 0.05, lerp(-0.178, -0.52, t), lerp(0.02, 0.135, clamp(t * 3, 0, 1)) - 0.035 + 0.06 * t); }, undefined, s < 0); }
   }
   // Daylight fades towards the floor of a closed car
-  if (!S.open) for (let i = 0; i < m.count; i++) { const f = lerp(0.2, 1, smoothstep(hy - 0.62, hy - 0.12, m.p[i * 3 + 1])); for (let c = 0; c < 3; c++) m.col[i * 4 + c] *= Math.sqrt(f); m.col[i * 4 + 3] *= f; }
+  if (!open) for (let i = 0; i < m.count; i++) { const f = lerp(0.2, 1, smoothstep(hy - 0.62, hy - 0.12, m.p[i * 3 + 1])); for (let c = 0; c < 3; c++) m.col[i * 4 + c] *= Math.sqrt(f); m.col[i * 4 + 3] *= f; }
   return m.build(false);
 }
 const made = new WeakMap<Built, [THREE.BufferGeometry, THREE.BufferGeometry][]>();
 /** Parts of the near and the far level, with someone at the wheel or with an empty seat. Kept as long as the body they belong to. */
 export function manned(car: CarSpec, b: Built, driver: boolean) {
   const all = made.get(b) ?? made.set(b, []).get(b)!, k = driver ? 1 : 0; if (all[k]) return all[k]; const bare = b.levels.map((l) => l.parts);
-  return (all[k] = (driver ? bare.map((g, i) => join(g, [{ g: figure(car, b, !i), at: [0, 0, 0], back: false }])) : bare) as [THREE.BufferGeometry, THREE.BufferGeometry]);
+  return (all[k] = (driver ? bare.map((g, i) => join(g, [{ g: figure(car, { ...place(b), race: b.surface.race, open: b.surface.open }, !i), at: [0, 0, 0], back: false }])) : bare) as [THREE.BufferGeometry, THREE.BufferGeometry]);
 }

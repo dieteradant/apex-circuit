@@ -35,7 +35,7 @@ export class Around {
     for (const o of scene.children) {
       const d = this.cars.has(o) ? o.position.distanceToSquared(at) : -1; if (d < 0 ? !keep.has(o) : d < 6 || d > 2500) { this.set(o, false); continue; }
       // Neighbours in their light version, which carries its wheels itself
-      if (d > 0 && o.visible) for (const p of o.children) { const l = p.children[0] as THREE.LOD; if (!l?.isLOD) { this.set(p, false); continue; } this.set(l, true); l.autoUpdate = false; this.undo.push(() => (l.autoUpdate = true)); l.levels.forEach((v, i) => this.set(v.object, i === 1)); }
+      if (d > 0 && o.visible) for (const p of o.children) { const l = p.children[0] as THREE.LOD; if (!l?.isLOD) { this.set(p, false); continue; } this.set(l, true); l.autoUpdate = false; this.undo.push(() => (l.autoUpdate = true)); l.levels.forEach((v, i) => this.set(v.object, i === l.levels.length - 1)); }
     }
     if (!this.fine) { this.fine = []; keep.forEach((k) => k.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (m && !Array.isArray(m) && FINE.test(m.customProgramCacheKey())) this.fine!.push(o); })); } for (const o of this.fine) o.layers.mask = 0; // a layer, because what depends on distance sets `visible` anew for every camera
     // The shadow ranges belong to the main camera; here everything counts as lit, by a sun as much weaker as a low one is hidden more often

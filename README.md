@@ -1,6 +1,6 @@
 # Apex Circuit
 
-A sim-style "collect, tune and race" car game for desktop browsers. TypeScript, Three.js, Vite. Every car, track, texture and sound is generated in code; there are no asset files.
+A sim-style "collect, tune and race" car game for desktop browsers. TypeScript, Three.js, Vite. Tracks, textures, sounds and most car bodies are generated in code; the only assets are the modelled car bodies in `public/cars`.
 
 ## Run it
 
@@ -42,7 +42,7 @@ Physics, track, AI, race rules and saving never import the renderer, so the test
 
 **Add a track:** add one entry to `src/data/tracks.ts`. The reverse version comes free.
 
-**Use real 3D models later:** return the same `CarModel` shape from a GLTF loader in `createCarModel` (`src/render/carModel.ts`). Nothing else needs to change.
+**Give a car a modelled body:** add one line to `CAR_FILES` in `src/render/carFile.ts` (car id and file). The body is scaled to the length, width, height, wheelbase and tyre size in `src/data/cars.ts`, so physics, wheels and shadow agree. While the file is missing, or if it is broken, the car keeps its body by formula. `sight` in the same line presses a high bonnet and wings down in the cockpit view only: from the driver's eye they then stay below that slope. The files are made with `node_modules/.bin/tsx scripts/packCars.ts <folder with the modeller's .glb files> [kind]`, which reads `<kind>_near.glb`, `_mid` and `_far` (it makes missing ones itself), joins each into one mesh, takes numbers and sponsors apart from the body (only race cars wear them) and writes `public/cars/<kind>.glb`. `?file=0`, `1` or `all` on the development pages shows bodies by formula, the game as it is, or a modelled body on every car.
 
 **After changing how rivals drive:** run `scripts/contacts.sh`, which counts the touches between cars in 12-car races on all 16 layouts.
 

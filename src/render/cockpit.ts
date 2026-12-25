@@ -4,6 +4,7 @@ import { makerById } from '../data/makers';
 import type { CarSpec } from '../data/types';
 import type { Pose } from '../race/replay';
 import type { CockpitHook } from './carEffects';
+import { FILE_TEX } from './carFile';
 import type { CarModel } from './carModel';
 import { Instruments, sign, signSheet, type Sign } from './cockpitDials';
 import { handGeometry, sleeveGeometry, WRIST, WRIST_AXIS } from './cockpitHands';
@@ -15,20 +16,22 @@ import { air } from './atmosphere';
 
 const styleOf = (c: CarSpec): CabinStyle => (c.body.type === 'gt' || c.body.type === 'prototype' ? 'race' : c.engine === 'electric' || c.year >= 2010 ? 'modern' : c.year < 1978 ? 'classic' : 'older');
 
-/** The part of the real body that a driver sees through the windscreen. Shares the body's own vertices. */
+/** The part of the real body that a driver sees through the windscreen. Shares the body's own vertices, unless it stands so high before his eye that it would hide the road: then it is pressed down, for him alone. */
 function bonnet(m: CarModel, halfW: number) {
   const g = new THREE.Group(), v = new THREE.Vector3(), M = new THREE.Matrix4(), inv = new THREE.Matrix4(), top = new Float32Array(120).fill(-9), z0 = m.length / 2 + 0.3; m.root.updateWorldMatrix(true, true); inv.copy(m.root.matrixWorld).invert(); const meshes: THREE.Mesh[] = [];
   const take = (o: THREE.Object3D) => { if (o instanceof THREE.LOD) { take(o.levels[0].object); return; } if (o instanceof THREE.Mesh && !(o instanceof THREE.InstancedMesh) && !(o.material as THREE.Material).transparent) meshes.push(o); o.children.forEach(take); }; take(m.body); // the finest level only, without the glass
   for (const o of meshes) { const p = o.geometry.attributes.position; M.multiplyMatrices(inv, o.matrixWorld); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(M); const k = Math.floor((z0 - v.z) / 0.04); if (Math.abs(v.x) < halfW * 0.3 && k >= 0 && k < 120) top[k] = Math.max(top[k], v.y); } }
+  const LEAN = 0.3, press = (q: THREE.Vector3) => { if (!m.sight) return q; const far = Math.max(0.3, Math.hypot(q.x - m.eye.x, q.z - m.eye.z)), t = (m.eye.y - q.y) / far, over = m.sight - t; if (over > 0) q.y = m.eye.y - (m.sight - over * LEAN) * far; return q; }; // what is higher keeps a little of its shape
   // Walking back from the nose, the windscreen starts where the car suddenly gets taller than its bonnet
   let zs = m.eye.z + 0.95; for (let k = 5; k < 120; k++) if (top[k] > m.hoodY + 0.07) { zs = z0 - k * 0.04 + 0.05; break; } zs = clamp(zs, m.eye.z + 0.95, m.eye.z + 1.5);
   for (const o of meshes) {
     const p = o.geometry.attributes.position, ix = o.geometry.index, g0 = o.geometry.drawRange, n = Math.min(ix ? ix.count : p.count, g0.start + g0.count), keep: number[] = [], at = (i: number) => (ix ? ix.getX(i) : i); M.multiplyMatrices(inv, o.matrixWorld);
-    for (let i = g0.start; i + 2 < n; i += 3) { let ok = true; for (let q = 0; q < 3 && ok; q++) { v.fromBufferAttribute(p, at(i + q)).applyMatrix4(M); ok = v.z > zs && v.y > m.hoodY - (o.material === m.paint ? 0.42 : 0.05) && v.y < m.hoodY + 0.3; } if (ok) keep.push(at(i), at(i + 1), at(i + 2)); }
-    if (!keep.length) continue; const b = new THREE.BufferGeometry(); for (const k of Object.keys(o.geometry.attributes)) b.setAttribute(k, o.geometry.attributes[k]); b.setIndex(keep); const q = new THREE.Mesh(b, o.material); M.decompose(q.position, q.quaternion, q.scale); q.castShadow = o.castShadow; q.receiveShadow = o.receiveShadow; g.add(q);
+    const kind = m.sight ? o.geometry.attributes.aMat : null, small = (i: number) => { const t = Math.round(kind!.getW(i) * 12.75); return t !== FILE_TEX.paint && t !== FILE_TEX.carbon && t !== FILE_TEX.mesh && t !== FILE_TEX.slats; }; // pins, seals and the border of the glass would float above the pressed panels
+    for (let i = g0.start; i + 2 < n; i += 3) { let ok = !kind || !small(at(i)); for (let q = 0; q < 3 && ok; q++) { v.fromBufferAttribute(p, at(i + q)).applyMatrix4(M); ok = v.z > zs && v.y > m.hoodY - (o.material === m.paint ? 0.42 : 0.05) && v.y < m.hoodY + (m.sight ? 0.03 : 0.3); } if (ok) keep.push(at(i), at(i + 1), at(i + 2)); }
+    if (!keep.length) continue; const b = new THREE.BufferGeometry(); for (const k of Object.keys(o.geometry.attributes)) b.setAttribute(k, o.geometry.attributes[k]); b.setIndex(keep); if (m.sight) { const low = new Float32Array(p.count * 3), back = M.clone().invert(); for (const i of new Set(keep)) press(v.fromBufferAttribute(p, i).applyMatrix4(M)).applyMatrix4(back).toArray(low, i * 3); b.setAttribute('position', new THREE.BufferAttribute(low, 3)); } const q = new THREE.Mesh(b, o.material); M.decompose(q.position, q.quaternion, q.scale); q.castShadow = o.castShadow; q.receiveShadow = o.receiveShadow; g.add(q);
   }
   // Height of the body across the car at the cut and a little ahead of it, for the panel that covers the edge
-  const N = 31, cut = [new Float32Array(N).fill(-9), new Float32Array(N).fill(-9)]; for (const o of meshes) { if (o.material !== m.paint) continue; const p = o.geometry.attributes.position; M.multiplyMatrices(inv, o.matrixWorld); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(M); const q = Math.round((v.x / halfW * 0.5 + 0.5) * (N - 1)); if (q < 0 || q >= N || v.y > m.hoodY + 0.3) continue; for (const [k, z] of [zs + 0.01, zs + EDGE].entries()) if (Math.abs(v.z - z) < 0.06) cut[k][q] = Math.max(cut[k][q], v.y); } }
+  const N = 31, cut = [new Float32Array(N).fill(-9), new Float32Array(N).fill(-9)]; for (const o of meshes) { if (o.material !== m.paint) continue; const p = o.geometry.attributes.position; M.multiplyMatrices(inv, o.matrixWorld); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(M); const q = Math.round((v.x / halfW * 0.5 + 0.5) * (N - 1)); if (q < 0 || q >= N || v.y > m.hoodY + 0.3) continue; press(v); for (const [k, z] of [zs + 0.01, zs + EDGE].entries()) if (Math.abs(v.z - z) < 0.06) cut[k][q] = Math.max(cut[k][q], v.y); } }
   for (const c of cut) for (let i = 0; i < N; i++) if (c[i] < 0) { let a = i, b = i; while (a > 0 && c[a] < 0) a--; while (b < N - 1 && c[b] < 0) b++; c[i] = c[a] < 0 && c[b] < 0 ? m.hoodY : c[a] < 0 ? c[b] : c[b] < 0 ? c[a] : Math.max(c[a], c[b]); }
   for (const c of cut) { const top = c.map((_, i) => Math.max(c[Math.max(i - 1, 0)], c[i], c[Math.min(i + 1, N - 1)])); for (let r = 0; r < 3; r++) { const o = top.slice(); for (let i = 1; i < N - 1; i++) top[i] = (o[i - 1] + 2 * o[i] + o[i + 1]) / 4; } c.set(top); } // the body's points lie unevenly: a smooth line over them
   const edge = (x: number, k: number) => { const q = clamp((x / halfW * 0.5 + 0.5) * (N - 1), 0, N - 1.001), i = Math.floor(q); return lerp(cut[k][i], cut[k][i + 1], q - i); }; return { group: g, scuttle: zs, edge };
