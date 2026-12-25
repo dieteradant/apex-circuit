@@ -1,0 +1,72 @@
+import { clamp, Rng, wrap } from '../../core/math';
+import { plan } from './structuresBarriers';
+import { park } from './structuresCars';
+import { person } from './structuresCrowd';
+import { flag } from './structuresFlags';
+import { beside, F, fin, type Finish, occupy, tint, yard, type Kit } from './structuresKit';
+import { FANS, FANS_N, RIBBED } from './structuresPrints';
+import { AD, ADS_N } from './structuresSheet';
+import { infield } from './structuresInfield';
+import { wire } from './structuresWires';
+import type { Stage } from './stage';
+
+type V3 = [number, number, number]; type Ring = [z: number, half: number, low: number, top: number, in_: number];
+export const PAINT = [0xd9dadb, 0xb4b8bb, 0x8a8f94, 0x3b3f44, 0x15171a, 0x1d3f7a, 0x8c1619, 0x2f4a3a, 0x6a7f94, 0xb9b09a, 0xc9ccd0, 0x44576c], GLASS = fin(0x0b0f13, 0.06, 0.25, { dirt: 0.12 });
+/** Skin over a row of cross-sections: sides that lean in towards the top, and a lid. */
+function hull(k: Kit, x: number, z: number, st: Ring[], side: Finish, lid = side) {
+  for (let i = 0; i < st.length - 1; i++) { const [a, w, l, t, n] = st[i], [b, w2, l2, t2, n2] = st[i + 1]; k.quad([x + w2, l2, z + b], [x + w, l, z + a], [x + n, t, z + a], [x + n2, t2, z + b], side); k.quad([x - w, l, z + a], [x - w2, l2, z + b], [x - n2, t2, z + b], [x - n, t, z + a], side); k.quad([x - n, t, z + a], [x - n2, t2, z + b], [x + n2, t2, z + b], [x + n, t, z + a], lid); }
+  for (const [e, s] of [[st[0], -1], [st[st.length - 1], 1]] as const) { const [a, w, l, t, n] = e, q: V3[] = [[x - w, l, z + a], [x + w, l, z + a], [x + n, t, z + a], [x - n, t, z + a]]; if (s > 0) k.quad(q[0], q[1], q[2], q[3], side); else k.quad(q[1], q[0], q[3], q[2], side); }
+}
+/** White gazebo with a coloured valance, open at the sides. */
+export function gazebo(k: Kit, x: number, z: number, r: number, col: number) { const f = fin(0xe4e4de, 0.8, 0, { dirt: 0.4 }), v = fin(col, 0.75), y = 2.3, c: [number, number][] = [[-r, r], [r, r], [r, -r], [-r, -r]]; c.forEach(([a, b], i) => { const [d, e] = c[(i + 1) % 4]; k.bar([x + a, -0.3, z + b], [x + a, y, z + b], 0.025, F.alu, 4); k.quad([x + a, y, z + b], [x + d, y, z + e], [x, y + r * 0.62, z], [x, y + r * 0.62, z], f); k.quad([x + a, y - 0.28, z + b], [x + d, y - 0.28, z + e], [x + d, y, z + e], [x + a, y, z + b], v); }); }
+export const camper = (k: Kit, x: number, z: number, rng: Rng) => { const w = fin(0xe6e5df, 0.35, 0, { dirt: 0.35 }), s = fin(rng.pick([0x8c2a1e, 0x1f4a7a, 0x3c5a48, 0x8a8478]), 0.4); k.box(2.2, 2.25, 4.9, x, 0.62, z - 0.5, w); k.box(2.22, 0.24, 4.92, x, 1.32, z - 0.5, s); hull(k, x, z, [[1.9, 1.02, 0.45, 2.3, 0.98], [2.3, 1.02, 0.45, 2.1, 0.94], [3.05, 1, 0.45, 1.25, 0.92], [3.5, 0.92, 0.45, 1, 0.86]], w); k.quad([x - 0.86, 1.32, z + 3.02], [x + 0.86, 1.32, z + 3.02], [x + 0.84, 2.02, z + 2.38], [x - 0.84, 2.02, z + 2.38], GLASS); for (const e of [-1, 1]) { k.box(0.02, 0.55, 0.9, x + e * 1.11, 1.75, z - 0.2, GLASS); for (const q of [-1.6, 2.6]) k.bar([x + e * 1.06, 0.36, z + q], [x + e * 0.8, 0.36, z + q], 0.36, F.rubber, 9); } };
+
+/** Is there level, free ground for something w wide and l deep, turned to the road? Gives its place, on the lowest corner. */
+export function site(S: Stage, i: number, sg: number, d: number, w: number, l: number, gap = 1.5, steep = 1.3) {
+  const p = beside(S, i, sg, d), c = Math.cos(p.yaw), s = Math.sin(p.yaw); let lo = 1e9, hi = -1e9; if (S.t.inPitRange(p.j) && sg === S.t.pit.side) return null;
+  for (const a of [-0.5, 0, 0.5]) for (const b of [-0.5, 0, 0.5]) { const x = p.x + a * w * c + b * l * s, z = p.z - a * w * s + b * l * c; if (S.clearance(x, z) < gap) return null; const y = S.groundY(x, z); lo = Math.min(lo, y); hi = Math.max(hi, y); } return hi - lo > steep ? null : { ...p, y: lo, lo, hi };
+}
+
+/** What gathers round a race weekend: hoardings along the bends, bridges, fields full of cars, tents and vans, spectators' camps, loudspeakers, recovery trucks. */
+export function surroundings(S: Stage) {
+  const t = S.t, P = plan(S), Y = yard(S), rng = new Rng(t.def.id + 'weekend'), q = S.q.level, wild = !!S.theme.cliff, city = !!S.theme.city, sea = S.theme.sea !== undefined; if (city) return;
+  // Hoardings: two or three boards high, each sold to another company than its neighbours
+  if (!wild) for (const c of P.corners) { const a = rng.int(0, ADS_N - 1), b = [3, 7, 9][rng.int(0, ADS_N - 1) % 3], high = rng.int(1, 3), n = clamp(Math.round(c.drop / 3), 5, 12); for (let k = 0; k < n; k++) hoarding(S, c.apex - Math.round(((n * 0.7 - k) * 12.2) / t.ds), c.out, 2.3, (a + k * b) % ADS_N, high); }
+  for (let k = 0, want = Math.round((S.theme.ads * (wild ? 0.6 : 1.1)) / (sea ? 0.6 : 1)); k < want; k++) hoarding(S, rng.int(0, t.n - 1), rng.next() < 0.5 ? 1 : -1, rng.range(4.6, 8), rng.int(0, ADS_N - 1), rng.next() < 0.3 ? 2 : 1);
+  // Bridges for people on foot, dressed in one company's colours
+  if (t.def.scenery !== 'speedway' && !wild) for (let i = Math.round(260 / t.ds), last = -1e9; i < t.n - 60; i += 5) if ((i - last) * t.ds > 760 && [-9, 0, 9].every((d) => Math.abs(t.kappa[wrap(i + d, t.n)]) < 0.004) && !t.inPitRange(i) && bridge(S, i, rng)) last = i;
+  // Fields of parked cars, with a row of vans and tents at the edge
+  const near = [40, ...P.corners.map((c) => c.apex)]; // Each has its own dice, and the ground of those a lower quality leaves out is still taken: whatever is built or grows after them stays where it is
+  let fields = 0; for (let k = 0; k < 260 && fields < (wild ? 1 : 10); k++) {
+    const rng = new Rng(`${t.def.id}field${k}`), i = wrap(rng.pick(near) + rng.int(-90, 90), t.n), sg = rng.next() < 0.5 ? 1 : -1, cols = rng.int(7, 14), W = cols * 2.7, d = rng.range(17, 30), p = site(S, i, sg, d, W, 17, 4, 2.4); if (!p) continue; fields++; occupy(S, p.x, p.z, p.yaw, W + 2, 19); if (fields > [1, 7, 10][q]) continue; const c = Math.cos(p.yaw), s = Math.sin(p.yaw);
+    for (let r = 0; r < 3; r++) for (let e = 0; e < cols; e++) { if (rng.next() < 0.12) continue; const x = (e - (cols - 1) / 2) * 2.7 + rng.range(-0.15, 0.15), z = 6 - r * 6 + rng.range(-0.4, 0.4), wx = p.x + x * c + z * s, wz = p.z - x * s + z * c, at = { x: wx, y: S.groundY(wx, wz) + 0.02, z: wz, yaw: p.yaw + (rng.next() < 0.5 ? 0 : Math.PI) + rng.range(-0.04, 0.04) }; if (r === 2 && rng.next() < 0.4) camper(Y.kit(at.x, at.y, at.z, at.yaw, 'near'), 0, 0, rng); else park(S, at, 0, 0, 0, 0, rng.int(0, 9) % 4, rng.pick(PAINT)); }
+  }
+  // Camps on the banks: gazebos, chairs, parasols, bed sheets on the fence
+  let camps = 0; for (let k = 0; k < 420 && camps < (wild ? 8 : 40); k++) {
+    const rng = new Rng(`${t.def.id}camp${k}`), i = wrap(rng.pick(near) + rng.int(-60, 60), t.n), sg = rng.next() < 0.5 ? 1 : -1, p = site(S, i, sg, rng.range(5, 12), 9, 5, 1.2, 1.6); if (!p) continue; camps++; occupy(S, p.x, p.z, p.yaw, 9, 5); if (camps > (wild ? 8 : [2, 26, 40][q])) continue; const c = Math.cos(p.yaw), s = Math.sin(p.yaw), Q = (x: number, z: number) => { const wx = p.x + x * c + z * s, wz = p.z - x * s + z * c; return { ...p, y: S.footing(wx, wz, p.j) }; }, col = rng.pick([0xa3161a, 0x1b4a93, 0x1d5b48, 0xd6950c, 0x2a2d31]);
+    if (rng.next() < 0.6) gazebo(Y.kit(p.x, p.y + 0.1, p.z, p.yaw, 'near'), -2.4, -1, 1.5, col); if (rng.next() < 0.35) { const h = Q(3, -1.5); park(S, h, 3, 0, -1.5, 1.57, 3, rng.pick(PAINT)); }
+    for (let e = rng.int(4, 9), u = rng.range(-3.6, 0); e--; u += rng.range(0.6, 0.95)) { const x = u, z = rng.range(0.9, 1.7), h = Q(x, z); if (rng.next() < 0.45) { const g = Y.kit(p.x + x * c + z * s, h.y, p.z - x * s + z * c, p.yaw, 'small'); g.box(0.5, 0.05, 0.46, 0, 0.36, 0.02, fin(col, 0.85)); g.box(0.5, 0.5, 0.05, 0, 0.42, -0.24, fin(col, 0.85)); for (const u of [-0.27, 0.27]) { for (const v of [0.23, -0.24]) g.bar([u, -0.05, v], [u, 0.62, v], 0.016, F.alu, 3); g.box(0.06, 0.03, 0.5, u, 0.6, 0, F.dark); } person(S, h, x, -0.06, z + 0.02, 'sit'); } else person(S, h, x, -0.03, z, rng.next() < 0.15 ? 'cheer' : 'stand'); }
+    if (rng.next() < 0.5) { const x = rng.range(-3, 3), z = 0.6, h = Q(x, z), g = Y.kit(p.x + x * c + z * s, h.y, p.z - x * s + z * c, p.yaw, 'near'); g.bar([0, 0, 0], [0, 2.1, 0], 0.02, F.alu, 4); for (let e = 0; e < 8; e++) { const a = (e / 8) * 6.283, b = ((e + 1) / 8) * 6.283; g.quad([Math.cos(b) * 1.05, 1.85, Math.sin(b) * 1.05], [Math.cos(a) * 1.05, 1.85, Math.sin(a) * 1.05], [0, 2.2, 0], [0, 2.2, 0], fin(e % 2 ? 0xe4e2da : col, 0.8)); } }
+    if (rng.next() < 0.4) flag(S, p.x - 4.2 * c - 2 * s, p.y, p.z + 4.2 * s - 2 * c, 5.2, col);
+  }
+  for (const D of [P.L, P.R]) { const sg = D === P.L ? 1 : -1; for (let i = 6; i < t.n; i += rng.int(9, 40)) if (D.fence[i] && D.fence[wrap(i + 2, t.n)] && !D.open[i]) { const p = beside(S, i, sg, D.off[i] + 0.36); Y.kit(p.x, t.heightAt(p.j, sg * (sg > 0 ? t.barL[p.j] : t.barR[p.j])), p.z, p.yaw, 'small').panel(3.4, 0.85, 0, rng.range(1.3, 2.2), 0.02, fin(0xffffff, 0.85, 0, { dirt: 0.3 }), FANS(rng.int(0, FANS_N - 1))); } }
+  // Loudspeakers on poles, a wire from one to the next
+  if (!wild && q) { let old: { x: number; y: number; z: number } | null = null; for (let i = 20; i < t.n; i += Math.round(46 / t.ds)) { const sg = -t.pit.side, p = beside(S, i, sg, 3.3); if (S.clearance(p.x, p.z) < 1.4) { old = null; continue; } const y = S.footing(p.x, p.z, p.j), k = Y.kit(p.x, y, p.z, p.yaw, 'near'), wd = tint(F.wood, 0x5a4a3a, { dirt: 0.8 }); k.bar([0, -0.6, 0], [0, 6.8, 0], 0.11, wd, 7, 0.08); for (const e of [-1, 1]) k.bar([e * 0.12, 6.1, 0.12], [e * 0.42, 6, 0.4], 0.05, tint(F.white, 0xa9adaa), 8, 0.19); if (old) { const a = { x: old.x, y: old.y + 6.6, z: old.z }; let e = a; for (let u = 1; u <= 4; u++) { const f = u / 4, n = { x: a.x + (p.x - a.x) * f, y: a.y + (y + 6.6 - a.y) * f - 2.4 * f * (1 - f), z: a.z + (p.z - a.z) * f }; wire(S, e, n, 0.014); e = n; } } old = { x: p.x, y, z: p.z }; } }
+  // Recovery: a truck with its crane, and a marshals' van, behind the harder corners
+  infield(S); let trucks = 0; for (const c of [...P.corners].sort((a, b) => b.drop - a.drop)) { if (trucks >= 4 || wild) break; for (const d of [-26, 30, 44]) { const p = site(S, c.apex + d, c.out, 5.2, 8, 3, 0.9, 1); if (!p) continue; trucks++; occupy(S, p.x, p.z, p.yaw, 8, 3); const k = Y.kit(p.x, p.y + 0.02, p.z, p.yaw + 1.57, 'near'), o = tint(F.orange, 0xc8480a, { rough: 0.35 }); if (trucks % 2) { hull(k, 0, 0, [[1.4, 1.1, 0.7, 2.6, 1], [2.9, 1.1, 0.7, 2.6, 1], [3.3, 1.1, 0.7, 1.7, 1.05]], o); k.quad([-0.98, 1.72, 3.24], [0.98, 1.72, 3.24], [0.95, 2.5, 2.96], [-0.95, 2.5, 2.96], GLASS); k.box(2.3, 0.18, 6, 0, 0.95, -1.3, F.dark); k.bar([0, 1.1, 0.6], [0, 2.9, 0.4], 0.16, F.yellow); k.bar([0, 2.9, 0.4], [0, 3.8, -3.2], 0.11, F.yellow); for (const e of [-1, 1]) for (const z of [2.4, -1.8, -3]) k.bar([e * 1.12, 0.48, z], [e * 0.8, 0.48, z], 0.48, F.rubber, 10); } else park(S, p, 0, 0.02, 0, 1.57, 3, 0xc8480a); k.bar([-0.3, trucks % 2 ? 2.62 : 1.92, trucks % 2 ? 2.2 : 0], [0.3, trucks % 2 ? 2.62 : 1.92, trucks % 2 ? 2.2 : 0], 0.06, fin(0xff8a10, 0.2, 0, { glow: 2.5, dirt: 0 }), 5); person(S, p, 2.6, 0, 1.6, 'stand', 0xd2540c, 0xd2540c); break; } }
+}
+
+/** One frame of a hoarding, 12 m wide, rows of boards one above the other. */
+function hoarding(S: Stage, i: number, sg: number, d: number, ad: number, high: number) {
+  const t = S.t, w = 12, D = plan(S)[sg > 0 ? 'L' : 'R'], j = wrap(i, t.n), p = site(S, i, sg, d + D.off[j], w, 1, 0.8, 2.6); if (!p || Math.abs(p.y - t.heightAt(j, sg * (sg > 0 ? t.barL[j] : t.barR[j]))) > 3.4) return; occupy(S, p.x, p.z, p.yaw, w - 2, 1);
+  const k = yard(S).kit(p.x, p.hi, p.z, p.yaw), h = w / 8, y0 = 1.15, f = fin(0xffffff, 0.5, 0, { dirt: 0.5, glow: S.time === 'night' ? 0.4 : 0 }); for (let r = 0; r < high; r++) { k.panel(w - 0.06, h - 0.04, 0, y0 + r * h, 0.05, f, AD((ad + (r % 2) * 5) % ADS_N)); } k.box(w, high * h, 0.05, 0, y0, 0, F.alu); k.box(w, 0.07, 0.12, 0, y0 + high * h, 0.02, F.galv);
+  for (const x of [-5.2, -1.75, 1.75, 5.2]) { k.box(0.1, y0 + high * h + 2.6, 0.1, x, -2.6, -0.1, F.galv); k.bar([x, y0 + high * h * 0.8, -0.1], [x, -1.8, -1.6 - high * 0.4], 0.04, F.galv); }
+}
+/** Footbridge on two clad towers. Returns false where there is no room. */
+function bridge(S: Stage, i: number, rng: Rng) {
+  const t = S.t, P = plan(S), j = wrap(i, t.n), foot = (sg: number) => beside(S, i, sg, (sg > 0 ? P.L : P.R).off[j] + 2.5), a = foot(1), b = foot(-1); for (const q of [a, b]) if (S.clearance(q.x, q.z) < 1.2 || Math.abs(q.y - t.y[j]) > 3) return false; occupy(S, a.x, a.z, a.yaw, 5, 4); occupy(S, b.x, b.z, b.yaw, 5, 4);
+  const L = Math.hypot(a.x - b.x, a.z - b.z), y = Math.max(t.heightAt(j, t.barL[j]), t.heightAt(j, -t.barR[j]), t.y[j]), yaw = Math.atan2(t.tx[j], t.tz[j]), k = yard(S).kit((a.x + b.x) / 2, y, (a.z + b.z) / 2, yaw + Math.PI), ad = rng.int(0, ADS_N - 1), h = 6, col = fin([0xb4121a, 0xe6e6e1, 0x101214, 0x123f38, 0xf0f0ed, 0x1b1f24, 0x1a4aa0, 0xe8b20c, 0xc42a24, 0x0f7a4a, 0x0b0c0f, 0x0d2f57, 0x5b1230, 0xf4f4f1, 0x17324f, 0xe06a10][ad], 0.4, 0, { dirt: 0.4 }), st = tint(F.steel, 0x3c4246), n = Math.max(2, Math.round((L - 5) / 12)), w = (L - 5) / n;
+  k.box(L, 0.3, 2.8, 0, h, 0, F.concrete); for (const z of [-1, 1]) { for (const e of [0.3, 2.7]) k.bar([-L / 2, h + e, z * 1.4], [L / 2, h + e, z * 1.4], 0.09, st, 5); for (let q = 0; q < L / 1.6; q++) { const x = -L / 2 + q * 1.6; k.bar([x, h + (q % 2 ? 0.3 : 2.7), z * 1.38], [Math.min(x + 1.6, L / 2), h + (q % 2 ? 2.7 : 0.3), z * 1.38], 0.045, st, 3); } } k.box(L, 0.08, 3, 0, h + 2.8, 0, tint(F.white, 0xb9bfc2));
+  for (const face of [0, Math.PI]) { k.at((a.x + b.x) / 2, y, (a.z + b.z) / 2, yaw + face); for (let q = 0; q < n; q++) { const x = (q - (n - 1) / 2) * w; k.box(w, w / 8 + 0.4, 0.06, x, h + 0.35, 1.5, col); k.panel(w * 0.96, (w * 0.96) / 8, x, h + 0.55, 1.545, fin(0xffffff, 0.45, 0, { dirt: 0.35, glow: S.time === 'night' ? 0.8 : 0 }), AD(ad)); } for (const s of [-1, 1]) { k.box(2.5, h + 4.4, 2.9, s * (L / 2 - 1), -1.2, 0, col); k.panel(2.4, 2.4, s * (L / 2 - 1), 0.1, 1.46, tint(F.white, 0xb4b8ba), RIBBED); } }
+  k.at((a.x + b.x) / 2, y, (a.z + b.z) / 2, yaw + Math.PI); for (const s of [-1, 1]) for (let q = 0; q < 16; q++) k.box(1.5, 0.08, 0.32, s * (L / 2 - 0.8), h - 0.2 - q * 0.38, (1.9 + q * 0.3) * s, F.galv); for (let q = rng.int(2, 6); q--;) person(S, { x: (a.x + b.x) / 2, y: y + h + 0.3, z: (a.z + b.z) / 2, yaw: yaw + (rng.next() < 0.5 ? 0 : Math.PI) }, rng.range(-L * 0.35, L * 0.35), 0, 0.9, 'stand'); return true;
+}

@@ -1,0 +1,4 @@
+// Every car, one flying lap on two tracks. usage: fleet <part 0..3>
+import { CARS } from '../src/data/cars'; import { trackById } from '../src/data/tracks'; import { performanceRating } from '../src/physics/params'; import { Track } from '../src/track/track'; import { soloLap } from './lap';
+const part = +process.argv[2], ts = ['alder-park', 'hoshino-bay'].map((i) => new Track(trackById(i)));
+CARS.forEach((c, i) => { if (i % 4 !== part) return; const o = ts.map((t) => { const r = soloLap(c.id, t, 0, 0.985, 1), b = r.times[0] ?? NaN; return `${!r.times.length || r.hits || r.resets || r.off > 2 || b / r.predicted > 1.14 ? '!!' : 'ok'} ${b.toFixed(1)}/${r.predicted.toFixed(1)} off ${r.off.toFixed(1)} h${r.hits} r${r.resets} top ${r.top.toFixed(0)}`; }); console.log(`${performanceRating(c)} ${c.id.padEnd(26)} ${c.cls.padEnd(12)} ${c.drive.padEnd(3)} ${o.join(' | ')}`); });

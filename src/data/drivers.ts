@@ -1,0 +1,2 @@
+/** The people you race against. The same names turn up all season, so rivalries are your own fault. */
+export const DRIVERS = ['M. Halvorsen', 'T. Okabe', 'L. Ferrante', 'J. Whitlock', 'A. Desmarais', 'R. Kowalczyk', 'S. Lindqvist', 'D. Amoah', 'K. Brandt', 'P. Novotna', 'H. Seo', 'C. Marchetti', 'E. Villanueva', 'O. Tanaka', 'B. Callahan', 'N. Haddad', 'I. Petrov', 'F. Delacroix', 'G. Mbeki', 'V. Sorensen', 'Y. Park', 'W. Ashdown', 'Z. Horak', 'Q. Tran', 'U. Lehmann', 'X. Barros', 'J. Penhaligon', 'T. Rautio', 'A. Sato', 'M. Gallagher'];

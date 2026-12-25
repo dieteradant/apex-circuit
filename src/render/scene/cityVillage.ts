@@ -1,0 +1,85 @@
+import { Rng } from '../../core/math';
+import { casts, F, fin, type Finish, Kit, occupy, REACH, tint, yard, beside } from './structuresKit';
+import { park } from './structuresCars';
+import { PAINT } from './structuresPaddock';
+import { PANTILE, SLATE } from './structuresPrints';
+import type { Stage } from './stage';
+
+/** How people build there: walls, roofs, shutters, the coloured band round foot, corners and windows. */
+interface Style { walls: number[]; roofs: number[]; wood: number[]; trim: number[]; /** height of the ridge per metre of depth */ pitch: number; tiles: boolean; ground: number }
+const LOIRE: Style = { walls: [0xcfc3a4, 0xc4b594, 0xd6ccb2, 0xb9a988, 0xd2c6b0], roofs: [0x3f464e, 0x484d54, 0x383e46, 0x6b4334], wood: [0x7d94a0, 0x9aa79a, 0x5c7a86, 0xd2d0c4, 0x7a3a30, 0x55695a], trim: [0xe2dac2], pitch: 0.5, tiles: false, ground: 0xa3957a };
+const ALENTEJO: Style = { walls: [0xe6e2d8, 0xdedad0, 0xe9e6de, 0xe2d8c4], roofs: [0xb06a45, 0xa65d3c, 0xbb7a52, 0x9c5a40], wood: [0x2f5a3c, 0x2a4a78, 0x6a4028, 0x8a2f24, 0x3c4a4c], trim: [0x2c5aa0, 0x2c5aa0, 0xbf9a55, 0x8c8f92], pitch: 0.24, tiles: true, ground: 0xb7a27c };
+type Spot = { x: number; y: number; z: number; yaw: number; low: number };
+
+const shade = (f: Finish, k: number): Finish => ({ ...f, c: f.c.map((c) => c * k) as Finish['c'] });
+/** Saddle roof with its gable walls, the ridge along x. */
+function gable(k: Kit, w: number, l: number, y: number, rise: number, x: number, z: number, wall: Finish, roof: Finish, tiles: boolean) {
+  const o = 0.35, a = x - w / 2 - 0.25, b = x + w / 2 + 0.25, d = l / 2, lo = y - (o * rise) / d, top = y + rise, n = Math.max(1, Math.round(w / 3.4)), u = (b - a) / n, p = tiles ? PANTILE : SLATE, edge = shade(roof, 0.6);
+  for (let i = 0; i < n; i++) { const e = a + i * u, g = e + u; k.quad([e, lo, z + d + o], [g, lo, z + d + o], [g, top, z], [e, top, z], roof, p); k.quad([g, lo, z - d - o], [e, lo, z - d - o], [e, top, z], [g, top, z], roof, p); }
+  k.quad([b, lo, z + d + o], [a, lo, z + d + o], [a, top, z], [b, top, z], edge); k.quad([a, lo, z - d - o], [b, lo, z - d - o], [b, top, z], [a, top, z], edge); // from below
+  for (const s of [1, -1]) { const e = x + (s * w) / 2, g = s > 0 ? b : a; k.quad([e, y, z + s * d], [e, y, z - s * d], [e, top, z], [e, top, z], wall); for (const q of [1, -1]) k.bar([g, lo, z + q * (d + o)], [g, top, z], 0.07, edge, 3); }
+  k.bar([a, lo, z + d + o], [b, lo, z + d + o], 0.07, edge, 3); k.bar([a, lo, z - d - o], [b, lo, z - d - o], 0.07, edge, 3); k.bar([a, top, z], [b, top, z], 0.1, edge, 3);
+}
+/** One window on the face at z: surround, the dark of its reveal under the lintel, panes with bars, shutters folded back. */
+function pane(k: Kit, sm: Kit, x: number, y: number, w: number, h: number, z: number, glass: Finish, trim: Finish, wood: Finish | null) {
+  k.panel(w + 0.3, h + 0.3, x, y - 0.15, z + 0.03, trim); k.panel(w, h, x, y, z + 0.075, shade(trim, 0.2)); k.quad([x - w / 2 + 0.1, y, z + 0.12], [x + w / 2, y, z + 0.12], [x + w / 2, y + h - 0.2, z + 0.12], [x - w / 2 + 0.1, y + h - 0.2, z + 0.12], glass, undefined, [1, 0.6]);
+  if (wood) for (const s of [-1, 1]) { const e = x + s * (w * 0.78 + 0.04), dark = shade(trim, 0.35); k.panel(w * 0.52, h + 0.06, e, y - 0.03, z + 0.09, wood); k.panel(w * 0.52, 0.11, e + 0.04, y - 0.14, z + 0.045, dark); for (const u of [0.1, 0.55]) sm.panel(w * 0.4, h * 0.36, e, y + h * u, z + 0.14, shade(wood, 0.72)); } sm.panel(0.06, h, x, y, z + 0.16, trim); sm.panel(w, 0.05, x, y + h * 0.55, z + 0.16, trim); sm.box(w + 0.34, 0.08, 0.2, x, y - 0.13, z + 0.1, trim); sm.box(w + 0.34, 0.12, 0.16, x, y + h + 0.03, z + 0.08, trim);
+}
+interface Hand { S: Stage; k: Kit; sm: Kit; st: Style; rng: Rng; lit: number }
+const glassOf = (h: Hand) => (h.rng.next() < h.lit ? fin(h.rng.pick([0xffc27a, 0xffd7a0, 0xffb060]), 0.4, 0, { glow: h.S.time === 'night' ? 1.3 : 0.5, dirt: 0 }) : fin(0x1a2228, 0.08, 0.25, { dirt: 0.2 }));
+
+function house(h: Hand, p: Spot, w: number, l: number, floors: number) {
+  const { k, sm, st, rng } = h, H = floors * 2.75 + 0.35, wall = fin(rng.pick(st.walls), 0.92, 0, { dirt: st.tiles ? 0.45 : 0.75 }), roof = fin(rng.pick(st.roofs), st.tiles ? 0.9 : 0.55, 0, { dirt: 0.55 }), wood = fin(rng.pick(st.wood), 0.7), trim = fin(rng.pick(st.trim), 0.85, 0, { dirt: 0.5 }), foot = p.y - p.low + 0.6, rise = l * st.pitch, bays = Math.max(2, Math.round(w / 3)), door = rng.int(0, bays - 1);
+  k.at(p.x, p.y, p.z, p.yaw); sm.at(p.x, p.y, p.z, p.yaw); k.box(w, H + foot, l, 0, -foot, 0, wall); gable(k, w, l, H, rise, 0, 0, wall, roof, st.tiles);
+  k.box(w + 0.08, foot + 0.55, l + 0.08, 0, -foot, 0, st.tiles ? trim : tint(F.concrete, 0x8f8672)); if (rng.next() < 0.6) for (const x of [-1, 1]) for (const z of [-1, 1]) k.box(0.42, H - 0.5, 0.42, x * (w / 2 - 0.17), 0.5, z * (l / 2 - 0.17), trim);
+  for (const s of rng.next() < 0.5 ? [-1, 1] : [1]) { const x = s * (w / 2 - 0.55), c = st.tiles ? wall : fin(0x7a5648, 0.95, 0, { dirt: 0.8 }); k.box(0.62, rise + 1.1, st.tiles ? 1.3 : 0.95, x, H + 0.2, 0.3, c); k.box(0.78, 0.12, st.tiles ? 1.45 : 1.1, x, H + rise + 1.3, 0.3, trim); if (!st.tiles) for (const z of [0.08, 0.52]) sm.bar([x, H + rise + 1.4, z], [x, H + rise + 1.85, z], 0.11, tint(F.red, 0x8a5a48), 6); }
+  if (!st.tiles) for (let i = 0; i < bays; i++) if (rng.next() < 0.45) { const x = ((i + 0.5) / bays - 0.5) * w, z = l * 0.33, y = H + rise - (z + 0.3) * 2 * st.pitch - 0.12; /* its front rises out of the slates: sunk any deeper, only pale scraps of it show */ k.box(1.25, 1.35, 1.7, x, y, z - 0.85 + 0.29, shade(roof, 0.8)); k.panel(1.25, 1.35, x, y, z + 0.3, trim); pane(k, sm, x, y + 0.22, 0.75, 0.95, z + 0.3, glassOf(h), trim, null); k.quad([x - 0.85, y + 1.25, z + 0.5], [x, y + 1.85, z + 0.5], [x, y + 1.85, z - 2], [x - 0.85, y + 1.25, z - 2], roof, SLATE); k.quad([x, y + 1.85, z + 0.5], [x + 0.85, y + 1.25, z + 0.5], [x + 0.85, y + 1.25, z - 2], [x, y + 1.85, z - 2], roof, SLATE); k.quad([x - 0.7, y + 1.3, z + 0.31], [x + 0.7, y + 1.3, z + 0.31], [x, y + 1.8, z + 0.31], [x, y + 1.8, z + 0.31], trim); }
+  for (const [turn, W, D] of [[0, w, l], [Math.PI, w, l], [Math.PI / 2, l, w], [-Math.PI / 2, l, w]]) {
+    k.at(p.x, p.y, p.z, p.yaw + turn); sm.at(p.x, p.y, p.z, p.yaw + turn); const n = turn === 0 || turn === Math.PI ? bays : W > 7 ? 2 : 1, z = D / 2;
+    for (let f = 0; f < floors; f++) for (let i = 0; i < n; i++) { const x = ((i + 0.5) / n - 0.5) * W; if (!turn && !f && i === door) { k.panel(1.4, 2.4, x, 0, z + 0.03, trim); k.panel(1.05, 2.15, x, 0, z + 0.06, wood); k.box(1.7, 0.16, 0.9, x, -0.1, z + 0.45, F.concrete); if (h.lit > 0.2) sm.box(0.16, 0.26, 0.16, x + 0.95, 2.1, z + 0.14, fin(0xffd59a, 0.4, 0, { glow: 7, dirt: 0 })); } else if (n === bays ? rng.next() < 0.9 : rng.next() < 0.55) pane(k, sm, x, f * 2.75 + 0.95, 0.95, 1.35, z, glassOf(h), trim, rng.next() < 0.85 ? wood : null); }
+  }
+  k.at(p.x, p.y, p.z, p.yaw); if (rng.next() < 0.5) { const s = rng.next() < 0.5 ? 1 : -1, W = 3.2, x = s * (w / 2 + W / 2), L = l * 0.7, t = 2.5; k.box(W, t + foot, L, x, -foot, 0, wall); const a = x - s * (W / 2), b = x + s * (W / 2 + 0.3), q: [number, number, number][] = [[b, t, L / 2 + 0.25], [b, t, -L / 2 - 0.25], [a, t + 1.1, -L / 2 - 0.25], [a, t + 1.1, L / 2 + 0.25]]; if (s > 0) k.quad(q[0], q[1], q[2], q[3], roof, st.tiles ? PANTILE : SLATE); else k.quad(q[1], q[0], q[3], q[2], roof, st.tiles ? PANTILE : SLATE); for (const z of [1, -1]) { const A: [number, number, number] = [s > 0 ? a : b, t, (z * L) / 2], B: [number, number, number] = [s > 0 ? b : a, t, (z * L) / 2], C: [number, number, number] = [a, t + 1.1, (z * L) / 2]; if (z > 0) k.quad(A, B, C, C, wall); else k.quad(B, A, C, C, wall); } k.panel(2.2, 2.1, x, 0, L / 2 + 0.04, wood); } // a shed against the end
+}
+
+/** The church: seen from far over the trees. */
+function church(h: Hand, p: Spot) {
+  const { k, sm, st } = h, foot = p.y - p.low + 0.8, wall = fin(st.walls[0], 0.92, 0, { dirt: 0.6 }), trim = fin(st.tiles ? 0xc29a52 : st.trim[0], 0.85), roof = fin(st.roofs[0], st.tiles ? 0.9 : 0.5), dark = fin(0x14181c, 0.2, 0.1), H = 7.5, W = 9, L = 20;
+  k.at(p.x, p.y, p.z, p.yaw + Math.PI / 2); k.box(L, H + foot, W, 0, -foot, 0, wall); gable(k, L, W, H, st.tiles ? 2.6 : 5.6, 0, 0, wall, roof, st.tiles); k.box(L + 0.1, foot + 0.8, W + 0.1, 0, -foot, 0, trim);
+  for (const s of [0, Math.PI]) { k.at(p.x, p.y, p.z, p.yaw + Math.PI / 2 + s); for (let i = 0; i < 4; i++) { const x = -7.4 + i * 4.9; k.panel(1.4, 3.7, x, 2.3, W / 2 + 0.03, trim); k.panel(0.95, 3.2, x, 2.5, W / 2 + 0.06, h.lit > 0.2 ? fin(0xffb868, 0.4, 0, { glow: 0.55, dirt: 0 }) : dark); if (!st.tiles) k.box(0.7, H - 0.8, 1.1, x + 2.45, 0, W / 2 + 0.5, wall); } } // buttresses between tall windows
+  const T = 4.6, top = st.tiles ? 15 : 18; k.at(p.x, p.y, p.z, p.yaw); sm.at(p.x, p.y, p.z, p.yaw); const z = L / 2 + T / 2 - 1.2, x = st.tiles ? W / 2 - T / 2 : 0; k.box(T, top + foot, T, x, -foot, z, wall); for (const y of [7.6, top - 4.4, top]) k.box(T + 0.4, 0.3, T + 0.4, x, y, z, trim);
+  for (const s of [0, 1, 2, 3]) { const a = (s * Math.PI) / 2, c = Math.cos(p.yaw), n = Math.sin(p.yaw); k.at(p.x + x * c + z * n, p.y, p.z - x * n + z * c, p.yaw + a); for (const e of st.tiles ? [0] : [-0.9, 0.9]) { k.panel(st.tiles ? 1.9 : 1.1, 2.9, e, top - 3.7, T / 2 + 0.03, trim); k.panel(st.tiles ? 1.5 : 0.8, 2.6, e, top - 3.6, T / 2 + 0.06, dark); } if (s !== 2) { k.bar([0, top - 6.1, T / 2], [0, top - 6.1, T / 2 + 0.06], 1.1, tint(F.dark, 0x2a3036), 14); k.bar([0, top - 6.1, T / 2], [0, top - 6.1, T / 2 + 0.12], 0.92, F.white, 14); for (const [b, r] of [[0.9, 0.7], [-0.6, 0.5]]) sm.at(p.x + x * c + z * n, p.y, p.z - x * n + z * c, p.yaw + a).bar([0, top - 6.1, T / 2 + 0.17], [Math.cos(b) * r, top - 6.1 + Math.sin(b) * r, T / 2 + 0.17], 0.05, F.black, 4); } if (!s) { k.panel(2.3, 3.5, 0, 0, T / 2 + 0.03, trim); k.panel(1.7, 3.1, 0, 0, T / 2 + 0.06, tint(F.wood, 0x4a3020)); } }
+  k.at(p.x, p.y, p.z, p.yaw); if (st.tiles) { k.bar([x, top + 0.3, z], [x, top + 1.6, z], 1.9, wall, 10); let r = 2; for (let i = 0; i < 4; i++) { const n = 2 * Math.cos(((i + 1) / 4) * 1.5); k.bar([x, top + 1.6 + 2.1 * Math.sin((i / 4) * 1.5), z], [x, top + 1.6 + 2.1 * Math.sin(((i + 1) / 4) * 1.5), z], r, trim, 10, Math.max(n, 0.12)); r = n; } } else k.bar([x, top + 0.3, z], [x, top + 12, z], T * 0.7, roof, 8, 0.05);
+  const y = st.tiles ? top + 3.6 : top + 11.8; k.bar([x, y, z], [x, y + 1.7, z], 0.05, F.steel); k.bar([x - 0.45, y + 1.15, z], [x + 0.45, y + 1.15, z], 0.05, F.steel);
+}
+/** A tower mill on the hill, its sails at rest. */
+function mill(h: Hand, p: Spot) {
+  const { k, rng } = h, w = fin(0xe6e2d8, 0.92, 0, { dirt: 0.5 }), foot = p.y - p.low + 1, wood = tint(F.wood, 0x5a4634); k.at(p.x, p.y, p.z, p.yaw); k.bar([0, -foot, 0], [0, 6.4, 0], 3, w, 14, 2.55); k.bar([0, -foot, 0], [0, 0.7, 0], 3.08, fin(0x2c5aa0, 0.85), 14, 3.03); k.bar([0, 6.4, 0], [0, 8.6, 0], 2.8, wood, 14, 0.2); k.panel(1.1, 2.1, 0, 0, 3.02, fin(0x2c5aa0, 0.8)); k.bar([0, 6.9, 1.5], [0, 7.1, 3.6], 0.14, wood, 5);
+  const t = rng.range(0, 1.5); for (let i = 0; i < 8; i++) { const a = t + (i * Math.PI) / 4, b = a + Math.PI / 4, R = 5.2, c: [number, number, number] = [Math.cos(a) * R, 7.1 + Math.sin(a) * R, 3.5]; k.bar([0, 7.1, 3.5], c, 0.06, wood); k.bar(c, [Math.cos(b) * R, 7.1 + Math.sin(b) * R, 3.5], 0.012, F.dark, 3); if (i % 2) { const e: [number, number, number] = [c[0] * 0.3 + Math.cos(b) * R * 0.28, 7.1 + (c[1] - 7.1) * 0.3 + Math.sin(b) * R * 0.28, 3.55], o: [number, number, number] = [0, 7.1, 3.52]; k.quad(o, c, e, e, fin(0xd8cdb4, 0.95)); k.quad(c, o, e, e, fin(0xd8cdb4, 0.95)); } }
+}
+/** Concrete water tower. */
+function water(h: Hand, p: Spot) { const { k } = h, c = tint(F.concrete, 0xb4b0a6, { dirt: 0.7 }), foot = p.y - p.low + 1; k.at(p.x, p.y, p.z, p.yaw); k.bar([0, -foot, 0], [0, 17, 0], 2, c, 14, 1.6); k.bar([0, 17, 0], [0, 20.5, 0], 1.6, c, 16, 5.6); k.bar([0, 20.5, 0], [0, 24, 0], 5.6, c, 16); k.bar([0, 24, 0], [0, 25, 0], 5.8, c, 16, 0.6); k.panel(1, 2.1, 0, 0, 2.02, F.steel); for (let y = 0; y < 17; y += 4) k.bar([0, y + 3.8, 0], [0, y + 3.9, 0], 2.03 - y * 0.02, tint(c, 0x8a867c), 14); }
+
+/** Two or three hamlets along the lap where the land lies well for them, each with a lane, a square, a church. Same place at every quality. */
+export function villages(S: Stage) {
+  const t = S.t, kind = t.def.scenery, st = kind === 'endurance' ? LOIRE : kind === 'coast' ? ALENTEJO : null; if (!st) return;
+  const sea = S.theme.sea ?? -1e9, at = (o: { x: number; z: number; yaw: number }, x: number, z: number, turn = 0) => { const c = Math.cos(o.yaw), s = Math.sin(o.yaw); return { x: o.x + x * c + z * s, z: o.z - x * s + z * c, yaw: o.yaw + turn }; };
+  const stand = (o: { x: number; z: number; yaw: number }, w: number, l: number, steep: number, gap = 5): Spot | null => { let lo = 1e9, hi = -1e9; for (const a of [-0.5, 0, 0.5]) for (const b of [-0.5, 0, 0.5]) { const q = at(o, a * w, b * l); if (S.clearance(q.x, q.z) < gap) return null; const y = S.groundY(q.x, q.z); lo = Math.min(lo, y); hi = Math.max(hi, y); } return hi - lo > steep || lo < sea + 4 ? null : { ...o, y: hi - 0.25, low: lo }; };
+  // Plots along both sides of a lane, the church in the middle; what does not fit is left out
+  const lay = (k: number) => { const rng = new Rng(`${t.def.id}village${k}`), i = rng.int(0, t.n - 1), sg = rng.next() < 0.5 ? 1 : -1, o = beside(S, i, sg, rng.range(46, 82)), list: { p: Spot; w: number; l: number; f: number }[] = [], big = Math.abs(o.y - t.y[o.j]) > 16 ? null : stand(at(o, 0, -22), 12, 28, 4.5); if (!big) return null;
+    for (const [z, turn] of [[11, Math.PI], [-11, 0], [-36, Math.PI], [-52, 0]]) for (let x = -72 + rng.range(0, 8); x < 72; ) { const w = rng.range(7.5, 13), l = rng.range(6.5, 8.5), c = x + w / 2, d = z + rng.range(-1.5, 1.5); x += w + (rng.next() < 0.45 ? rng.range(0.3, 1) : rng.range(4, 11)); if (z < 0 && Math.abs(c) < 15 && z > -40) continue; if (z < -20 && rng.next() < 0.4) continue; const p = stand(at(o, c, d, turn + rng.range(-0.05, 0.05)), w + 3.4, l, 3.2); if (p) list.push({ p, w, l, f: rng.next() < 0.68 ? 2 : 1 }); } return { rng, o, list, big, k }; };
+  const all = []; for (let k = 0; k < 160; k++) { const v = lay(k); if (v && v.list.length > 9) all.push(v); } all.sort((a, b) => b.list.length - a.list.length); const made: typeof all = [];
+  for (const v of all) { if (made.length >= 3) break; if (made.some((m) => Math.hypot(m.o.x - v.o.x, m.o.z - v.o.z) < 420)) continue; made.push(v); }
+  const night = S.time === 'night', mat = yard(S).mat;
+  for (const { rng, o, list, big } of made) {
+    const k = new Kit(3), sm = new Kit(3), h: Hand = { S, k, sm, st, rng, lit: night ? 0.5 : S.time === 'noon' ? 0 : 0.28 }, dust = fin(st.ground, 0.96, 0, { dirt: 0.6 }), P = (x: number, z: number, u: number): [number, number, number] => { const q = at(o, x, z); return [q.x, S.groundY(q.x, q.z) + u, q.z]; };
+    k.at(0, 0, 0); for (let x = -75; x < 75; x += 5) { const q = Math.abs(x + 2.5) < 13 ? [-12.5, -7.5, -2.7, 2.7] : [-2.7, 0, 2.7]; for (let e = 0; e < q.length - 1; e++) k.quad(P(x, q[e + 1], 0.1), P(x + 5, q[e + 1], 0.1), P(x + 5, q[e], 0.1), P(x, q[e], 0.1), dust); } // the lane follows the land
+    const stone = tint(F.concrete, st.tiles ? 0xdcd8ce : 0x9c9078, { dirt: 0.8 }), lean = (x: number, z: number): [number, number, number] => P(x, z, 0.95); for (let x = -76; x < 76; x += 4) if (Math.abs(x + 2) > 5) { k.quad(P(x, 21, -0.6), P(x + 4, 21, -0.6), lean(x + 4, 21), lean(x, 21), stone); k.quad(P(x + 4, 20.6, -0.6), P(x, 20.6, -0.6), lean(x, 20.6), lean(x + 4, 20.6), stone); k.quad(lean(x, 21), lean(x + 4, 21), lean(x + 4, 20.6), lean(x, 20.6), stone); } // wall round the gardens
+    for (let i = 0; i < 5; i++) { const q = at(o, rng.range(-68, 68), rng.pick([-1.9, 1.9]), Math.PI / 2); park(S, { ...q, y: S.groundY(q.x, q.z) + 0.12 }, 0, 0, 0, 0, rng.int(0, 3), rng.pick(PAINT)); }
+    church(h, big); for (const e of list) house(h, e.p, e.w, e.l, e.f);
+    for (const e of list) occupy(S, e.p.x, e.p.z, e.p.yaw, e.w + 5, e.l + 5); occupy(S, big.x, big.z, big.yaw, 14, 32); occupy(S, o.x, o.z, o.yaw, 150, 8); const g = at(o, 0, 36); occupy(S, g.x, g.z, g.yaw, 84, 34); // and a clear view to it from the road
+    S.mesh(k.geometry(), mat, { cast: casts(S), receive: casts(S), reach: 1600 }); if (S.q.level) S.mesh(sm.geometry(), mat, { receive: casts(S), reach: REACH.fence });
+  }
+  // A landmark on high ground
+  let best: Spot | null = null, top = -1e9; for (let k = 0; k < 90; k++) { const rng = new Rng(`${t.def.id}mark${k}`), o = beside(S, rng.int(0, t.n - 1), rng.next() < 0.5 ? 1 : -1, rng.range(28, 70)), p = stand(o, 8, 8, 3); if (p && p.y - t.y[o.j] > top && p.y - t.y[o.j] < 22) { top = p.y - t.y[o.j]; best = p; } }
+  if (best) { const k = new Kit(4); (st.tiles ? mill : water)({ S, k, sm: k, st, rng: new Rng('mark'), lit: 0 }, best); occupy(S, best.x, best.z, best.yaw, 13, 13); const g = at(best, 0, 24); occupy(S, g.x, g.z, g.yaw, 26, 42); S.mesh(k.geometry(), mat, { cast: casts(S), receive: casts(S), reach: 1600 }); }
+}

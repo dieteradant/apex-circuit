@@ -1,0 +1,4 @@
+// One track, forward / reverse / wet, with several cars. Flags anything that looks wrong.
+import { Track } from '../src/track/track'; import { trackById } from '../src/data/tracks'; import { soloLap } from './lap';
+const [, , id, cars, laps = '1'] = process.argv;
+for (const [rev, wet] of [[false, 0], [true, 0], [false, 1], [true, 1]] as const) { const t = new Track(trackById(id), rev); for (const c of cars.split(',')) { const r = soloLap(c, t, wet, 0.985, +laps), best = Math.min(...r.times); const bad = !r.times.length || r.hits > 0 || r.resets > 0 || r.off > 1.5 || best / r.predicted > 1.12; console.log(`${bad ? '!!' : 'ok'} ${t.key.padEnd(16)} ${wet ? 'wet' : 'dry'} ${c.padEnd(22)} ${best.toFixed(1)} pred ${r.predicted.toFixed(1)} off ${r.off.toFixed(1)} hits ${r.hits} resets ${r.resets} top ${r.top.toFixed(0)}`); } }
