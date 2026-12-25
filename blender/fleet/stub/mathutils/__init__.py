@@ -1,0 +1,1 @@
+Vector=lambda x:x

@@ -1,0 +1,81 @@
+PROPORTIONS of the 74 drawings against ranges for real cars of the class and decade
+The ranges come from general knowledge of such cars; they were not looked up, and they were written down after the drawings were measured, so "no star" is a plausibility check and not a proof. A star marks a value outside. Length, width, height, wheelbase and wheel size are the game data and were not changed.
+front = front overhang / length, wheel = tyre diameter / height, screen = angle from the vertical in degrees, L/H = length / height, base = wheelbase / length, dash = windscreen foot behind the front axle in m, glass = glass height / height.
+
+class                   car                           year front   wheel   screen  L/H     base    dash  glass
+GT and touring racer    shirogane-raiden-lm           2015 0.204   0.551   64      3.74    0.585    0.56  0.33
+GT and touring racer    wrenfield-peregrine-gte       2017 0.211   0.565   65      3.71    0.583    0.78  0.31
+GT and touring racer    stallard-meridian-c-r         2018 0.210   0.583   64      3.84    0.588    0.81  0.32
+GT and touring racer    barrimal-larrikin-thousand    2018 0.196   0.530   65      3.71    0.576    0.44  0.33
+GT and touring racer    reinhalt-elf-pokal            2019 0.226   0.560   63      3.65    0.539    0.36  0.33
+city car                zelenka-mravenec              1994 0.195   0.383   57      2.69    0.641    0.14  0.36
+city car                auvrel-piaf-1-2               1996 0.176   0.387   62      2.42    0.683   -0.08  0.38
+city car                daon-nabi                     2008 0.197   0.378   63      2.41    0.669   -0.08  0.33
+city car                daon-nabi-e                   2022 0.151   0.369   55      2.29    0.717   -0.10  0.35
+coupe                   shirogane-tsubame-1-6         1987 0.184   0.433   57      3.14    0.574    0.44  0.36
+coupe                   shirogane-hibari-r            1993 0.217   0.512   59      3.49    0.566    0.50  0.35
+coupe                   daon-hwasal-2-0               1999 0.220   0.458   65      3.31    0.569    0.24  0.34
+coupe                   shirogane-raiden-gt           1999 0.189   0.485   59      3.38    0.580    0.52  0.34
+coupe                   shirogane-tsubame-spec-s      2000 0.206   0.484   62      3.44    0.570    0.42  0.34
+coupe                   shirogane-raiden-gt-x         2011 0.198   0.511   62      3.41    0.595    0.56  0.33
+electric crossover      stallard-dynamo               2022 0.183   0.450   62      2.95    0.631    0.14  0.34
+electric crossover      daon-bitgoe-e                 2023 0.177   0.467   63      3.05    0.636   -0.02  0.34
+estate                  reinhalt-r27-touring          1995 0.194   0.453   59      3.24    0.579    0.34  0.36
+estate                  norrvik-n1-touring            1995 0.196   0.459   57      3.48    0.568    0.30  0.37
+estate                  norrvik-85-r                  1996 0.195   0.442   56      3.27    0.565    0.30  0.36
+estate                  zelenka-oktan-rs              2017 0.192   0.448   66      3.23    0.573    0.20  0.33
+hatch                   reinhalt-kompakt-i            1984 0.207   0.407   56      2.73    0.628    0.17  0.35
+hatch                   auvrel-mistral-16s            1991 0.198   0.417   59      2.72    0.644    0.20  0.37
+hatch                   barrimal-skink                1999 0.213   0.414   63      2.79    0.626    0.12  0.36
+hatch                   auvrel-lutin-rs               2004 0.208   0.423   64      2.70    0.646    0.06  0.35
+hatch                   auvrel-mistral-glace          2018 0.206   0.478   61      3.21    0.612    0.27  0.33
+hatch                   daon-geum-n                   2019 0.202   0.448   66      2.99    0.611    0.13  0.33
+hatch                   auvrel-mistral-trophee        2019 0.205   0.451   66      3.04    0.610    0.14  0.33
+hatch                   auvrel-eclat                  2023 0.194   0.431   64      2.68    0.634   -0.02  0.34
+long-bonnet coupe       wrenfield-merlin-e            1963 0.212   0.533   53      3.65    0.548    1.00  0.33
+long-bonnet coupe       stallard-drover-302           1969 0.195   0.523   61      3.71    0.577    0.80  0.34
+long-bonnet coupe       stallard-drover-428           1970 0.194   0.523   59      3.74    0.574    0.82  0.33
+long-bonnet coupe       barrimal-goanna               1971 0.173   0.496   57      3.42    0.610    0.60  0.34
+long-bonnet coupe       norrvik-skagen                1972 0.193   0.484   55      3.40    0.563    0.62  0.35
+long-bonnet coupe       wrenfield-peregrine           2005 0.187   0.548   64      3.48    0.594    0.76  0.31
+long-bonnet coupe       stallard-meridian-c           2009 0.204   0.548   63      3.58    0.606    0.80  0.32
+long-bonnet coupe       stallard-drover-gt            2015 0.196   0.507   64      3.46    0.569    0.70  0.31
+long-bonnet coupe       torvani-imperatrice           2017 0.211   0.555   63      3.64    0.584    0.80  0.32
+long-bonnet coupe       stallard-drover-hellion       2020 0.195   0.507   61      3.44    0.603    0.78  0.31
+mid-engined berlinetta  torvani-saetta                1978 0.226   0.571   67      3.78    0.553    0.10  0.35
+mid-engined berlinetta  torvani-tempesta-v12          1988 0.217   0.626   69      3.87    0.604   -0.02  0.32
+mid-engined berlinetta  zelenka-drak                  1991 0.223   0.586   69      3.96    0.568    0.10  0.33
+mid-engined berlinetta  torvani-falchetto             2010 0.225   0.570   69      3.74    0.585    0.14  0.33
+mid-engined berlinetta  norrvik-vidar                 2016 0.219   0.634   71      4.02    0.591   -0.06  0.32
+mid-engined berlinetta  torvani-falchetto-gtc         2016 0.224   0.593   70      3.86    0.588    0.14  0.33
+mid-engined berlinetta  wrenfield-osprey              2018 0.237   0.583   71      3.78    0.588    0.02  0.33
+mid-engined berlinetta  torvani-aurora                2021 0.240   0.597   70      3.96    0.563    0.08  0.33
+open two-seater         torvani-velina-1600           1967 0.195   0.484   38      3.36    0.549    0.56  0.33
+open two-seater         shirogane-kaze                1994 0.199   0.472   46      3.21    0.575    0.43  0.34
+open two-seater         wrenfield-linnet              1996 0.195   0.527   53      3.32    0.618    0.42  0.34
+open two-seater         stallard-rattler              1996 0.215   0.607   55      3.97    0.548    1.06  0.29
+open two-seater         wrenfield-linnet-r            2012 0.205   0.540   53      3.45    0.590    0.42  0.35
+open two-seater         shirogane-kodama-midget       2016 0.178   0.466   51      2.88    0.674    0.31  0.32
+rear-engined coupe      auvrel-cigale-1600            1971 0.208   0.513   61      3.41    0.545    0.39  0.35
+rear-engined coupe      reinhalt-elf-2-7              1973 0.218   0.477   56      3.19    0.547    0.35  0.34
+rear-engined coupe      reinhalt-elf-s                2012 0.214   0.528   62      3.45    0.546    0.36  0.33
+saloon from 1996        reinhalt-r35                  2001 0.168   0.474   62      3.28    0.608    0.50  0.33
+saloon from 1996        norrvik-fjell-rx              2001 0.201   0.442   60      3.06    0.575    0.27  0.33
+saloon from 1996        zelenka-oktan-1-8t            2001 0.201   0.436   63      3.15    0.557    0.20  0.34
+saloon from 1996        reinhalt-r50                  2006 0.177   0.463   63      3.31    0.595    0.52  0.33
+saloon from 1996        barrimal-larrikin-ss          2007 0.178   0.469   63      3.33    0.597    0.46  0.33
+saloon from 1996        daon-taeyang-3-3t             2018 0.175   0.489   69      3.45    0.600    0.42  0.32
+saloon from 1996        norrvik-polhem                2021 0.183   0.480   65      3.11    0.594    0.12  0.31
+saloon to 1995          barrimal-larrikin-v8          1982 0.176   0.474   56      3.44    0.567    0.50  0.35
+saloon to 1995          zelenka-130-r                 1983 0.168   0.424   54      3.07    0.576    0.42  0.36
+saloon to 1995          norrvik-24-turbo              1984 0.190   0.434   52      3.35    0.553    0.36  0.33
+saloon to 1995          reinhalt-r20                  1988 0.168   0.445   57      3.18    0.589    0.50  0.34
+sports prototype        torvani-p5                    1971 0.206   0.704   60      4.45    0.550    0.10  0.33
+sports prototype        wrenfield-wr-9                1988 0.213   0.680   61      4.66    0.567    0.02  0.33
+sports prototype        reinhalt-rl-2                 2003 0.213   0.686   67      4.56    0.587    0.18  0.34
+sports prototype        zelenka-zp-1                  2010 0.214   0.610   63      4.19    0.591    0.18  0.36
+sports prototype        daon-volta-lm                 2024 0.213   0.673   59      4.52    0.596   -0.02  0.34
+tiny box                wrenfield-finch               1965 0.179   0.370   44      2.26    0.666    0.20  0.37
+tiny box                shirogane-kodama-660          1998 0.156   0.349   48      2.20    0.715   -0.10  0.38
+
+values outside: 0

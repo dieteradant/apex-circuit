@@ -1,0 +1,67 @@
+PARTS THE KIT DOES NOT HAVE YET, most needed first. The places and sizes stand in the MISSING list at the top of each cars/<id>.py.
+Written against fleet/src as it was on 25 December 2026, 15:30.
+
+22 cars  painted post or bar in front of a grille opening
+         bodies: city95, elf-pokal19, estate95, ev-cross22, gtr-front17, hatch87, muscle17, muscle70, n1-95, nv-ev21, ostra16, raiden11, rattler96, rh-saloon88, saloon01, saloon83, thousand18, vidar16, wedge90
+19 cars  crease on the nose (endcreases key of the kit, line given but not converted)
+         bodies: cigale71, city95, coupe99, elf73, ev-cross22, ev-small22, glace18, hatch02, hatch19, hatch87, linnet12, linnet96, mid19, nv-ev21, soft93, wr9-88, zl-rear83
+18 cars  box flares: a set-out panel round the wheel arch with its own edge (now only a wider lip and a swelling)
+         bodies: coupe99, elf-pokal19, ev-cross22, ev-small22, glace18, gtr-front17, muscle17, n1-95, nv-ev21, ostra16, raiden11, rh-saloon88, saloon01, saloon83, thousand18, wedge90
+17 cars  light line across the car in one piece (check that the guide crosses the middle)
+         bodies: coupe99, elf-pokal19, elf12, estate17, ev-cross22, ev-small22, falchetto10, gt-front17, hatch19, mid19, ostra16, saloon04, thousand18, volta24, wr9-88
+15 cars  lamps that sit inside a sunk black band (the band is an opening, the lamps are cut again on top of it: order of cutting)
+         bodies: estate95, ev-cross22, hatch02, hatch87, kei98, muscle17, muscle70, n1-95, rh-saloon88, saloon83, tsubame87
+13 cars  race dress: cage, race seat, nets, tow hooks, number panels, centre-lock nuts (hero kit has them in src/race)
+         bodies: elf-pokal19, glace18, gtr-front17, lmp03, n1-95, ostra16, p5-71, thousand18, volta24, wr9-88
+12 cars  bright line on the nose
+         bodies: finch65, gt07, gtr-front17, hatch02, merlin63, muscle70, saloon01, saloon04, thousand18, velina67
+12 cars  wing on swan necks: feet that come from above
+         bodies: elf-pokal19, glace18, gtr-front17, lmp03, n1-95, ostra16, thousand18, volta24, wr9-88
+12 cars  flat splitter plate under the nose, wider than the lip
+         bodies: elf-pokal19, gtr-front17, linnet12, lmp03, n1-95, ostra16, thousand18, vidar16, volta24
+11 cars  low bonnet between the wheels: panels.Lines cuts the wheel opening on everything beyond w .35, so it would open the bonnet; use arch_in of this file as the limit (one word in panels.py, tried in design/kit2)
+         bodies: gt07, gtr-front17, lmp03, ostra16, p5-71, saetta78, volta24, wedge90, wr9-88
+10 cars  window pillar in body colour or chrome (now all pillars are black)
+         bodies: cigale71, ev-small22, finch65, hatch02, kei98, merlin63, muscle70, skagen72
+10 cars  part above the body (hoop, headrest, fin, roof duct, lamp pod), material black
+         bodies: kaze94, linnet12, linnet96, lmp03, midget16, p5-71, rattler96, velina67, wr9-88
+ 9 cars  dark ribs across the tail lamp (block lamp with ribs)
+         bodies: elf73, estate95, hatch87, n1-95, rh-saloon88, saloon83, wedge90
+ 9 cars  louvres  on the back window or engine lid
+         bodies: elf12, elf73, falchetto10, midget16, p5-71, saetta78, wedge90, wr9-88
+ 8 cars  open cockpit: opening in the top skin with rolled edge, tub, rear deck behind the seats
+         bodies: kaze94, linnet12, linnet96, lmp03, midget16, rattler96, velina67
+ 8 cars  windscreen with frame standing free
+         bodies: kaze94, linnet12, linnet96, lmp03, midget16, rattler96, velina67
+ 7 cars  crease on the tail (endcreases key of the kit, line given but not converted)
+         bodies: city95, glace18, gt-front17, hatch02, hatch19, hatch87, soft93
+ 6 cars  pop-up lamps: only the closed lid exists, no raised lamp
+         bodies: kaze94, saetta78, soft93, tsubame87, wedge90
+ 6 cars  glass cover over the engine
+         bodies: falchetto10, mid19, p5-71, vidar16, wr9-88
+ 4 cars  part above the body (hoop, headrest, fin, roof duct, lamp pod), material body
+         bodies: lmp03, midget16, volta24
+ 3 cars  stripes on the bonnet (paint, belongs to the livery)
+         bodies: muscle17, muscle70
+ 3 cars  narrow canopy between free standing wings: check the join by eye, the kit was made for road cars
+         bodies: p5-71, volta24, wr9-88
+ 2 cars  chrome line on the flank
+         bodies: gt07, gtr-front17
+ 2 cars  part above the body (hoop, headrest, fin, roof duct, lamp pod), material gloss
+         bodies: glace18, mid19
+ 2 cars  rear wheel larger than front
+         bodies: vidar16, wedge90
+ 1 cars  line on the flank (slat)
+         bodies: zl-rear83
+ 1 cars  louvres on the bonnet
+         bodies: merlin63
+ 1 cars  part above the body (hoop, headrest, fin, roof duct, lamp pod), material pipe
+         bodies: velina67
+ 1 cars  exhaust pipe along the sill
+         bodies: rattler96
+ 1 cars  stripe on the flank (paint, belongs to the livery)
+         bodies: muscle70
+ 1 cars  rear wheel partly covered: opening ends at h 0.52
+         bodies: wr9-88
+ 1 cars  removable wheel cover over the rear wheel
+         bodies: wr9-88

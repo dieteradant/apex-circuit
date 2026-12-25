@@ -1,0 +1,3 @@
+set -o pipefail; cd ~/apex-render/fleet; export CAR=try-finch OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
+~/apex-render/blender/blender -b --python-exit-code 1 --python $HOME/apex-render/fleet/src/export.py -- near 2>&1 | grep --line-buffered -v '^Fra:\|^Saved\|^ Time\|Remaining\|^$\|Rendered\|| render\|width .* line' || exit 1
+~/apex-render/blender/blender -b --python-exit-code 1 --python $HOME/apex-render/fleet/src/scene.py -- w=1280 spp=32 tag=try-finch_ shots=front34@#23513f,rear34@white,lamp@dark 2>&1 | grep --line-buffered -v '^Fra:\|^Saved\|^ Time\|Remaining\|^$\|Rendered\|| render\|width .* line' || exit 1

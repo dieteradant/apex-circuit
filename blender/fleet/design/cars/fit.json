@@ -1,0 +1,1891 @@
+{
+ "reinhalt-r20": {
+  "rep": {
+   "side_mean": 2.001,
+   "side_p95": 5.909,
+   "side_max": 15.083,
+   "side_at": 3.551,
+   "plan_mean": 15.118,
+   "plan_max": 43.994,
+   "sect_mean": 16.253,
+   "sect_max": 32.629,
+   "sect_at": 0.685,
+   "length": 4.35,
+   "wide": 1.666,
+   "W": 1.68,
+   "height": 1.369,
+   "H": 1.37,
+   "over_front": 0.175,
+   "over_rear": 0.312
+  },
+  "miss": [
+   "3 dark ribs across the tail lamp (block lamp with ribs)",
+   "box flares: a set-out panel round the wheel arch, 55 mm wide with its own edge (now only a wider lip and a swelling)",
+   "lamps that sit inside a sunk black band (the band is an opening, the lamps are cut again on top of it: order of cutting)",
+   "painted post or bar in front of a grille opening (front view [-0.035, 0.035, 0.545, 0.715])"
+  ]
+ },
+ "reinhalt-r35": {
+  "rep": {
+   "side_mean": 2.372,
+   "side_p95": 7.759,
+   "side_max": 17.661,
+   "side_at": 3.665,
+   "plan_mean": 11.252,
+   "plan_max": 39.624,
+   "sect_mean": 11.212,
+   "sect_max": 49.746,
+   "sect_at": 1.315,
+   "length": 4.49,
+   "wide": 1.779,
+   "W": 1.78,
+   "height": 1.369,
+   "H": 1.37,
+   "over_front": 0.138,
+   "over_rear": 0.307
+  },
+  "miss": []
+ },
+ "reinhalt-r50": {
+  "rep": {
+   "side_mean": 2.148,
+   "side_p95": 7.135,
+   "side_max": 13.211,
+   "side_at": 3.928,
+   "plan_mean": 13.866,
+   "plan_max": 48.041,
+   "sect_mean": 12.144,
+   "sect_max": 54.496,
+   "sect_at": 1.415,
+   "length": 4.86,
+   "wide": 1.847,
+   "W": 1.85,
+   "height": 1.469,
+   "H": 1.47,
+   "over_front": 0.177,
+   "over_rear": 0.346
+  },
+  "miss": []
+ },
+ "barrimal-larrikin-ss": {
+  "rep": {
+   "side_mean": 2.167,
+   "side_p95": 8.266,
+   "side_max": 14.931,
+   "side_at": 3.98,
+   "plan_mean": 13.672,
+   "plan_max": 40.761,
+   "sect_mean": 11.515,
+   "sect_max": 56.969,
+   "sect_at": 1.415,
+   "length": 4.89,
+   "wide": 1.899,
+   "W": 1.9,
+   "height": 1.469,
+   "H": 1.47,
+   "over_front": 0.174,
+   "over_rear": 0.336
+  },
+  "miss": [
+   "bright line on the nose (front view [-0.41, 0.41, 0.665, 0.665])",
+   "light line across the car in one piece (check that the guide crosses the middle)"
+  ]
+ },
+ "norrvik-24-turbo": {
+  "rep": {
+   "side_mean": 1.906,
+   "side_p95": 5.19,
+   "side_max": 14.436,
+   "side_at": 3.745,
+   "plan_mean": 17.389,
+   "plan_max": 63.311,
+   "sect_mean": 5.595,
+   "sect_max": 11.429,
+   "sect_at": 1.1,
+   "length": 4.79,
+   "wide": 1.694,
+   "W": 1.71,
+   "height": 1.43,
+   "H": 1.43,
+   "over_front": 0.261,
+   "over_rear": 0.335
+  },
+  "miss": [
+   "2 dark ribs across the tail lamp (block lamp with ribs)"
+  ]
+ },
+ "barrimal-larrikin-v8": {
+  "rep": {
+   "side_mean": 1.815,
+   "side_p95": 4.543,
+   "side_max": 10.577,
+   "side_at": 3.809,
+   "plan_mean": 19.823,
+   "plan_max": 61.923,
+   "sect_mean": 14.295,
+   "sect_max": 31.207,
+   "sect_at": 0.67,
+   "length": 4.71,
+   "wide": 1.718,
+   "W": 1.72,
+   "height": 1.369,
+   "H": 1.37,
+   "over_front": 0.141,
+   "over_rear": 0.268
+  },
+  "miss": [
+   "4 dark ribs across the tail lamp (block lamp with ribs)",
+   "box flares: a set-out panel round the wheel arch, 50 mm wide with its own edge (now only a wider lip and a swelling)",
+   "lamps that sit inside a sunk black band (the band is an opening, the lamps are cut again on top of it: order of cutting)",
+   "painted post or bar in front of a grille opening (front view [-0.42, 0.42, 0.618, 0.618])"
+  ]
+ },
+ "norrvik-fjell-rx": {
+  "rep": {
+   "side_mean": 1.953,
+   "side_p95": 5.5,
+   "side_max": 13.231,
+   "side_at": 3.446,
+   "plan_mean": 15.828,
+   "plan_max": 48.912,
+   "sect_mean": 22.781,
+   "sect_max": 53.929,
+   "sect_at": 1.385,
+   "length": 4.4,
+   "wide": 1.768,
+   "W": 1.77,
+   "height": 1.439,
+   "H": 1.44,
+   "over_front": 0.212,
+   "over_rear": 0.346
+  },
+  "miss": [
+   "box flares: a set-out panel round the wheel arch, 45 mm wide with its own edge (now only a wider lip and a swelling)",
+   "bright line on the nose (front view [-0.117, -0.117, 0.6, 0.715])",
+   "bright line on the nose (front view [-0.233, -0.233, 0.6, 0.715])"
+  ]
+ },
+ "zelenka-oktan-1-8t": {
+  "rep": {
+   "side_mean": 2.029,
+   "side_p95": 6.155,
+   "side_max": 11.302,
+   "side_at": -0.796,
+   "plan_mean": 11.21,
+   "plan_max": 32.486,
+   "sect_mean": 9.598,
+   "sect_max": 24.812,
+   "sect_at": 0.635,
+   "length": 4.51,
+   "wide": 1.729,
+   "W": 1.73,
+   "height": 1.429,
+   "H": 1.43,
+   "over_front": 0.233,
+   "over_rear": 0.34
+  },
+  "miss": [
+   "painted post or bar in front of a grille opening (front view [-0.32, 0.32, 0.612, 0.612])",
+   "painted post or bar in front of a grille opening (front view [-0.32, 0.32, 0.655, 0.655])",
+   "painted post or bar in front of a grille opening (front view [-0.32, 0.32, 0.698, 0.698])"
+  ]
+ },
+ "zelenka-130-r": {
+  "rep": {
+   "side_mean": 2.055,
+   "side_p95": 4.843,
+   "side_max": 11.976,
+   "side_at": 2.609,
+   "plan_mean": 10.195,
+   "plan_max": 37.547,
+   "sect_mean": 5.09,
+   "sect_max": 21.983,
+   "sect_at": 1.285,
+   "length": 4.17,
+   "wide": 1.617,
+   "W": 1.63,
+   "height": 1.359,
+   "H": 1.36,
+   "over_front": 0.219,
+   "over_rear": 0.314
+  },
+  "miss": [
+   "crease on the nose: endcreases, line in the front view [(-0.4, 0.63), (-0.28, 0.6), (0.28, 0.6), (0.4, 0.63)]",
+   "line on the flank (slat), side view [(2.44, 0.93), (2.44, 1.08)]",
+   "line on the flank (slat), side view [(2.485, 0.93), (2.485, 1.052)]",
+   "line on the flank (slat), side view [(2.53, 0.93), (2.53, 1.024)]",
+   "line on the flank (slat), side view [(2.575, 0.93), (2.575, 0.996)]"
+  ]
+ },
+ "norrvik-polhem": {
+  "rep": {
+   "side_mean": 2.012,
+   "side_p95": 5.338,
+   "side_max": 10.532,
+   "side_at": 3.058,
+   "plan_mean": 18.415,
+   "plan_max": 43.003,
+   "sect_mean": 19.551,
+   "sect_max": 43.792,
+   "sect_at": 1.415,
+   "length": 4.61,
+   "wide": 1.858,
+   "W": 1.86,
+   "height": 1.479,
+   "H": 1.48,
+   "over_front": 0.237,
+   "over_rear": 0.351
+  },
+  "miss": [
+   "box flares: a set-out panel round the wheel arch, 30 mm wide with its own edge (now only a wider lip and a swelling)",
+   "crease on the nose: endcreases, line in the front view [(-0.47, 0.69), (0.47, 0.69)]",
+   "painted post or bar in front of a grille opening (front view [0.0, 0.49, 0.665, 0.855])"
+  ]
+ },
+ "shirogane-tsubame-1-6": {
+  "rep": {
+   "side_mean": 2.152,
+   "side_p95": 5.934,
+   "side_max": 16.694,
+   "side_at": 3.288,
+   "plan_mean": 10.591,
+   "plan_max": 35.722,
+   "sect_mean": 4.087,
+   "sect_max": 9.146,
+   "sect_at": 1.135,
+   "length": 4.18,
+   "wide": 1.622,
+   "W": 1.63,
+   "height": 1.329,
+   "H": 1.33,
+   "over_front": 0.172,
+   "over_rear": 0.322
+  },
+  "miss": [
+   "lamps that sit inside a sunk black band (the band is an opening, the lamps are cut again on top of it: order of cutting)",
+   "pop-up lamps: only the closed lid exists, no raised lamp"
+  ]
+ },
+ "shirogane-hibari-r": {
+  "rep": {
+   "side_mean": 2.376,
+   "side_p95": 6.683,
+   "side_max": 14.242,
+   "side_at": -0.852,
+   "plan_mean": 12.642,
+   "plan_max": 41.588,
+   "sect_mean": 21.667,
+   "sect_max": 43.531,
+   "sect_at": 0.495,
+   "length": 4.29,
+   "wide": 1.756,
+   "W": 1.76,
+   "height": 1.23,
+   "H": 1.23,
+   "over_front": 0.097,
+   "over_rear": 0.21
+  },
+  "miss": [
+   "pop-up lamps: only the closed lid exists, no raised lamp"
+  ]
+ },
+ "daon-hwasal-2-0": {
+  "rep": {
+   "side_mean": 2.142,
+   "side_p95": 6.401,
+   "side_max": 13.5,
+   "side_at": -0.819,
+   "plan_mean": 12.494,
+   "plan_max": 42.514,
+   "sect_mean": 14.891,
+   "sect_max": 31.975,
+   "sect_at": 0.565,
+   "length": 4.34,
+   "wide": 1.727,
+   "W": 1.73,
+   "height": 1.309,
+   "H": 1.31,
+   "over_front": 0.212,
+   "over_rear": 0.307
+  },
+  "miss": [
+   "crease on the nose: endcreases, line in the front view [(-0.3, 0.535), (0.0, 0.58), (0.3, 0.535)]",
+   "crease on the tail: endcreases, line in the rear view [(-0.38, 0.8), (0.0, 0.85), (0.38, 0.8)]"
+  ]
+ },
+ "wrenfield-peregrine": {
+  "rep": {
+   "side_mean": 2.338,
+   "side_p95": 7.777,
+   "side_max": 14.042,
+   "side_at": -0.712,
+   "plan_mean": 12.574,
+   "plan_max": 46.544,
+   "sect_mean": 21.228,
+   "sect_max": 41.08,
+   "sect_at": 0.55,
+   "length": 4.38,
+   "wide": 1.868,
+   "W": 1.87,
+   "height": 1.26,
+   "H": 1.26,
+   "over_front": 0.124,
+   "over_rear": 0.233
+  },
+  "miss": [
+   "bright line on the nose (front view [-0.285, 0.285, 0.41, 0.41])",
+   "line on the flank (chrome), side view [(0.42, 0.6), (0.62, 0.625)]"
+  ]
+ },
+ "stallard-meridian-c": {
+  "rep": {
+   "side_mean": 2.438,
+   "side_p95": 7.096,
+   "side_max": 11.583,
+   "side_at": -0.767,
+   "plan_mean": 13.794,
+   "plan_max": 75.441,
+   "sect_mean": 21.363,
+   "sect_max": 46.528,
+   "sect_at": 0.6,
+   "length": 4.44,
+   "wide": 1.838,
+   "W": 1.84,
+   "height": 1.24,
+   "H": 1.24,
+   "over_front": 0.109,
+   "over_rear": 0.253
+  },
+  "miss": [
+   "low bonnet between the wheels: panels.Lines cuts the wheel opening on everything beyond w .35, so it would open the bonnet; use arch_in of this file as the limit (one word in panels.py, tried in design/kit)"
+  ]
+ },
+ "stallard-dynamo": {
+  "rep": {
+   "side_mean": 1.962,
+   "side_p95": 5.299,
+   "side_max": 11.155,
+   "side_at": -0.753,
+   "plan_mean": 14.732,
+   "plan_max": 49.903,
+   "sect_mean": 16.261,
+   "sect_max": 69.97,
+   "sect_at": 1.535,
+   "length": 4.72,
+   "wide": 1.864,
+   "W": 1.88,
+   "height": 1.599,
+   "H": 1.6,
+   "over_front": 0.29,
+   "over_rear": 0.405
+  },
+  "miss": [
+   "crease on the nose: endcreases, line in the front view [(-0.38, 0.66), (0.38, 0.66)]",
+   "painted post or bar in front of a grille opening (front view [0.0, 0.4, 0.6, 0.82])"
+  ]
+ },
+ "daon-bitgoe-e": {
+  "rep": {
+   "side_mean": 1.905,
+   "side_p95": 4.872,
+   "side_max": 7.816,
+   "side_at": 3.41,
+   "plan_mean": 19.96,
+   "plan_max": 76.319,
+   "sect_mean": 22.23,
+   "sect_max": 43.199,
+   "sect_at": 0.71,
+   "length": 4.72,
+   "wide": 1.938,
+   "W": 1.94,
+   "height": 1.55,
+   "H": 1.55,
+   "over_front": 0.228,
+   "over_rear": 0.285
+  },
+  "miss": [
+   "box flares: a set-out panel round the wheel arch, 45 mm wide with its own edge (now only a wider lip and a swelling)",
+   "lamps that sit inside a sunk black band (the band is an opening, the lamps are cut again on top of it: order of cutting)",
+   "light line across the car in one piece (check that the guide crosses the middle)",
+   "painted post or bar in front of a grille opening (front view [0.0, 0.8, 0.35, 0.55])"
+  ]
+ },
+ "norrvik-skagen": {
+  "rep": {
+   "side_mean": 2.585,
+   "side_p95": 11.458,
+   "side_max": 16.869,
+   "side_at": 2.955,
+   "plan_mean": 11.163,
+   "plan_max": 43.17,
+   "sect_mean": 8.181,
+   "sect_max": 19.808,
+   "sect_at": 0.79,
+   "length": 4.35,
+   "wide": 1.698,
+   "W": 1.7,
+   "height": 1.28,
+   "H": 1.28,
+   "over_front": 0.172,
+   "over_rear": 0.218
+  },
+  "miss": [
+   "window pillar in body colour or chrome (now all pillars are black)"
+  ]
+ },
+ "daon-taeyang-3-3t": {
+  "rep": {
+   "side_mean": 2.663,
+   "side_p95": 7.734,
+   "side_max": 14.664,
+   "side_at": 3.945,
+   "plan_mean": 12.551,
+   "plan_max": 34.75,
+   "sect_mean": 13.44,
+   "sect_max": 30.015,
+   "sect_at": 0.705,
+   "length": 4.83,
+   "wide": 1.867,
+   "W": 1.87,
+   "height": 1.399,
+   "H": 1.4,
+   "over_front": 0.179,
+   "over_rear": 0.301
+  },
+  "miss": []
+ },
+ "reinhalt-kompakt-i": {
+  "rep": {
+   "side_mean": 1.99,
+   "side_p95": 3.691,
+   "side_max": 28.004,
+   "side_at": 2.89,
+   "plan_mean": 9.462,
+   "plan_max": 34.06,
+   "sect_mean": 6.25,
+   "sect_max": 25.764,
+   "sect_at": 1.335,
+   "length": 3.82,
+   "wide": 1.617,
+   "W": 1.63,
+   "height": 1.4,
+   "H": 1.4,
+   "over_front": 0.262,
+   "over_rear": 0.39
+  },
+  "miss": [
+   "3 dark ribs across the tail lamp (block lamp with ribs)",
+   "lamps that sit inside a sunk black band (the band is an opening, the lamps are cut again on top of it: order of cutting)",
+   "painted post or bar in front of a grille opening (front view [-0.035, 0.035, 0.545, 0.7])"
+  ]
+ },
+ "auvrel-mistral-16s": {
+  "rep": {
+   "side_mean": 2.199,
+   "side_p95": 6.011,
+   "side_max": 19.112,
+   "side_at": 2.803,
+   "plan_mean": 9.137,
+   "plan_max": 26.659,
+   "sect_mean": 10.549,
+   "sect_max": 51.742,
+   "sect_at": 1.325,
+   "length": 3.76,
+   "wide": 1.63,
+   "W": 1.64,
+   "height": 1.38,
+   "H": 1.38,
+   "over_front": 0.223,
+   "over_rear": 0.31
+  },
+  "miss": [
+   "crease on the nose: endcreases, line in the front view [(-0.37, 0.68), (0.0, 0.61), (0.37, 0.68)]",
+   "crease on the tail: endcreases, line in the rear view [(-0.48, 0.8), (0.0, 0.72), (0.48, 0.8)]"
+  ]
+ },
+ "auvrel-lutin-rs": {
+  "rep": {
+   "side_mean": 2.277,
+   "side_p95": 7.09,
+   "side_max": 17.746,
+   "side_at": 2.799,
+   "plan_mean": 9.418,
+   "plan_max": 31.923,
+   "sect_mean": 8.407,
+   "sect_max": 26.758,
+   "sect_at": 1.335,
+   "length": 3.84,
+   "wide": 1.677,
+   "W": 1.69,
+   "height": 1.419,
+   "H": 1.42,
+   "over_front": 0.26,
+   "over_rear": 0.319
+  },
+  "miss": [
+   "crease on the nose: endcreases, line in the front view [(-0.42, 0.72), (0.0, 0.63), (0.42, 0.72)]"
+  ]
+ },
+ "barrimal-skink": {
+  "rep": {
+   "side_mean": 2.477,
+   "side_p95": 11.255,
+   "side_max": 15.395,
+   "side_at": 2.953,
+   "plan_mean": 10.891,
+   "plan_max": 39.824,
+   "sect_mean": 9.372,
+   "sect_max": 53.141,
+   "sect_at": 1.335,
+   "length": 3.9,
+   "wide": 1.663,
+   "W": 1.68,
+   "height": 1.4,
+   "H": 1.4,
+   "over_front": 0.256,
+   "over_rear": 0.321
+  },
+  "miss": [
+   "bright line on the nose (front view [-0.44, 0.44, 0.32, 0.32])",
+   "crease on the nose: endcreases, line in the front view [(-0.42, 0.56), (-0.2, 0.52), (0.2, 0.52), (0.42, 0.56)]",
+   "window pillar in body colour or chrome (now all pillars are black)"
+  ]
+ },
+ "daon-nabi": {
+  "rep": {
+   "side_mean": 2.293,
+   "side_p95": 5.169,
+   "side_max": 25.287,
+   "side_at": 2.704,
+   "plan_mean": 9.068,
+   "plan_max": 32.665,
+   "sect_mean": 9.244,
+   "sect_max": 26.692,
+   "sect_at": 1.385,
+   "length": 3.56,
+   "wide": 1.583,
+   "W": 1.6,
+   "height": 1.479,
+   "H": 1.48,
+   "over_front": 0.392,
+   "over_rear": 0.428
+  },
+  "miss": [
+   "crease on the nose: endcreases, line in the front view [(-0.36, 0.7), (0.0, 0.74), (0.36, 0.7)]",
+   "crease on the tail: endcreases, line in the rear view [(-0.58, 0.86), (0.0, 0.93), (0.58, 0.86)]",
+   "lamps that sit inside a sunk black band (the band is an opening, the lamps are cut again on top of it: order of cutting)"
+  ]
+ },
+ "daon-geum-n": {
+  "rep": {
+   "side_mean": 1.888,
+   "side_p95": 4.48,
+   "side_max": 13.464,
+   "side_at": 3.054,
+   "plan_mean": 11.801,
+   "plan_max": 44.465,
+   "sect_mean": 12.712,
+   "sect_max": 33.162,
+   "sect_at": 1.375,
+   "length": 4.34,
+   "wide": 1.788,
+   "W": 1.79,
+   "height": 1.45,
+   "H": 1.45,
+   "over_front": 0.249,
+   "over_rear": 0.325
+  },
+  "miss": [
+   "light line across the car in one piece (check that the guide crosses the middle)"
+  ]
+ },
+ "auvrel-mistral-trophee": {
+  "rep": {
+   "side_mean": 1.754,
+   "side_p95": 4.827,
+   "side_max": 10.531,
+   "side_at": -0.792,
+   "plan_mean": 12.973,
+   "plan_max": 47.208,
+   "sect_mean": 13.444,
+   "sect_max": 42.416,
+   "sect_at": 1.375,
+   "length": 4.38,
+   "wide": 1.869,
+   "W": 1.87,
+   "height": 1.439,
+   "H": 1.44,
+   "over_front": 0.237,
+   "over_rear": 0.322
+  },
+  "miss": [
+   "crease on the nose: endcreases, line in the front view [(-0.42, 0.72), (0.0, 0.655), (0.42, 0.72)]",
+   "crease on the tail: endcreases, line in the rear view [(-0.5, 0.9), (0.0, 0.82), (0.5, 0.9)]",
+   "light line across the car in one piece (check that the guide crosses the middle)"
+  ]
+ },
+ "auvrel-mistral-glace": {
+  "rep": {
+   "side_mean": 1.946,
+   "side_p95": 6.025,
+   "side_max": 11.605,
+   "side_at": 3.019,
+   "plan_mean": 15.537,
+   "plan_max": 60.218,
+   "sect_mean": 25.063,
+   "sect_max": 48.293,
+   "sect_at": 0.68,
+   "length": 4.36,
+   "wide": 1.949,
+   "W": 1.95,
+   "height": 1.36,
+   "H": 1.36,
+   "over_front": 0.15,
+   "over_rear": 0.25
+  },
+  "miss": [
+   "box flares: a set-out panel round the wheel arch, 70 mm wide with its own edge (now only a wider lip and a swelling)",
+   "crease on the nose: endcreases, line in the front view [(-0.42, 0.68), (0.0, 0.6), (0.42, 0.68)]",
+   "crease on the tail: endcreases, line in the rear view [(-0.5, 0.86), (0.0, 0.78), (0.5, 0.86)]",
+   "part above the body: gloss, side view [(1.35, 1.355), (1.45, 1.42), (1.85, 1.4), (1.95, 1.35)], w 0 to 0.2",
+   "race dress: cage, race seat, nets, tow hooks, number panels, centre-lock nuts (hero kit has them in src/race)",
+   "wing on swan necks: feet that come from above"
+  ]
+ },
+ "auvrel-piaf-1-2": {
+  "rep": {
+   "side_mean": 2.396,
+   "side_p95": 6.572,
+   "side_max": 32.266,
+   "side_at": 2.638,
+   "plan_mean": 8.181,
+   "plan_max": 31.772,
+   "sect_mean": 8.556,
+   "sect_max": 36.9,
+   "sect_at": 1.335,
+   "length": 3.44,
+   "wide": 1.613,
+   "W": 1.63,
+   "height": 1.42,
+   "H": 1.42,
+   "over_front": 0.322,
+   "over_rear": 0.319
+  },
+  "miss": [
+   "crease on the nose: endcreases, line in the front view [(-0.38, 0.7), (0.0, 0.615), (0.38, 0.7)]",
+   "crease on the tail: endcreases, line in the rear view [(-0.5, 0.76), (0.0, 0.69), (0.5, 0.76)]"
+  ]
+ },
+ "zelenka-mravenec": {
+  "rep": {
+   "side_mean": 2.191,
+   "side_p95": 4.303,
+   "side_max": 19.26,
+   "side_at": 2.935,
+   "plan_mean": 10.966,
+   "plan_max": 37.641,
+   "sect_mean": 10.494,
+   "sect_max": 22.992,
+   "sect_at": 0.635,
+   "length": 3.82,
+   "wide": 1.603,
+   "W": 1.62,
+   "height": 1.419,
+   "H": 1.42,
+   "over_front": 0.301,
+   "over_rear": 0.414
+  },
+  "miss": [
+   "painted post or bar in front of a grille opening (front view [-0.29, 0.29, 0.607, 0.607])",
+   "painted post or bar in front of a grille opening (front view [-0.29, 0.29, 0.653, 0.653])"
+  ]
+ },
+ "wrenfield-finch": {
+  "rep": {
+   "side_mean": 2.614,
+   "side_p95": 6.892,
+   "side_max": 25.665,
+   "side_at": 2.167,
+   "plan_mean": 7.669,
+   "plan_max": 37.06,
+   "sect_mean": 9.09,
+   "sect_max": 28.204,
+   "sect_at": 1.265,
+   "length": 3.05,
+   "wide": 1.407,
+   "W": 1.41,
+   "height": 1.348,
+   "H": 1.35,
+   "over_front": 0.304,
+   "over_rear": 0.306
+  },
+  "miss": [
+   "bright line on the nose (front view [-0.285, 0.285, 0.485, 0.485])",
+   "bright line on the nose (front view [-0.285, 0.285, 0.523, 0.523])",
+   "bright line on the nose (front view [-0.285, 0.285, 0.562, 0.562])",
+   "window pillar in body colour or chrome (now all pillars are black)"
+  ]
+ },
+ "shirogane-kodama-660": {
+  "rep": {
+   "side_mean": 1.75,
+   "side_p95": 4.309,
+   "side_max": 6.973,
+   "side_at": -0.443,
+   "plan_mean": 8.201,
+   "plan_max": 29.665,
+   "sect_mean": 12.713,
+   "sect_max": 23.503,
+   "sect_at": 0.575,
+   "length": 3.3,
+   "wide": 1.384,
+   "W": 1.4,
+   "height": 1.499,
+   "H": 1.5,
+   "over_front": 0.425,
+   "over_rear": 0.668
+  },
+  "miss": [
+   "lamps that sit inside a sunk black band (the band is an opening, the lamps are cut again on top of it: order of cutting)",
+   "window pillar in body colour or chrome (now all pillars are black)"
+  ]
+ },
+ "daon-nabi-e": {
+  "rep": {
+   "side_mean": 2.346,
+   "side_p95": 7.08,
+   "side_max": 17.567,
+   "side_at": 2.921,
+   "plan_mean": 9.309,
+   "plan_max": 44.315,
+   "sect_mean": 17.343,
+   "sect_max": 40.57,
+   "sect_at": 1.5,
+   "length": 3.6,
+   "wide": 1.594,
+   "W": 1.61,
+   "height": 1.569,
+   "H": 1.57,
+   "over_front": 0.432,
+   "over_rear": 0.463
+  },
+  "miss": [
+   "box flares: a set-out panel round the wheel arch, 30 mm wide with its own edge (now only a wider lip and a swelling)",
+   "light line across the car in one piece (check that the guide crosses the middle)",
+   "window pillar in body colour or chrome (now all pillars are black)"
+  ]
+ },
+ "auvrel-eclat": {
+  "rep": {
+   "side_mean": 2.209,
+   "side_p95": 7.489,
+   "side_max": 12.805,
+   "side_at": 2.915,
+   "plan_mean": 9.747,
+   "plan_max": 37.254,
+   "sect_mean": 10.52,
+   "sect_max": 26.139,
+   "sect_at": 0.69,
+   "length": 4.1,
+   "wide": 1.783,
+   "W": 1.79,
+   "height": 1.53,
+   "H": 1.53,
+   "over_front": 0.301,
+   "over_rear": 0.356
+  },
+  "miss": [
+   "crease on the nose: endcreases, line in the front view [(-0.4, 0.7), (0.0, 0.62), (0.4, 0.7)]",
+   "light line across the car in one piece (check that the guide crosses the middle)"
+  ]
+ },
+ "reinhalt-r27-touring": {
+  "rep": {
+   "side_mean": 1.871,
+   "side_p95": 3.257,
+   "side_max": 16.89,
+   "side_at": 3.476,
+   "plan_mean": 12.52,
+   "plan_max": 42.638,
+   "sect_mean": 11.246,
+   "sect_max": 22.714,
+   "sect_at": 0.655,
+   "length": 4.51,
+   "wide": 1.7,
+   "W": 1.7,
+   "height": 1.389,
+   "H": 1.39,
+   "over_front": 0.185,
+   "over_rear": 0.362
+  },
+  "miss": [
+   "3 dark ribs across the tail lamp (block lamp with ribs)",
+   "lamps that sit inside a sunk black band (the band is an opening, the lamps are cut again on top of it: order of cutting)",
+   "painted post or bar in front of a grille opening (front view [-0.035, 0.035, 0.54, 0.69])"
+  ]
+ },
+ "norrvik-85-r": {
+  "rep": {
+   "side_mean": 1.748,
+   "side_p95": 3.788,
+   "side_max": 10.893,
+   "side_at": 3.75,
+   "plan_mean": 14.29,
+   "plan_max": 47.585,
+   "sect_mean": 10.749,
+   "sect_max": 19.818,
+   "sect_at": 0.73,
+   "length": 4.71,
+   "wide": 1.748,
+   "W": 1.76,
+   "height": 1.438,
+   "H": 1.44,
+   "over_front": 0.218,
+   "over_rear": 0.439
+  },
+  "miss": [
+   "2 dark ribs across the tail lamp (block lamp with ribs)",
+   "lamps that sit inside a sunk black band (the band is an opening, the lamps are cut again on top of it: order of cutting)"
+  ]
+ },
+ "norrvik-n1-touring": {
+  "rep": {
+   "side_mean": 1.693,
+   "side_p95": 3.547,
+   "side_max": 7.974,
+   "side_at": 3.709,
+   "plan_mean": 21.299,
+   "plan_max": 60.899,
+   "sect_mean": 21.743,
+   "sect_max": 43.751,
+   "sect_at": 0.585,
+   "length": 4.7,
+   "wide": 1.798,
+   "W": 1.8,
+   "height": 1.348,
+   "H": 1.35,
+   "over_front": 0.182,
+   "over_rear": 0.35
+  },
+  "miss": [
+   "2 dark ribs across the tail lamp (block lamp with ribs)",
+   "box flares: a set-out panel round the wheel arch, 50 mm wide with its own edge (now only a wider lip and a swelling)",
+   "flat splitter plate under the nose, wider than the lip",
+   "lamps that sit inside a sunk black band (the band is an opening, the lamps are cut again on top of it: order of cutting)",
+   "painted post or bar in front of a grille opening (front view [-0.28, -0.28, 0.135, 0.33])",
+   "race dress: cage, race seat, nets, tow hooks, number panels, centre-lock nuts (hero kit has them in src/race)",
+   "wing on swan necks: feet that come from above"
+  ]
+ },
+ "zelenka-oktan-rs": {
+  "rep": {
+   "side_mean": 1.817,
+   "side_p95": 4.205,
+   "side_max": 21.662,
+   "side_at": 3.617,
+   "plan_mean": 13.38,
+   "plan_max": 33.934,
+   "sect_mean": 12.602,
+   "sect_max": 31.217,
+   "sect_at": 1.37,
+   "length": 4.68,
+   "wide": 1.794,
+   "W": 1.81,
+   "height": 1.45,
+   "H": 1.45,
+   "over_front": 0.241,
+   "over_rear": 0.376
+  },
+  "miss": [
+   "light line across the car in one piece (check that the guide crosses the middle)"
+  ]
+ },
+ "shirogane-tsubame-spec-s": {
+  "rep": {
+   "side_mean": 2.058,
+   "side_p95": 7.528,
+   "side_max": 14.334,
+   "side_at": 3.485,
+   "plan_mean": 13.423,
+   "plan_max": 43.034,
+   "sect_mean": 16.063,
+   "sect_max": 31.176,
+   "sect_at": 0.605,
+   "length": 4.44,
+   "wide": 1.696,
+   "W": 1.7,
+   "height": 1.289,
+   "H": 1.29,
+   "over_front": 0.123,
+   "over_rear": 0.254
+  },
+  "miss": [
+   "crease on the nose: endcreases, line in the front view [(-0.38, 0.53), (-0.3, 0.49), (0.3, 0.49), (0.38, 0.53)]",
+   "light line across the car in one piece (check that the guide crosses the middle)"
+  ]
+ },
+ "shirogane-raiden-gt": {
+  "rep": {
+   "side_mean": 1.912,
+   "side_p95": 5.098,
+   "side_max": 13.804,
+   "side_at": 3.69,
+   "plan_mean": 17.961,
+   "plan_max": 39.003,
+   "sect_mean": 20.328,
+   "sect_max": 38.899,
+   "sect_at": 0.265,
+   "length": 4.6,
+   "wide": 1.788,
+   "W": 1.79,
+   "height": 1.358,
+   "H": 1.36,
+   "over_front": 0.159,
+   "over_rear": 0.287
+  },
+  "miss": [
+   "box flares: a set-out panel round the wheel arch, 40 mm wide with its own edge (now only a wider lip and a swelling)"
+  ]
+ },
+ "shirogane-raiden-gt-x": {
+  "rep": {
+   "side_mean": 1.762,
+   "side_p95": 4.616,
+   "side_max": 11.733,
+   "side_at": -0.814,
+   "plan_mean": 18.089,
+   "plan_max": 54.875,
+   "sect_mean": 24.297,
+   "sect_max": 42.683,
+   "sect_at": 0.45,
+   "length": 4.67,
+   "wide": 1.901,
+   "W": 1.9,
+   "height": 1.369,
+   "H": 1.37,
+   "over_front": 0.124,
+   "over_rear": 0.269
+  },
+  "miss": [
+   "box flares: a set-out panel round the wheel arch, 50 mm wide with its own edge (now only a wider lip and a swelling)",
+   "painted post or bar in front of a grille opening (front view [-0.5, 0.5, 0.475, 0.475])"
+  ]
+ },
+ "auvrel-cigale-1600": {
+  "rep": {
+   "side_mean": 2.258,
+   "side_p95": 6.886,
+   "side_max": 10.199,
+   "side_at": -0.7,
+   "plan_mean": 10.84,
+   "plan_max": 32.047,
+   "sect_mean": 8.414,
+   "sect_max": 25.699,
+   "sect_at": 1.065,
+   "length": 3.85,
+   "wide": 1.517,
+   "W": 1.52,
+   "height": 1.13,
+   "H": 1.13,
+   "over_front": 0.121,
+   "over_rear": 0.125
+  },
+  "miss": [
+   "crease on the nose: endcreases, line in the front view [(-0.2, 0.6), (0.0, 0.5), (0.2, 0.6)]",
+   "window pillar in body colour or chrome (now all pillars are black)"
+  ]
+ },
+ "reinhalt-elf-2-7": {
+  "rep": {
+   "side_mean": 2.26,
+   "side_p95": 6.21,
+   "side_max": 10.836,
+   "side_at": 2.633,
+   "plan_mean": 10.338,
+   "plan_max": 31.859,
+   "sect_mean": 10.797,
+   "sect_max": 35.17,
+   "sect_at": 1.225,
+   "length": 4.15,
+   "wide": 1.648,
+   "W": 1.65,
+   "height": 1.3,
+   "H": 1.3,
+   "over_front": 0.19,
+   "over_rear": 0.183
+  },
+  "miss": [
+   "2 dark ribs across the tail lamp (block lamp with ribs)",
+   "8 louvres  on the back window or engine lid, l 2.02 to 2.72, half width 0.34",
+   "crease on the nose: endcreases, line in the front view [(-0.38, 0.592), (0.38, 0.592)]"
+  ]
+ },
+ "reinhalt-elf-s": {
+  "rep": {
+   "side_mean": 2.3,
+   "side_p95": 6.727,
+   "side_max": 12.981,
+   "side_at": 3.46,
+   "plan_mean": 12.698,
+   "plan_max": 44.281,
+   "sect_mean": 7.779,
+   "sect_max": 21.422,
+   "sect_at": 1.205,
+   "length": 4.49,
+   "wide": 1.808,
+   "W": 1.81,
+   "height": 1.3,
+   "H": 1.3,
+   "over_front": 0.146,
+   "over_rear": 0.177
+  },
+  "miss": [
+   "8 louvres  on the back window or engine lid, l 2.20 to 2.90, half width 0.36",
+   "light line across the car in one piece (check that the guide crosses the middle)"
+  ]
+ },
+ "wrenfield-merlin-e": {
+  "rep": {
+   "side_mean": 2.433,
+   "side_p95": 9.801,
+   "side_max": 21.037,
+   "side_at": 3.026,
+   "plan_mean": 31.175,
+   "plan_max": 57.107,
+   "sect_mean": 15.099,
+   "sect_max": 40.189,
+   "sect_at": 0.735,
+   "length": 4.45,
+   "wide": 1.651,
+   "W": 1.66,
+   "height": 1.219,
+   "H": 1.22,
+   "over_front": 0.115,
+   "over_rear": 0.1
+  },
+  "miss": [
+   "7 louvres on the bonnet, l 0.25 to 0.67, half width 0.44",
+   "bright line on the nose (front view [-0.12, 0.12, 0.515, 0.515])",
+   "window pillar in body colour or chrome (now all pillars are black)"
+  ]
+ },
+ "torvani-velina-1600": {
+  "rep": {
+   "side_mean": 2.137,
+   "side_p95": 8.636,
+   "side_max": 13.885,
+   "side_at": -0.669,
+   "plan_mean": 13.781,
+   "plan_max": 36.991,
+   "sect_mean": 15.169,
+   "sect_max": 29.565,
+   "sect_at": 0.68,
+   "length": 4.1,
+   "wide": 1.595,
+   "W": 1.6,
+   "height": 0.849,
+   "H": 1.22,
+   "over_front": 0.177,
+   "over_rear": 0.198
+  },
+  "miss": [
+   "bright line on the nose (front view [-0.28, 0.28, 0.479, 0.479])",
+   "bright line on the nose (front view [-0.28, 0.28, 0.506, 0.506])",
+   "bright line on the nose (front view [-0.28, 0.28, 0.534, 0.534])",
+   "bright line on the nose (front view [-0.28, 0.28, 0.561, 0.561])",
+   "open cockpit: opening in the top skin with rolled edge, tub, rear deck behind the seats",
+   "part above the body: black, side view [(1.42, 0.8), (1.52, 0.98), (1.62, 0.98), (1.62, 0.8)], w 0.17 to 0.54",
+   "part above the body: pipe, side view [(1.05, 0.86), (1.03, 1.0), (1.06, 1.0), (1.08, 0.86)], w 0.17 to 0.52",
+   "windscreen with frame standing free: foot l 0.56 h 0.83, top l 0.86 h 1.22, half width 0.55"
+  ]
+ },
+ "shirogane-kaze": {
+  "rep": {
+   "side_mean": 1.94,
+   "side_p95": 7.072,
+   "side_max": 13.956,
+   "side_at": -0.657,
+   "plan_mean": 10.481,
+   "plan_max": 33.163,
+   "sect_mean": 5.529,
+   "sect_max": 14.111,
+   "sect_at": 0.72,
+   "length": 3.95,
+   "wide": 1.678,
+   "W": 1.68,
+   "height": 0.878,
+   "H": 1.23,
+   "over_front": 0.18,
+   "over_rear": 0.255
+  },
+  "miss": [
+   "open cockpit: opening in the top skin with rolled edge, tub, rear deck behind the seats",
+   "part above the body: black, side view [(1.3, 0.8), (1.4, 1.02), (1.52, 1.02), (1.54, 0.8)], w 0.17 to 0.58",
+   "pop-up lamps: only the closed lid exists, no raised lamp",
+   "windscreen with frame standing free: foot l 0.43 h 0.83, top l 0.84 h 1.23, half width 0.57"
+  ]
+ },
+ "wrenfield-linnet": {
+  "rep": {
+   "side_mean": 1.972,
+   "side_p95": 6.997,
+   "side_max": 12.791,
+   "side_at": 2.931,
+   "plan_mean": 9.627,
+   "plan_max": 35.214,
+   "sect_mean": 32.483,
+   "sect_max": 42.997,
+   "sect_at": 0.435,
+   "length": 3.72,
+   "wide": 1.717,
+   "W": 1.72,
+   "height": 0.903,
+   "H": 1.12,
+   "over_front": 0.111,
+   "over_rear": 0.238
+  },
+  "miss": [
+   "crease on the nose: endcreases, line in the front view [(-0.26, 0.44), (0.0, 0.385), (0.26, 0.44)]",
+   "open cockpit: opening in the top skin with rolled edge, tub, rear deck behind the seats",
+   "part above the body: black, side view [(1.26, 0.74), (1.36, 1.0), (1.46, 1.0), (1.48, 0.74)], w 0.13 to 0.5",
+   "windscreen with frame standing free: foot l 0.42 h 0.76, top l 0.90 h 1.11, half width 0.57"
+  ]
+ },
+ "wrenfield-linnet-r": {
+  "rep": {
+   "side_mean": 1.987,
+   "side_p95": 6.579,
+   "side_max": 13.229,
+   "side_at": 3.034,
+   "plan_mean": 11.882,
+   "plan_max": 38.905,
+   "sect_mean": 36.814,
+   "sect_max": 50.85,
+   "sect_at": 0.52,
+   "length": 3.9,
+   "wide": 1.746,
+   "W": 1.75,
+   "height": 0.918,
+   "H": 1.13,
+   "over_front": 0.111,
+   "over_rear": 0.238
+  },
+  "miss": [
+   "crease on the nose: endcreases, line in the front view [(-0.3, 0.47), (0.0, 0.405), (0.3, 0.47)]",
+   "flat splitter plate under the nose, wider than the lip",
+   "open cockpit: opening in the top skin with rolled edge, tub, rear deck behind the seats",
+   "part above the body: black, side view [(1.26, 0.74), (1.36, 1.0), (1.46, 1.0), (1.48, 0.74)], w 0.13 to 0.5",
+   "windscreen with frame standing free: foot l 0.42 h 0.76, top l 0.90 h 1.12, half width 0.57"
+  ]
+ },
+ "shirogane-kodama-midget": {
+  "rep": {
+   "side_mean": 1.978,
+   "side_p95": 5.342,
+   "side_max": 8.302,
+   "side_at": 1.289,
+   "plan_mean": 7.739,
+   "plan_max": 28.74,
+   "sect_mean": 24.912,
+   "sect_max": 31.676,
+   "sect_at": 0.54,
+   "length": 3.4,
+   "wide": 1.477,
+   "W": 1.48,
+   "height": 1.018,
+   "H": 1.18,
+   "over_front": 0.177,
+   "over_rear": 0.347
+  },
+  "miss": [
+   "6 louvres  on the back window or engine lid, l 1.62 to 2.07, half width 0.32",
+   "open cockpit: opening in the top skin with rolled edge, tub, rear deck behind the seats",
+   "part above the body: black, side view [(1.08, 0.78), (1.18, 1.02), (1.27, 1.02), (1.28, 0.78)], w 0.12 to 0.46",
+   "part above the body: body, side view [(1.28, 1.0), (1.3, 1.1), (1.42, 1.09), (1.98, 0.905), (1.9, 0.86)], w 0.28 to 0.5",
+   "windscreen with frame standing free: foot l 0.31 h 0.78, top l 0.78 h 1.17, half width 0.51"
+  ]
+ },
+ "stallard-rattler": {
+  "rep": {
+   "side_mean": 1.874,
+   "side_p95": 5.832,
+   "side_max": 12.167,
+   "side_at": 3.426,
+   "plan_mean": 13.594,
+   "plan_max": 47.855,
+   "sect_mean": 21.473,
+   "sect_max": 37.796,
+   "sect_at": 0.505,
+   "length": 4.45,
+   "wide": 1.916,
+   "W": 1.92,
+   "height": 0.929,
+   "H": 1.12,
+   "over_front": 0.109,
+   "over_rear": 0.184
+  },
+  "miss": [
+   "exhaust pipe along the sill",
+   "open cockpit: opening in the top skin with rolled edge, tub, rear deck behind the seats",
+   "painted post or bar in front of a grille opening (front view [-0.36, 0.36, 0.31, 0.31])",
+   "part above the body: black, side view [(1.86, 0.8), (1.94, 1.0), (2.04, 1.0), (2.06, 0.8)], w 0.17 to 0.58",
+   "windscreen with frame standing free: foot l 1.06 h 0.85, top l 1.44 h 1.11, half width 0.60"
+  ]
+ },
+ "torvani-saetta": {
+  "rep": {
+   "side_mean": 1.911,
+   "side_p95": 5.307,
+   "side_max": 14.58,
+   "side_at": -0.877,
+   "plan_mean": 13.805,
+   "plan_max": 38.213,
+   "sect_mean": 12.305,
+   "sect_max": 38.032,
+   "sect_at": 1.055,
+   "length": 4.23,
+   "wide": 1.717,
+   "W": 1.72,
+   "height": 1.12,
+   "H": 1.12,
+   "over_front": 0.054,
+   "over_rear": 0.168
+  },
+  "miss": [
+   "7 louvres  on the back window or engine lid, l 1.72 to 2.26, half width 0.36",
+   "low bonnet between the wheels: panels.Lines cuts the wheel opening on everything beyond w .35, so it would open the bonnet; use arch_in of this file as the limit (one word in panels.py, tried in design/kit)",
+   "pop-up lamps: only the closed lid exists, no raised lamp"
+  ]
+ },
+ "torvani-tempesta-v12": {
+  "rep": {
+   "side_mean": 2.342,
+   "side_p95": 8.534,
+   "side_max": 15.838,
+   "side_at": -0.823,
+   "plan_mean": 19.95,
+   "plan_max": 57.678,
+   "sect_mean": 34.769,
+   "sect_max": 80.571,
+   "sect_at": 0.485,
+   "length": 4.14,
+   "wide": 1.988,
+   "W": 2.0,
+   "height": 1.07,
+   "H": 1.07,
+   "over_front": 0.048,
+   "over_rear": 0.139
+  },
+  "miss": [
+   "1 dark ribs across the tail lamp (block lamp with ribs)",
+   "6 louvres  on the back window or engine lid, l 1.72 to 2.27, half width 0.40",
+   "box flares: a set-out panel round the wheel arch, 55 mm wide with its own edge (now only a wider lip and a swelling)",
+   "low bonnet between the wheels: panels.Lines cuts the wheel opening on everything beyond w .35, so it would open the bonnet; use arch_in of this file as the limit (one word in panels.py, tried in design/kit)",
+   "pop-up lamps: only the closed lid exists, no raised lamp",
+   "rear wheel larger than front (0.335 / 0.345): the kit has one radius"
+  ]
+ },
+ "zelenka-drak": {
+  "rep": {
+   "side_mean": 2.07,
+   "side_p95": 5.534,
+   "side_max": 13.924,
+   "side_at": -0.901,
+   "plan_mean": 18.196,
+   "plan_max": 47.481,
+   "sect_mean": 15.798,
+   "sect_max": 39.976,
+   "sect_at": 0.49,
+   "length": 4.4,
+   "wide": 1.953,
+   "W": 1.96,
+   "height": 1.11,
+   "H": 1.11,
+   "over_front": 0.052,
+   "over_rear": 0.183
+  },
+  "miss": [
+   "6 louvres  on the back window or engine lid, l 1.90 to 2.45, half width 0.42",
+   "low bonnet between the wheels: panels.Lines cuts the wheel opening on everything beyond w .35, so it would open the bonnet; use arch_in of this file as the limit (one word in panels.py, tried in design/kit)",
+   "painted post or bar in front of a grille opening (front view [-0.5, 0.5, 0.217, 0.217])",
+   "painted post or bar in front of a grille opening (front view [-0.5, 0.5, 0.253, 0.253])",
+   "pop-up lamps: only the closed lid exists, no raised lamp"
+  ]
+ },
+ "torvani-falchetto": {
+  "rep": {
+   "side_mean": 2.512,
+   "side_p95": 6.546,
+   "side_max": 12.892,
+   "side_at": -0.91,
+   "plan_mean": 13.968,
+   "plan_max": 56.397,
+   "sect_mean": 27.294,
+   "sect_max": 55.478,
+   "sect_at": 0.535,
+   "length": 4.53,
+   "wide": 1.935,
+   "W": 1.94,
+   "height": 1.21,
+   "H": 1.21,
+   "over_front": 0.105,
+   "over_rear": 0.216
+  },
+  "miss": [
+   "5 louvres  on the back window or engine lid, l 1.95 to 2.59, half width 0.32",
+   "glass cover over the engine",
+   "light line across the car in one piece (check that the guide crosses the middle)"
+  ]
+ },
+ "wrenfield-osprey": {
+  "rep": {
+   "side_mean": 2.562,
+   "side_p95": 6.566,
+   "side_max": 11.566,
+   "side_at": -0.965,
+   "plan_mean": 18.32,
+   "plan_max": 86.408,
+   "sect_mean": 35.658,
+   "sect_max": 69.953,
+   "sect_at": 0.23,
+   "length": 4.54,
+   "wide": 1.923,
+   "W": 1.93,
+   "height": 1.2,
+   "H": 1.2,
+   "over_front": 0.107,
+   "over_rear": 0.215
+  },
+  "miss": [
+   "crease on the nose: endcreases, line in the front view [(-0.34, 0.42), (0.0, 0.345), (0.34, 0.42)]",
+   "glass cover over the engine"
+  ]
+ },
+ "torvani-aurora": {
+  "rep": {
+   "side_mean": 2.481,
+   "side_p95": 7.582,
+   "side_max": 14.574,
+   "side_at": -0.987,
+   "plan_mean": 22.357,
+   "plan_max": 81.418,
+   "sect_mean": 29.914,
+   "sect_max": 61.515,
+   "sect_at": 0.53,
+   "length": 4.71,
+   "wide": 1.965,
+   "W": 1.97,
+   "height": 1.19,
+   "H": 1.19,
+   "over_front": 0.084,
+   "over_rear": 0.209
+  },
+  "miss": [
+   "glass cover over the engine",
+   "light line across the car in one piece (check that the guide crosses the middle)",
+   "part above the body: gloss, side view [(1.02, 1.16), (1.1, 1.205), (1.4, 1.2), (1.62, 1.13)], w 0 to 0.16"
+  ]
+ },
+ "norrvik-vidar": {
+  "rep": {
+   "side_mean": 5.393,
+   "side_p95": 24.13,
+   "side_max": 31.61,
+   "side_at": -0.373,
+   "plan_mean": 20.073,
+   "plan_max": 84.95,
+   "sect_mean": 39.587,
+   "sect_max": 80.252,
+   "sect_at": 0.31,
+   "length": 4.5,
+   "wide": 2.043,
+   "W": 2.05,
+   "height": 1.12,
+   "H": 1.12,
+   "over_front": 0.049,
+   "over_rear": 0.147
+  },
+  "miss": [
+   "flat splitter plate under the nose, wider than the lip",
+   "glass cover over the engine",
+   "painted post or bar in front of a grille opening (front view [-0.113, -0.113, 0.14, 0.26])",
+   "painted post or bar in front of a grille opening (front view [-0.227, -0.227, 0.14, 0.26])",
+   "rear wheel larger than front (0.355 / 0.365): the kit has one radius"
+  ]
+ },
+ "torvani-imperatrice": {
+  "rep": {
+   "side_mean": 2.155,
+   "side_p95": 6.142,
+   "side_max": 13.295,
+   "side_at": -0.843,
+   "plan_mean": 16.273,
+   "plan_max": 61.17,
+   "sect_mean": 28.215,
+   "sect_max": 61.092,
+   "sect_at": 0.585,
+   "length": 4.66,
+   "wide": 1.966,
+   "W": 1.97,
+   "height": 1.28,
+   "H": 1.28,
+   "over_front": 0.123,
+   "over_rear": 0.23
+  },
+  "miss": [
+   "crease on the tail: endcreases, line in the rear view [(-0.6, 0.9), (0.6, 0.9)]",
+   "light line across the car in one piece (check that the guide crosses the middle)"
+  ]
+ },
+ "stallard-drover-302": {
+  "rep": {
+   "side_mean": 1.708,
+   "side_p95": 4.341,
+   "side_max": 12.99,
+   "side_at": 3.785,
+   "plan_mean": 9.962,
+   "plan_max": 41.176,
+   "sect_mean": 6.039,
+   "sect_max": 15.078,
+   "sect_at": 1.19,
+   "length": 4.75,
+   "wide": 1.815,
+   "W": 1.82,
+   "height": 1.281,
+   "H": 1.28,
+   "over_front": 0.13,
+   "over_rear": 0.195
+  },
+  "miss": [
+   "bright line on the nose (front view [-0.86, 0.86, 0.575, 0.575])",
+   "bright line on the nose (front view [-0.86, 0.86, 0.748, 0.748])",
+   "lamps that sit inside a sunk black band (the band is an opening, the lamps are cut again on top of it: order of cutting)",
+   "stripes on the bonnet (paint, belongs to the livery), plan [(-0.8, 0.1), (-0.8, 0.32), (0.76, 0.34), (0.76, 0.12)]",
+   "window pillar in body colour or chrome (now all pillars are black)"
+  ]
+ },
+ "stallard-drover-428": {
+  "rep": {
+   "side_mean": 1.895,
+   "side_p95": 4.718,
+   "side_max": 12.459,
+   "side_at": 3.875,
+   "plan_mean": 11.467,
+   "plan_max": 44.09,
+   "sect_mean": 7.294,
+   "sect_max": 25.124,
+   "sect_at": 1.24,
+   "length": 4.86,
+   "wide": 1.875,
+   "W": 1.88,
+   "height": 1.3,
+   "H": 1.3,
+   "over_front": 0.14,
+   "over_rear": 0.214
+  },
+  "miss": [
+   "bright line on the nose (front view [-0.89, 0.89, 0.592, 0.592])",
+   "lamps that sit inside a sunk black band (the band is an opening, the lamps are cut again on top of it: order of cutting)",
+   "painted post or bar in front of a grille opening (front view [-0.045, 0.045, 0.565, 0.79])",
+   "window pillar in body colour or chrome (now all pillars are black)"
+  ]
+ },
+ "barrimal-goanna": {
+  "rep": {
+   "side_mean": 1.924,
+   "side_p95": 4.527,
+   "side_max": 11.245,
+   "side_at": 3.75,
+   "plan_mean": 11.289,
+   "plan_max": 44.949,
+   "sect_mean": 9.226,
+   "sect_max": 34.056,
+   "sect_at": 1.295,
+   "length": 4.62,
+   "wide": 1.877,
+   "W": 1.88,
+   "height": 1.349,
+   "H": 1.35,
+   "over_front": 0.168,
+   "over_rear": 0.282
+  },
+  "miss": [
+   "bright line on the nose (front view [-0.47, 0.47, 0.61, 0.66])",
+   "lamps that sit inside a sunk black band (the band is an opening, the lamps are cut again on top of it: order of cutting)",
+   "stripe on the flank (paint, belongs to the livery), side view [(2.2, 0.86), (3.7, 0.835), (3.7, 0.875), (2.24, 0.92)]",
+   "stripes on the bonnet (paint, belongs to the livery), plan [(-0.7, 0.12), (-0.7, 0.48), (0.52, 0.52), (0.52, 0.14)]",
+   "window pillar in body colour or chrome (now all pillars are black)"
+  ]
+ },
+ "stallard-drover-gt": {
+  "rep": {
+   "side_mean": 1.88,
+   "side_p95": 5.747,
+   "side_max": 10.386,
+   "side_at": 3.805,
+   "plan_mean": 16.31,
+   "plan_max": 48.501,
+   "sect_mean": 15.742,
+   "sect_max": 32.284,
+   "sect_at": 0.715,
+   "length": 4.78,
+   "wide": 1.906,
+   "W": 1.91,
+   "height": 1.38,
+   "H": 1.38,
+   "over_front": 0.214,
+   "over_rear": 0.32
+  },
+  "miss": [
+   "lamps that sit inside a sunk black band (the band is an opening, the lamps are cut again on top of it: order of cutting)"
+  ]
+ },
+ "stallard-drover-hellion": {
+  "rep": {
+   "side_mean": 1.912,
+   "side_p95": 4.889,
+   "side_max": 11.072,
+   "side_at": 2.993,
+   "plan_mean": 22.994,
+   "plan_max": 55.335,
+   "sect_mean": 25.757,
+   "sect_max": 51.955,
+   "sect_at": 0.715,
+   "length": 4.89,
+   "wide": 1.978,
+   "W": 1.98,
+   "height": 1.419,
+   "H": 1.42,
+   "over_front": 0.189,
+   "over_rear": 0.307
+  },
+  "miss": [
+   "box flares: a set-out panel round the wheel arch, 55 mm wide with its own edge (now only a wider lip and a swelling)",
+   "lamps that sit inside a sunk black band (the band is an opening, the lamps are cut again on top of it: order of cutting)",
+   "painted post or bar in front of a grille opening (front view [-0.44, 0.44, 0.71, 0.71])",
+   "stripes on the bonnet (paint, belongs to the livery), plan [(-0.8, 0.06), (-0.8, 0.22), (0.74, 0.22), (0.74, 0.06)]"
+  ]
+ },
+ "reinhalt-elf-pokal": {
+  "rep": {
+   "side_mean": 2.191,
+   "side_p95": 5.945,
+   "side_max": 11.779,
+   "side_at": 3.46,
+   "plan_mean": 14.653,
+   "plan_max": 54.178,
+   "sect_mean": 24.791,
+   "sect_max": 53.813,
+   "sect_at": 0.5,
+   "length": 4.56,
+   "wide": 2.037,
+   "W": 2.04,
+   "height": 1.25,
+   "H": 1.25,
+   "over_front": 0.095,
+   "over_rear": 0.124
+  },
+  "miss": [
+   "box flares: a set-out panel round the wheel arch, 55 mm wide with its own edge (now only a wider lip and a swelling)",
+   "flat splitter plate under the nose, wider than the lip",
+   "light line across the car in one piece (check that the guide crosses the middle)",
+   "painted post or bar in front of a grille opening (front view [-0.045, 0.045, 0.12, 0.38])",
+   "painted post or bar in front of a grille opening (front view [0.6, 0.625, 0.12, 0.38])",
+   "race dress: cage, race seat, nets, tow hooks, number panels, centre-lock nuts (hero kit has them in src/race)",
+   "wing on swan necks: feet that come from above"
+  ]
+ },
+ "shirogane-raiden-lm": {
+  "rep": {
+   "side_mean": 1.772,
+   "side_p95": 4.344,
+   "side_max": 10.638,
+   "side_at": -0.857,
+   "plan_mean": 17.852,
+   "plan_max": 49.952,
+   "sect_mean": 35.674,
+   "sect_max": 70.748,
+   "sect_at": 0.6,
+   "length": 4.75,
+   "wide": 2.019,
+   "W": 2.02,
+   "height": 1.269,
+   "H": 1.27,
+   "over_front": 0.06,
+   "over_rear": 0.193
+  },
+  "miss": [
+   "box flares: a set-out panel round the wheel arch, 45 mm wide with its own edge (now only a wider lip and a swelling)",
+   "flat splitter plate under the nose, wider than the lip",
+   "painted post or bar in front of a grille opening (front view [-0.56, 0.56, 0.42, 0.42])",
+   "race dress: cage, race seat, nets, tow hooks, number panels, centre-lock nuts (hero kit has them in src/race)",
+   "wing on swan necks: feet that come from above"
+  ]
+ },
+ "wrenfield-peregrine-gte": {
+  "rep": {
+   "side_mean": 2.434,
+   "side_p95": 8.557,
+   "side_max": 16.013,
+   "side_at": 3.59,
+   "plan_mean": 13.421,
+   "plan_max": 41.745,
+   "sect_mean": 32.073,
+   "sect_max": 61.209,
+   "sect_at": 0.55,
+   "length": 4.6,
+   "wide": 2.028,
+   "W": 2.03,
+   "height": 1.24,
+   "H": 1.24,
+   "over_front": 0.1,
+   "over_rear": 0.204
+  },
+  "miss": [
+   "box flares: a set-out panel round the wheel arch, 45 mm wide with its own edge (now only a wider lip and a swelling)",
+   "bright line on the nose (front view [-0.309, 0.309, 0.403, 0.403])",
+   "flat splitter plate under the nose, wider than the lip",
+   "line on the flank (chrome), side view [(0.433, 0.59), (0.639, 0.615)]",
+   "painted post or bar in front of a grille opening (front view [0.595, 0.62, 0.11, 0.34])",
+   "race dress: cage, race seat, nets, tow hooks, number panels, centre-lock nuts (hero kit has them in src/race)",
+   "wing on swan necks: feet that come from above"
+  ]
+ },
+ "stallard-meridian-c-r": {
+  "rep": {
+   "side_mean": 2.43,
+   "side_p95": 6.202,
+   "side_max": 11.817,
+   "side_at": -0.859,
+   "plan_mean": 17.797,
+   "plan_max": 69.037,
+   "sect_mean": 32.123,
+   "sect_max": 62.615,
+   "sect_at": 0.55,
+   "length": 4.61,
+   "wide": 2.028,
+   "W": 2.03,
+   "height": 1.2,
+   "H": 1.2,
+   "over_front": 0.066,
+   "over_rear": 0.199
+  },
+  "miss": [
+   "box flares: a set-out panel round the wheel arch, 45 mm wide with its own edge (now only a wider lip and a swelling)",
+   "flat splitter plate under the nose, wider than the lip",
+   "low bonnet between the wheels: panels.Lines cuts the wheel opening on everything beyond w .35, so it would open the bonnet; use arch_in of this file as the limit (one word in panels.py, tried in design/kit)",
+   "painted post or bar in front of a grille opening (front view [0.595, 0.62, 0.11, 0.32])",
+   "race dress: cage, race seat, nets, tow hooks, number panels, centre-lock nuts (hero kit has them in src/race)",
+   "wing on swan necks: feet that come from above"
+  ]
+ },
+ "torvani-falchetto-gtc": {
+  "rep": {
+   "side_mean": 2.541,
+   "side_p95": 6.516,
+   "side_max": 12.387,
+   "side_at": -0.91,
+   "plan_mean": 14.549,
+   "plan_max": 54.284,
+   "sect_mean": 35.32,
+   "sect_max": 71.136,
+   "sect_at": 0.5,
+   "length": 4.56,
+   "wide": 2.026,
+   "W": 2.03,
+   "height": 1.18,
+   "H": 1.18,
+   "over_front": 0.068,
+   "over_rear": 0.178
+  },
+  "miss": [
+   "box flares: a set-out panel round the wheel arch, 45 mm wide with its own edge (now only a wider lip and a swelling)",
+   "flat splitter plate under the nose, wider than the lip",
+   "light line across the car in one piece (check that the guide crosses the middle)",
+   "low bonnet between the wheels: panels.Lines cuts the wheel opening on everything beyond w .35, so it would open the bonnet; use arch_in of this file as the limit (one word in panels.py, tried in design/kit)",
+   "painted post or bar in front of a grille opening (front view [0.595, 0.62, 0.11, 0.34])",
+   "race dress: cage, race seat, nets, tow hooks, number panels, centre-lock nuts (hero kit has them in src/race)",
+   "wing on swan necks: feet that come from above"
+  ]
+ },
+ "barrimal-larrikin-thousand": {
+  "rep": {
+   "side_mean": 2.151,
+   "side_p95": 6.313,
+   "side_max": 12.952,
+   "side_at": 3.9,
+   "plan_mean": 18.567,
+   "plan_max": 56.965,
+   "sect_mean": 26.596,
+   "sect_max": 50.647,
+   "sect_at": 0.6,
+   "length": 4.9,
+   "wide": 1.977,
+   "W": 1.98,
+   "height": 1.319,
+   "H": 1.32,
+   "over_front": 0.075,
+   "over_rear": 0.216
+  },
+  "miss": [
+   "box flares: a set-out panel round the wheel arch, 45 mm wide with its own edge (now only a wider lip and a swelling)",
+   "bright line on the nose (front view [-0.427, 0.427, 0.597, 0.597])",
+   "flat splitter plate under the nose, wider than the lip",
+   "light line across the car in one piece (check that the guide crosses the middle)",
+   "painted post or bar in front of a grille opening (front view [0.57, 0.595, 0.11, 0.31])",
+   "race dress: cage, race seat, nets, tow hooks, number panels, centre-lock nuts (hero kit has them in src/race)",
+   "wing on swan necks: feet that come from above"
+  ]
+ },
+ "torvani-p5": {
+  "rep": {
+   "side_mean": 2.373,
+   "side_p95": 6.909,
+   "side_max": 9.57,
+   "side_at": 2.302,
+   "plan_mean": 13.758,
+   "plan_max": 62.153,
+   "sect_mean": 74.018,
+   "sect_max": 338.001,
+   "sect_at": 0.745,
+   "length": 4.36,
+   "wide": 1.974,
+   "W": 1.98,
+   "height": 0.98,
+   "H": 0.98,
+   "over_front": 0.097,
+   "over_rear": 0.072
+  },
+  "miss": [
+   "6 louvres  on the back window or engine lid, l 1.45 to 2.05, half width 0.32",
+   "glass cover over the engine",
+   "low bonnet between the wheels: panels.Lines cuts the wheel opening on everything beyond w .35, so it would open the bonnet; use arch_in of this file as the limit (one word in panels.py, tried in design/kit)",
+   "narrow canopy between free standing wings: check the join by eye, the kit was made for road cars",
+   "part above the body: black, side view [(1.36, 0.94), (1.42, 1.0), (1.46, 1.0), (1.5, 0.9)], w 0.0 to 0.05",
+   "race dress: cage, race seat, nets, tow hooks, number panels, centre-lock nuts (hero kit has them in src/race)"
+  ]
+ },
+ "wrenfield-wr-9": {
+  "rep": {
+   "side_mean": 2.589,
+   "side_p95": 7.76,
+   "side_max": 9.92,
+   "side_at": 2.381,
+   "plan_mean": 28.806,
+   "plan_max": 171.177,
+   "sect_mean": 9.782,
+   "sect_max": 31.205,
+   "sect_at": 0.77,
+   "length": 4.8,
+   "wide": 1.997,
+   "W": 2.0,
+   "height": 1.03,
+   "H": 1.03,
+   "over_front": 0.103,
+   "over_rear": 0.055
+  },
+  "miss": [
+   "5 louvres  on the back window or engine lid, l 1.55 to 2.07, half width 0.26",
+   "crease on the nose: endcreases, line in the front view [(-0.34, 0.3), (0.0, 0.235), (0.34, 0.3)]",
+   "glass cover over the engine",
+   "light line across the car in one piece (check that the guide crosses the middle)",
+   "low bonnet between the wheels: panels.Lines cuts the wheel opening on everything beyond w .35, so it would open the bonnet; use arch_in of this file as the limit (one word in panels.py, tried in design/kit)",
+   "narrow canopy between free standing wings: check the join by eye, the kit was made for road cars",
+   "part above the body: black, side view [(3.46, 0.68), (3.54, 0.68), (3.58, 0.88), (3.5, 0.87)], w 0.0 to 0.03",
+   "race dress: cage, race seat, nets, tow hooks, number panels, centre-lock nuts (hero kit has them in src/race)",
+   "rear wheel partly covered: opening ends at h 0.52",
+   "removable wheel cover over the rear wheel",
+   "wing on swan necks: feet that come from above"
+  ]
+ },
+ "reinhalt-rl-2": {
+  "rep": {
+   "side_mean": 1.84,
+   "side_p95": 5.242,
+   "side_max": 11.512,
+   "side_at": -0.879,
+   "plan_mean": 26.402,
+   "plan_max": 150.246,
+   "sect_mean": 38.178,
+   "sect_max": 46.251,
+   "sect_at": 0.67,
+   "length": 4.65,
+   "wide": 1.996,
+   "W": 2.0,
+   "height": 0.793,
+   "H": 1.02,
+   "over_front": 0.056,
+   "over_rear": 0.048
+  },
+  "miss": [
+   "flat splitter plate under the nose, wider than the lip",
+   "low bonnet between the wheels: panels.Lines cuts the wheel opening on everything beyond w .35, so it would open the bonnet; use arch_in of this file as the limit (one word in panels.py, tried in design/kit)",
+   "open cockpit: opening in the top skin with rolled edge, tub, rear deck behind the seats",
+   "part above the body: black, side view [(1.22, 0.66), (1.3, 0.94), (1.4, 0.94), (1.44, 0.66)], w 0.2 to 0.46",
+   "part above the body: body, side view [(1.4, 0.74), (1.44, 1.0), (1.62, 1.02), (1.95, 0.9), (2.35, 0.7), (1.5, 0.66)], w 0.16 to 0.5",
+   "race dress: cage, race seat, nets, tow hooks, number panels, centre-lock nuts (hero kit has them in src/race)",
+   "windscreen with frame standing free: foot l 0.18 h 0.61, top l 0.62 h 0.80, half width 0.45",
+   "wing on swan necks: feet that come from above"
+  ]
+ },
+ "zelenka-zp-1": {
+  "rep": {
+   "side_mean": 1.988,
+   "side_p95": 5.681,
+   "side_max": 16.574,
+   "side_at": 3.362,
+   "plan_mean": 22.184,
+   "plan_max": 148.901,
+   "sect_mean": 36.726,
+   "sect_max": 40.153,
+   "sect_at": 0.625,
+   "length": 4.4,
+   "wide": 1.896,
+   "W": 1.9,
+   "height": 0.786,
+   "H": 1.05,
+   "over_front": 0.07,
+   "over_rear": 0.068
+  },
+  "miss": [
+   "flat splitter plate under the nose, wider than the lip",
+   "low bonnet between the wheels: panels.Lines cuts the wheel opening on everything beyond w .35, so it would open the bonnet; use arch_in of this file as the limit (one word in panels.py, tried in design/kit)",
+   "open cockpit: opening in the top skin with rolled edge, tub, rear deck behind the seats",
+   "part above the body: black, side view [(1.16, 0.7), (1.24, 0.96), (1.33, 0.96), (1.38, 0.7)], w 0.16 to 0.42",
+   "part above the body: body, side view [(1.32, 0.76), (1.36, 1.02), (1.52, 1.05), (1.95, 0.86), (2.75, 0.7), (1.5, 0.68)], w 0 to 0.34",
+   "part above the body: body, side view [(2.0, 0.84), (2.95, 0.94), (3.05, 0.92), (2.95, 0.7), (2.2, 0.7)], w 0 to 0.012",
+   "race dress: cage, race seat, nets, tow hooks, number panels, centre-lock nuts (hero kit has them in src/race)",
+   "windscreen with frame standing free: foot l 0.18 h 0.66, top l 0.58 h 0.86, half width 0.43",
+   "wing on swan necks: feet that come from above"
+  ]
+ },
+ "daon-volta-lm": {
+  "rep": {
+   "side_mean": 2.525,
+   "side_p95": 5.724,
+   "side_max": 12.7,
+   "side_at": 3.629,
+   "plan_mean": 19.004,
+   "plan_max": 130.265,
+   "sect_mean": 56.605,
+   "sect_max": 419.766,
+   "sect_at": 0.72,
+   "length": 4.7,
+   "wide": 1.996,
+   "W": 2.0,
+   "height": 1.039,
+   "H": 1.04,
+   "over_front": 0.049,
+   "over_rear": 0.049
+  },
+  "miss": [
+   "flat splitter plate under the nose, wider than the lip",
+   "light line across the car in one piece (check that the guide crosses the middle)",
+   "low bonnet between the wheels: panels.Lines cuts the wheel opening on everything beyond w .35, so it would open the bonnet; use arch_in of this file as the limit (one word in panels.py, tried in design/kit)",
+   "narrow canopy between free standing wings: check the join by eye, the kit was made for road cars",
+   "part above the body: body, side view [(1.1, 1.0), (1.5, 1.03), (3.2, 1.015), (3.3, 0.95), (3.24, 0.7), (1.8, 0.74)], w 0 to 0.012",
+   "race dress: cage, race seat, nets, tow hooks, number panels, centre-lock nuts (hero kit has them in src/race)",
+   "wing on swan necks: feet that come from above"
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+WHAT THE GAME NEEDS FROM A MODEL (from the programmer who loads them)
+- OSTRA, front wheel arch: scaled to the game's tyre (radius 0.355 m) the opening is 10 to 30 mm SMALLER than the tyre, and its lip lies 20 to 30 mm inboard of the tyre's outer face, so the tyre cuts through the wing. I now stretch the arch and move the wheel in by about 20 mm. Please build it with 25 to 30 mm of room around the tyre and the lip 5 to 10 mm outside the tyre face. Give the front tyre the same radius as the rear one (now 0.343 and 0.358 m); the game uses one radius per car.
+- COUPE, wheel arches: too large, 50 to 80 mm above the tyre, and they look empty. Please aim for 25 to 30 mm.
+- COUPE, driver: the head sits at the same height as in the ostra (0.934 m) while the bonnet is at 0.854 m, so the driver cannot see the road. Raise seat, helmet and steering wheel by about 12 cm, or lower the bonnet. The tops of the front wings also hide the inside of the bend from the cockpit.
+- COUPE: please deliver coupe_mid.glb (about 20,000 triangles with glass) and coupe_far.glb (about 4,000) like those of the ostra.
+- OSTRA far: the louvred rear window is a plain glass pane there and mirrors the blue sky. Make it dark and matt, or keep 5 or 6 louvres.
+- OSTRA mid: amber side markers, mirror indicators, roof aerial and red tow hook are missing. Simple boxes of 12 to 20 triangles each are enough.
+- OSTRA, door: the hollow leading to the side intake has nearly black shading with a hard edge and reads as a painted stripe, most of all on white and silver. Soften that occlusion and let it fade over 10 to 15 cm.
+- Shading around small parts (bonnet pins, wiper foot, badge, tow hook) smears into the paint because there are too few corners there. Add a ring of corners or leave these parts out of the occlusion.
+- Wing bolts (material 'metal', x = +-0.307; ostra y 1.15 and 0.955, coupe y 1.21 and 1.075, z -1.9 and -1.47) belong to the body group. Put them in the node of the wing or race parts. At present my tool finds them by size and position.
+- Name the groups the same way in all files: wing and race parts in one node, numbers and sponsors in 'dress'. My tool accepts both race_* and dress.
+- Maker lettering: 'TORVANI' on tail, calipers and tyres, and the sponsor 'TORVANI CORSA', only fit Torvani cars. Put lettering in a node of its own ('badge') and use a neutral sponsor. My tool drops the letters for other makers.
+- Race number on the ostra door: the plate lies across the hollow and is warped. Move it to a flat area or give it its own flat panel. The bonnet number is fine.
+- The far file carries about 580 KB of textures that the game does not use. Your driver, belts and gloves are not used either, because the game puts its own figure in; keep the helmet and steering wheel nodes, I read their positions.
+- Good as they are, please keep: lamps with their inner parts, wire mesh, carbon areas, wheels with centre nut, gaps between panels, exhaust pipes, smooth normals.
+
+HOW LOADING WORKS
+Cars from Blender files now run in the game, in the copy w9. The Norrvik Vidar (the player's car in the dev/race pictures) wears 'ostra' and the Torvani Imperatrice wears 'coupe'. In game light both look far better than the bodies built by formula, and to my eye the paint has more depth than on the modeller's test page.
+
+How it works:
+- scripts/packCars.ts turns the modeller's .glb files into public/cars/*.glb. src/render/carFile.ts loads, scales and caches them during the present loading steps.
+- Adding a car is one line in CAR_FILES. A missing or broken file falls back to the formula body with one console warning; I tested both cases.
+- Near, the whole body is one mesh with one material, plus glass and wheels. Mid is 2 draw calls and far is 1, with wheels that still turn and steer.
+
+Seen in pictures:
+- Lights and wheels: head, tail and brake lamps with glare and wet-road streaks under them, wheel blur with a still caliper, suspension travel, and wheels chosen in the garage.
+- Views: driver, cockpit and bonnet views, mirrors, split screen, showroom without race dress, race numbers on GT cars only, night, rain, and low, medium and high quality.
+
+Two problems found in the game are solved in the fitting step. The front arch of the ostra was smaller than the game's tyre, so the tyre cut through the wing. The coupe driver sat too low to see over the bonnet.
+
+Cost: 12 file cars take 0.24 ms more per frame on average on the render machine, and 1.2 to 1.6 ms more at Hoshino Bay on high. All medians stay under 11.5 ms.
+
+tsc is clean and all 209 tests pass, with normals.test.ts now covering the file cars. A trial merge into the real project as it stood around 12:30 also type-checks, passes the tests and looks right. The real project's own source files were not changed.

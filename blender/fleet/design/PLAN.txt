@@ -1,0 +1,282 @@
+PLAN: 74 cars on 51 bodies
+
+The aim was 30 to 36. It is 51 because no body may serve two eras or two classes. 10 of them are derived from another body (marked), so about 41 have to be modelled from the start. In the new kit a body is one parameter file, so a derived one is mostly dressing.
+For every car: sheet sheets/<body>.png and .svg, starting numbers cars/<id>.py (copy to src/cars). Language of the makers: LANGUAGE.txt. Parts the kit lacks: PARTS-MISSING.txt.
+The modeller owns auvrel-mistral-trophee and auvrel-cigale-1600: the files with these names here are stand-ins, do not copy them.
+
+
+WAVE 1, MOST OF THE GRID: SALOONS, FASTBACKS, HATCHES
+
+saloon04  (rear-drive four-door saloon, 2001 to 2007)
+  reinhalt-r35                 2001  Sports Sedan  4.49 x 1.78 x 1.37, wheelbase 2.73
+  reinhalt-r50                 2006  Sports Sedan  4.86 x 1.85 x 1.47, wheelbase 2.89
+  barrimal-larrikin-ss         2007  Sports Sedan  4.89 x 1.9 x 1.47, wheelbase 2.92
+  Must hit: Long wheelbase, short front overhang, wheels set wide; roof arc falls into a short high boot; flank line through the handles.
+  Differs: R35: twin round-ended lamps, split slots, L-shaped block tails, shortest. R50: +.21 m, wider arches, four pipes, side vent, V10 bonnet bulge. Larrikin SS: another nose and tail outline, lower wide mouth with wave bar, wrap lamps, step tails, boot spoiler.
+
+saloon01  (compact four-door on a front-drive layout, 2001)
+  norrvik-fjell-rx             2001  Sports Sedan  4.4 x 1.77 x 1.44, wheelbase 2.53
+  zelenka-oktan-1-8t           2001  Sports Sedan  4.51 x 1.73 x 1.43, wheelbase 2.51
+  Must hit: Cab further forward, longer nose overhang, high short tail; shoulder shelf under the glass.
+  Differs: Fjell RX: upright bars grille, square lamps, bonnet scoop, big wing, wide flares, L tails. Oktan: slat grille with drop-shaped nose, faceted round lamps, down-pointing tails, plain boot.
+
+saloon83  (upright three-box four-door, 1982 to 1984)
+  norrvik-24-turbo             1984  Sports Sedan  4.79 x 1.71 x 1.43, wheelbase 2.65
+  barrimal-larrikin-v8         1982  Muscle        4.71 x 1.72 x 1.37, wheelbase 2.67
+  Must hit: A brick: nearly level bonnet and boot, upright back window, big bumpers, six side windows.
+  Differs: 24 Turbo: upright bars grille, single square lamps, rubber bumpers, steel-look wheels, tall stacked tails. Larrikin V8: slanted nose without upright grille, wrap lamps, mouth low in the bumper, bonnet scoop, box flares, tall boot wing, longer dash to axle.
+
+rh-saloon88  (box-flared two-door touring saloon, 1988)
+  reinhalt-r20                 1988  Sports Sedan  4.35 x 1.68 x 1.37, wheelbase 2.56
+  Must hit: Upright and square, thin pillars, tall glass; square flares set on, not blended; four round lamps in a black band; tray wing on a short boot.
+
+hatch19  (five-door hot hatch, 2019 (the modeller draws the Mistral Trophee himself))
+  daon-geum-n                  2019  Hot Hatch     4.34 x 1.79 x 1.45, wheelbase 2.65
+  auvrel-mistral-trophee       2019  Hot Hatch     4.38 x 1.87 x 1.44, wheelbase 2.67
+  Must hit: Wide and tucked, rising belt, thick C pillar, roof spoiler; the modeller owns the Trophee.
+  Differs: Geum N: bar lamps, low-set trapezoid mouth, peaked door crease, red lip. Mistral Trophee: the modeller's own numbers in src/cars.
+
+hatch87  (square three-door hot hatch, 1984 to 1991)
+  reinhalt-kompakt-i           1984  Hot Hatch     3.82 x 1.63 x 1.4, wheelbase 2.4
+  auvrel-mistral-16s           1991  Hot Hatch     3.76 x 1.64 x 1.38, wheelbase 2.42
+  Must hit: Box on wheels: upright tail, thick C pillar, thin black arches, two or four plain lamps.
+  Differs: Kompakt i: four round lamps in a black slot band, red line, upright tail. Mistral 16S: three-cornered lamps, body-colour bumpers, softer corners, sloping tail glass.
+
+hatch02  (round small hatch, 1999 to 2008)
+  auvrel-lutin-rs              2004  Hot Hatch     3.84 x 1.69 x 1.42, wheelbase 2.48
+  barrimal-skink               1999  Hot Hatch     3.9 x 1.68 x 1.4, wheelbase 2.44
+  daon-nabi                    2008  City          3.56 x 1.6 x 1.48, wheelbase 2.38
+  Must hit: Round loaf, wheels at the corners, big lamps, high tail lamps.
+  Differs: Lutin RS: big corner lamps, wide hips, roof spoiler. Skink: sloping mouth, wrap lamps, lower roof. Nabi: .3 m shorter, taller, small wheels, plain steel covers.
+
+gt07  (long-bonnet V8 coupe, 2005 to 2009)
+  wrenfield-peregrine          2005  Coupe         4.38 x 1.87 x 1.26, wheelbase 2.6
+  stallard-meridian-c          2009  Coupe         4.44 x 1.84 x 1.24, wheelbase 2.69
+  Must hit: Front wheel far forward, very long bonnet, small cabin over the rear axle, strong rear wing.
+  Differs: Peregrine: almond mouth, round lamps, stacked round tails, soft crest line. Meridian C: full-width low mouth, hidden-lamp look, slat tails in steps, hip kick-up, pointed nose.
+
+soft93  (soft-formed 2+2 fastback, 1993 to 1999)
+  shirogane-hibari-r           1993  Coupe         4.29 x 1.76 x 1.23, wheelbase 2.43
+  daon-hwasal-2-0              1999  Coupe         4.34 x 1.73 x 1.31, wheelbase 2.47
+  Must hit: No straight line on it: low nose, rounded cabin set back, short high tail.
+  Differs: Hibari R: pop-up lamps, black band, one ring tail each side, wing, rear drive with long dash to axle. Hwasal: fixed bar lamps with a peak, front drive so cab .26 m forward, longer front overhang, ducktail.
+
+taeyang18  (long four-door fastback, 2018)
+  daon-taeyang-3-3t            2018  Sports Sedan  4.83 x 1.87 x 1.4, wheelbase 2.9
+  Must hit: Very low long roof, short deck, wide hips, four doors that read as two.
+
+ev-cross22  (tall electric five-door, 2022 to 2023)
+  stallard-dynamo              2022  Electric      4.72 x 1.88 x 1.6, wheelbase 2.98
+  daon-bitgoe-e                2023  Electric      4.72 x 1.94 x 1.55, wheelbase 3.0
+  Must hit: Tall sill and dark lower body, big wheels, coupe roof on a high flank, light line across the car.
+  Differs: Dynamo: false full-width black panel, slat tails, muscular hips. Bitgoe: slim dark band with one peaked light line from side to side, front and rear, flat lower bumper shield, shorter roof spoiler.
+
+tsubame87  (light rear-drive hatch coupe, 1987)
+  shirogane-tsubame-1-6        1987  Coupe         4.18 x 1.63 x 1.33, wheelbase 2.4
+  Must hit: Small, low, crisp; two-tone lower flank, thin pillars, hatch glass that runs to a small lip.
+
+skagen72  (chrome-era fastback coupe, 1972)
+  norrvik-skagen               1972  Classic       4.35 x 1.7 x 1.28, wheelbase 2.45
+  Must hit: Upright chrome face, long level bonnet, fastback with a thick pillar and a ribbed round-lamp tail.
+
+zl-rear83  (rear-engined four-door, 1983)
+  zelenka-130-r                1983  Classic       4.17 x 1.63 x 1.36, wheelbase 2.4
+  Must hit: Closed slatted nose, short bonnet, long tail with air slots, engine behind the rear axle; narrow, tall, chrome bumpers.
+
+nv-ev21  (electric saloon, 2021)
+  norrvik-polhem               2021  Electric      4.61 x 1.86 x 1.48, wheelbase 2.74
+  Must hit: Cab forward, long wheelbase, flat floor, closed upright face, almost no gaps; long roof with a sharp cut-off tail.
+
+
+WAVE 2, COUPES, MUSCLE, SMALL CARS AND ESTATES
+
+coupe99  (square-shouldered notchback coupe, 1999 to 2000)
+  shirogane-tsubame-spec-s     2000  Coupe         4.44 x 1.7 x 1.29, wheelbase 2.53
+  shirogane-raiden-gt          1999  Coupe         4.6 x 1.79 x 1.36, wheelbase 2.67
+  Must hit: Square shoulders, long front, short deck, big wing; bulging arches with an edge.
+  Differs: Tsubame Spec-S: smaller, thinner pillars, triple small lamps, low wing. Raiden GT: box lamps, deep mouth, ring tails in pairs, tall wing, wider rear arch.
+
+muscle70  (two-door V8, 1969 to 1971)
+  stallard-drover-302          1969  Muscle        4.75 x 1.82 x 1.28, wheelbase 2.74
+  stallard-drover-428          1970  Muscle        4.86 x 1.88 x 1.3, wheelbase 2.79
+  barrimal-goanna              1971  Muscle        4.62 x 1.88 x 1.35, wheelbase 2.82
+  Must hit: Long bonnet, short deck, coke-bottle flank, recessed full-width face, thick pillar.
+  Differs: Drover 302: sunk single lamps, slat tails, stripes, lip and chin spoiler. 428: four lamps, scoop, tall wing, longer nose. Goanna: another nose line, wave grille, longer wheelbase, shaker, softer hip, shorter bonnet.
+
+muscle17  (modern two-door V8, 2015 to 2020)
+  stallard-drover-gt           2015  Muscle        4.78 x 1.91 x 1.38, wheelbase 2.72
+  stallard-drover-hellion      2020  Muscle        4.89 x 1.98 x 1.42, wheelbase 2.95
+  Must hit: The 1970 idea with slab sides, high belt, small glass, big wheels.
+  Differs: Drover GT: single bonnet vents, small lip. Hellion: longer wheelbase, set-on arches, box scoop, ribbed bumper, wider wheels.
+
+estate95  (fast estate, 1995 to 1996)
+  reinhalt-r27-touring         1995  Sports Sedan  4.51 x 1.7 x 1.39, wheelbase 2.61
+  norrvik-85-r                 1996  Sports Sedan  4.71 x 1.76 x 1.44, wheelbase 2.66
+  Must hit: Long level roof, thin pillars, upright tailgate, long side glass to the end.
+  Differs: R27: split slots, twin lamps, soft shoulder, low nose. 85 R: upright bars, square lamps, tails all the way up the D pillar, straight shoulder.
+
+estate17  (fast family estate, 2017)
+  zelenka-oktan-rs             2017  Hot Hatch     4.68 x 1.81 x 1.45, wheelbase 2.68
+  Must hit: Low long roof with a fast tailgate, sharp folded flank, black roof rail and spoiler.
+
+city95  (small city car, 1994 to 1996)
+  auvrel-piaf-1-2              1996  City          3.44 x 1.63 x 1.42, wheelbase 2.35
+  zelenka-mravenec             1994  City          3.82 x 1.62 x 1.42, wheelbase 2.45
+  Must hit: Tiny bonnet, tall cabin, one-box line or honest little hatch, small wheels.
+  Differs: Piaf: one-box line, round friendly face, short tail. Mravenec: longer bonnet, slat grille, honest two-box with upright tail.
+
+ev-small22  (small electric five-door, 2022 to 2023)
+  daon-nabi-e                  2022  Electric      3.6 x 1.61 x 1.57, wheelbase 2.58
+  auvrel-eclat                 2023  Electric      4.1 x 1.79 x 1.53, wheelbase 2.6
+  Must hit: Cab forward and tall, clean closed nose, two-tone roof, wheels at the corners.
+  Differs: Nabi E: short, tall, two lying lamps joined by a thin peaked line, dark roof. Eclat: wider, longer bonnet, chevron light line, larger wheels.
+
+finch65  (ten-inch-wheel baby car, 1965)
+  wrenfield-finch              1965  Classic       3.05 x 1.41 x 1.35, wheelbase 2.03
+  Must hit: Ten-inch wheels at the corners, outside seams, upright round grille, enormous glass for its size.
+
+kei98  (tall 660 box, 1998)
+  shirogane-kodama-660         1998  City          3.3 x 1.4 x 1.5, wheelbase 2.36
+  Must hit: A cube: vertical back, bonnet as short as a shoe box, slab sides, small wheels.
+
+raiden11  (all-wheel-drive super coupe, 2011)  derived from coupe99 layout
+  shirogane-raiden-gt-x        2011  Supercar      4.67 x 1.9 x 1.37, wheelbase 2.78
+  Must hit: Blocky, high-waisted, slab bumper corners, stepped pillar, big wing.
+
+elf73  (rear-engined coupe, 1973)
+  reinhalt-elf-2-7             1973  Classic       4.15 x 1.65 x 1.3, wheelbase 2.27
+  Must hit: Upright round lamps in black pods on front wings that stand above the lid; roof runs in one arc to the tail; tray spoiler.
+
+elf12  (rear-engined coupe, 2012)  derived from elf73
+  reinhalt-elf-s               2012  Coupe         4.49 x 1.81 x 1.3, wheelbase 2.45
+  Must hit: The same arc, wider and smoother; the front wing crests stay above the lid; light strip at the back.
+
+cigale71  (tiny rear-engined berlinetta, 1971 (the modeller draws this himself))
+  auvrel-cigale-1600           1971  Classic       3.85 x 1.52 x 1.13, wheelbase 2.1
+  Must hit: Very low, tiny, faired lamps, cabin in the middle, long sloping tail. The modeller draws his own.
+
+merlin63  (long-nosed grand tourer, 1963)
+  wrenfield-merlin-e           1963  Classic       4.45 x 1.66 x 1.22, wheelbase 2.44
+  Must hit: Bonnet is half the car; small upright cabin; oval mouth; tail tapers in plan and side view; wire wheels.
+
+
+WAVE 3, MID-ENGINED AND OPEN CARS (NEED KIT WORK FIRST: OPEN COCKPIT, ENGINE LID, LOW BONNET)
+
+falchetto10  (mid-engined V8 berlinetta, 2010)
+  torvani-falchetto            2010  Supercar      4.53 x 1.94 x 1.21, wheelbase 2.65
+  Must hit: Low nose between wing crests, cabin forward, hips over the rear wheel, glass engine lid.
+
+mid19  (mid-engined turbo and hybrid supercar, 2018 to 2021)
+  wrenfield-osprey             2018  Supercar      4.54 x 1.93 x 1.2, wheelbase 2.67
+  torvani-aurora               2021  Supercar      4.71 x 1.97 x 1.19, wheelbase 2.65
+  Must hit: Cab pushed forward, teardrop glass, hollow door that feeds the side intake, thin tail lamps.
+  Differs: Osprey: round lamps in deep teardrops, plain tail with thin round pair, no roof duct. Aurora: eyebrow lamps, roof duct with spine, half-moon tails, longer tail.
+
+wedge90  (wide wedge, 1988 to 1991)
+  torvani-tempesta-v12         1988  Supercar      4.14 x 2.0 x 1.07, wheelbase 2.5
+  zelenka-drak                 1991  Supercar      4.4 x 1.96 x 1.11, wheelbase 2.5
+  Must hit: As wide as a truck and knee high: screen in line with the bonnet, big side boxes, square wheel openings.
+  Differs: Tempesta: periscope roof ducts, side boxes, end-to-end tail bar with half moons, .345 rear wheels, wing. Drak: narrower, slatted tail, triangular tail lamps, no wing, smoother flank.
+
+saetta78  (wedge berlinetta, 1978)
+  torvani-saetta               1978  Supercar      4.23 x 1.72 x 1.12, wheelbase 2.34
+  Must hit: Wedge in one line from bumper to roof, buttresses, slats, pop-up lamps.
+
+vidar16  (visor-screen hypercar, 2016)
+  norrvik-vidar                2016  Supercar      4.5 x 2.05 x 1.12, wheelbase 2.66
+  Must hit: One-piece visor screen to the doors, bubble roof, huge hips, floating tail with one ring lamp.
+
+gt-front17  (front-engined V12 coupe, 2017 (exists as "coupe"))  derived from gt07 layout
+  torvani-imperatrice          2017  Supercar      4.66 x 1.97 x 1.28, wheelbase 2.72
+  Must hit: Extreme long bonnet, cabin far back, air channels in the flank.
+
+kaze94  (soft open two-seater, 1994)
+  shirogane-kaze               1994  Roadster      3.95 x 1.68 x 1.23, wheelbase 2.27
+  Must hit: Soap bar with a waist, pop-up lamps, small oval mouth, short overhangs.
+
+linnet96  (mid-engined light open car, 1996)
+  wrenfield-linnet             1996  Roadster      3.72 x 1.72 x 1.12, wheelbase 2.3
+  Must hit: Short, mid-engined, wing crests over low bonnet, side intake, round lamps.
+
+linnet12  (mid-engined light open car, 2012)  derived from linnet96
+  wrenfield-linnet-r           2012  Roadster      3.9 x 1.75 x 1.13, wheelbase 2.3
+  Must hit: Linnet with deeper mouths, black screen surround, roll hoop and clip-on wing.
+
+velina67  (boat-tailed open two-seater, 1967)
+  torvani-velina-1600          1967  Roadster      4.1 x 1.6 x 1.22, wheelbase 2.25
+  Must hit: Boat tail, low round nose, thin chrome bumpers, upright little screen.
+
+midget16  (mid-engined 660 open car, 2016)
+  shirogane-kodama-midget      2016  Roadster      3.4 x 1.48 x 1.18, wheelbase 2.29
+  Must hit: Toy-sized mid-engined wedge with an upright cabin, short tail, large wheels for its size.
+
+rattler96  (side-pipe V10 open car, 1996)
+  stallard-rattler             1996  Roadster      4.45 x 1.92 x 1.12, wheelbase 2.44
+  Must hit: Endless bonnet, cockpit on the rear axle, side pipes, low cut-down screen, no roof.
+
+
+WAVE 4, RACE CARS (AFTER THEIR ROAD CAR; RACE PARTS FROM SRC/RACE)
+
+glace18  (ice racer cut from the 2019 hatch)  derived from hatch19
+  auvrel-mistral-glace         2018  GT Race       4.36 x 1.95 x 1.36, wheelbase 2.67
+  Must hit: The 2019 hatch widened by set-on arches, roof scoop, big plate wing, lamp pod possible.
+
+n1-95  (touring-car estate cut from the 1995 estate)  derived from estate95
+  norrvik-n1-touring           1995  GT Race       4.7 x 1.8 x 1.35, wheelbase 2.67
+  Must hit: The 1995 estate lowered onto big race wheels, box arches, front splitter; roof stays full length.
+
+thousand18  (V8 touring car, 2018 (derived from saloon04))  derived from saloon04
+  barrimal-larrikin-thousand   2018  GT Race       4.9 x 1.98 x 1.32, wheelbase 2.82
+  Must hit: Saloon silhouette kept, wheels pushed out, deep splitter, tall end-plate wing.
+
+elf-pokal19  (rear-engined GT racer, 2019 (derived from elf12))  derived from elf12
+  reinhalt-elf-pokal           2019  GT Race       4.56 x 2.04 x 1.25, wheelbase 2.46
+  Must hit: Elf S widened by box arches, louvres over the front wheels, wing on two feet from above.
+
+gtr-front17  (front-engined GT racer, 2015 to 2018 (derived from raiden11, gt07 and gt-front17))  derived from raiden11, gt07
+  shirogane-raiden-lm          2015  GT Race       4.75 x 2.02 x 1.27, wheelbase 2.78
+  wrenfield-peregrine-gte      2017  GT Race       4.6 x 2.03 x 1.24, wheelbase 2.68
+  stallard-meridian-c-r        2018  GT Race       4.61 x 2.03 x 1.2, wheelbase 2.71
+  Must hit: Road coupe on the ground: wide arches, splitter to the ground, louvres, plate wing at roof height.
+  Differs: Three different road noses, roofs and tails on one race kit (splitter, louvres, wing, diffuser). Raiden LM keeps the notch and rings, Peregrine GTE the round lamps and shield, Meridian C-R the point and the slats.
+
+ostra16  (mid-engined GT racer, 2016 (exists as "ostra"))  derived from falchetto10
+  torvani-falchetto-gtc        2016  GT Race       4.56 x 2.03 x 1.18, wheelbase 2.68
+  Must hit: Falchetto dressed for endurance: big side boxes, flat splitter, wing, tall diffuser.
+
+p5-71  (closed sports racer, 1971)
+  torvani-p5                   1971  Prototype     4.36 x 1.98 x 0.98, wheelbase 2.4
+  Must hit: Four wing crests with a bubble between, chopped tail, very low nose, large rear wheels.
+
+wr9-88  (long-tailed closed prototype, 1988)
+  wrenfield-wr-9               1988  Prototype     4.8 x 2.0 x 1.03, wheelbase 2.72
+  Must hit: Ground-hugging tongue nose, bubble canopy far forward, long flat tail with full-width low wing.
+
+lmp03  (open prototype, 2003 to 2010)
+  reinhalt-rl-2                2003  Prototype     4.65 x 2.0 x 1.02, wheelbase 2.73
+  zelenka-zp-1                 2010  Prototype     4.4 x 1.9 x 1.05, wheelbase 2.6
+  Must hit: Open pod between four free crests, roll hoop, engine spine, plate wing with big end plates.
+  Differs: RL-2: four lamps in two pods, split nose, two hoops. ZP-1: round lamps, drop nose, shorter, one hoop, smaller wheels.
+
+volta24  (electric closed prototype with fin, 2024)
+  daon-volta-lm                2024  Prototype     4.7 x 2.0 x 1.04, wheelbase 2.8
+  Must hit: Closed pod, fin from roof to wing, light line across a slim nose, smooth covered flanks.
+
+
+IF THERE ARE TOO MANY
+Merge in this order, each saves one body (15 merges give 36). The first six cost little, the ones marked weak break the rule of one era and one class per body:
+  1. elf-pokal19 into elf12
+  2. thousand18 into saloon04
+  3. n1-95 into estate95
+  4. glace18 into hatch19
+  5. ostra16 into falchetto10
+  6. linnet12 into linnet96
+  7. raiden11 into coupe99 (era differs by 12 years, weaker)
+  8. gtr-front17 split over raiden11, gt07 (no body of its own)
+  9. kaze94 into velina67 layout (weak, era differs)
+  10. ev-small22 into ev-cross22 (weak, size differs)
+  11. estate17 into taeyang18 with another roof (weak)
+  12. elf12 into elf73 (weak, era differs)
+  13. wr9-88 and volta24 into one closed prototype (weak, era differs)
+  14. nv-ev21 into saloon01 (weak, era differs)
+  15. saetta78 into wedge90 (weak, size differs)

@@ -1,0 +1,3 @@
+#!/bin/bash
+: "${APEX_WORK:?see blender/README.md}"
+exec $APEX_WORK/.venv/bin/python "$@"

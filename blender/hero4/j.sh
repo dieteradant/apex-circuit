@@ -1,0 +1,6 @@
+#!/bin/bash
+: "${APEX_WORK:?see blender/README.md}"; : "${APEX_HOST:?see blender/README.md}"
+# j.sh name "script args" "script args" ... : several Blender steps in one turn of the shared lock on the render machine; stops at the first failure
+S=$APEX_WORK/hero4; n=$1; shift; { echo 'set -o pipefail; cd ~/apex-render/hero/r4'; for a in "$@"; do set -f; set -- $a; E=""; case $1 in kind:*) E="HERO_PARAMS={\\\"kind\\\":\\\"${1#kind:}\\\"} "; shift;; esac; s=$1; shift; [ $s = rt ] && { echo "bash ~/apex-render/hero/r4/src/rt/go.sh $(printf "'%s' " "$@") || exit 1"; continue; }; echo "$E~/apex-render/blender/blender -b --python-exit-code 1 --python \$HOME/apex-render/hero/r4/src/$s -- $* 2>&1 | grep --line-buffered -v '^Fra:\|^Saved\|^ Time\|Remaining\|^\$\|Rendered\|| render\|width .* line\|  cut [0-9]' || exit 1"; done; } > $S/src/job_$n.sh
+rsync -a --exclude __pycache__ $S/src/ $APEX_HOST:apex-render/hero/r4/src/
+[ -n "$NOLAUNCH" ] || ssh -o BatchMode=yes $APEX_HOST "cd ~/apex-render/hero/r4; HERO_PARAMS='$HERO_PARAMS' OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 nohup bash -c '~/apex-render/run.sh bash \$HOME/apex-render/hero/r4/src/job_$n.sh > out/job_$n.log 2>&1; echo DONE >> out/job_$n.log' > /dev/null 2>&1 < /dev/null &"

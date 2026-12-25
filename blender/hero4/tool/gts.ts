@@ -1,0 +1,1 @@
+import { CARS } from '../game/src/data/cars'; for (const c of CARS) if (c.body.type==='gt') console.log(c.id, c.drive ?? (c as any).layout, JSON.stringify({w:c.body.width,l:c.body.length,h:c.body.height,wb:c.body.wheelbase,rim:c.body.rim}));

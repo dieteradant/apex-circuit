@@ -1,0 +1,14 @@
+FOR THE MODELLER, found while building these blocks with a copy of fleet/src (state of 25 December, about 15:50). Nothing in fleet/src was changed.
+
+1. src/form.py, nosef(): the divisor is too small for a strongly rounded nose (nosebow above about .35). Far outside the car the function then says "farther" than it is, the rays of skin.cast jump through the nose, and bumpers and the skin in front of the wheels are missing or land beside the car (seen on try-finch, nosebow .56).
+   Replace   np.sqrt(1+(1.4*s.p['nosebow']*w)**2)
+   by        np.sqrt(1+(s.p['nosebow']*(1.1*w+1.8*np.abs(w)**3))**2)
+   which is the true slope of bow(). With it the Finch builds with both bumpers (picture TRIED-MESHES.jpg). 15 blocks have nosebow above .4.
+2. src/mats.py, line 45: does not parse (IndentationError: the def line above it is missing). Python 3.13 and 3.15 both refuse it.
+3. arch_in (already taken over in panels.py): every block carries the key, it matters for the 11 cars whose bonnet is lower than the tyre.
+4. cut.lid in the blocks: saloons and coupes go down between the lamps to the bumper joint, hatches run up past the glass like your Trophee, cars with the engine behind the seats use lid_view 'top'.
+5. The blocks set cabin_.shelf_to and shelf_h, because the default WB+.45 puts the parcel shelf through the tail of short cars.
+6. One wheel radius: torvani-tempesta-v12 and norrvik-vidar need r for the rear axle too.
+7. The liner and the headliner (offset inwards, coarse triangles) come through the paint as a black sliver just under the side glass where the shoulder is hollow: seen on reinhalt-r35, auvrel-lutin-rs and torvani-falchetto in TRIED-MESHES.jpg. A larger offset near the valley, or cutting the liner below the belt, should end it. Not solved in the blocks.
+
+How to try a block without touching src: tools/see.py <id> out.jpg front34,side 640 (seconds, no mesh), tools/zbuild.sh <id> (one thread on the render machine, about 3 minutes, its own folder design_try), then tool/look.py on design/kit2/out/car_<id>_near.pkl.
