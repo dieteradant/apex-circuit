@@ -18,7 +18,7 @@ const BLANK = new THREE.Texture();
 export function createFileCar(car: CarSpec, o: ModelOptions, F: FileCar, M: CarMaterials): CarModel {
   const m = F.meta, race = F.race, b = car.body, root = new THREE.Group(), body = new THREE.Group(), shadows = o.shadows !== false, rim = b.rim ?? 0.3, twin = b.stripe && !race;
   const col = new THREE.Color(o.color), lum = col.getHSL({ h: 0, s: 0, l: 0 }).l, livery: Livery = { mask: BLANK, stripe: new THREE.Color(o.stripe ?? (lum > 0.5 ? 0x15171a : 0xe4e6e4)), bands: new THREE.Vector4(twin ? 0.17 : 0, twin ? 0.085 : 0, 0, 0), trim: new THREE.Color(), trimRM: new THREE.Vector2(), flap: new THREE.Vector3(), tail: { value: new THREE.Vector4(...m.tail, 0) }, dirt: new THREE.Vector3(o.driver === false ? 0.04 : race ? 0.75 : 0.5, b.wheelbase / 2, -b.wheelbase / 2) };
-  const turn = Array.from({ length: 8 }, () => new THREE.Matrix4()), blur = { value: new THREE.Vector4() }, paint = fileMaterial(o.color, car.year, o.clearcoat !== false, livery, letters(car, o.number ?? 7), F.sheet, turn, blur);
+  const turn = Array.from({ length: 8 }, () => new THREE.Matrix4()), blur = { value: new THREE.Vector4() }, paint = fileMaterial(o.color, car.year, o.clearcoat !== false, livery, letters(car, o.number ?? 7), F.sheet, turn, blur, F.sheets && { sheets: F.sheets, team: o.dress === 'plain' || !race ? null : o.dress ?? teamOf(o.color, `${car.id}${o.number}`) });
   // A wheel chosen in the garage replaces the modelled one, also in the versions that carry their wheels
   const chosen = o.wheel !== undefined && o.wheel !== b.wheel ? o.wheel : null, lod = new CarLod(o.clearcoat === false ? 8 : 14);
   F.levels.forEach((l, i) => {
@@ -46,6 +46,10 @@ export function createFileCar(car: CarSpec, o: ModelOptions, F: FileCar, M: CarM
     dispose() { paint.dispose(); if (!o.mats) Object.values(M).forEach((q) => q.dispose()); },
   };
 }
-const NONE = new THREE.BufferGeometry(), BACK = new THREE.Matrix4(); NONE.setAttribute('position', new THREE.Float32BufferAttribute([], 3));
+const NONE = new THREE.BufferGeometry(), BACK = new THREE.Matrix4(); NONE.setAttribute('position', new THREE.Float32BufferAttribute([], 3)); NONE.setAttribute('normal', new THREE.Float32BufferAttribute([], 3)); // without normals three.js compiles a version for flat faces, in which vNormal does not exist and lightShadow.ts fails
+/** Second and third colours of the teams. */
+const TEAMS: [string, string][] = [['#ff6a00', '#f2f2f0'], ['#f2f2f0', '#12161c'], ['#ffc814', '#12161c'], ['#c40d22', '#f2f2f0'], ['#12a5c8', '#f2f2f0'], ['#7ccb1e', '#12161c'], ['#12161c', '#ff6a00']];
+/** One that stands out from the car's own colour, the same one every time. */
+function teamOf(color: string, name: string) { const c = new THREE.Color(color), far = (h: string) => { const q = new THREE.Color(h); return Math.hypot(Math.sqrt(q.r) - Math.sqrt(c.r), Math.sqrt(q.g) - Math.sqrt(c.g), Math.sqrt(q.b) - Math.sqrt(c.b)); }, ok = TEAMS.filter(([a]) => far(a) > 0.55), h = [...name].reduce((s, q) => (s * 31 + q.charCodeAt(0)) >>> 0, 7), [second, third] = ok[h % ok.length]; return { second, third }; }
 /** The same corners with a drawn stretch of its own. */
 function same(g: THREE.BufferGeometry) { const q = new THREE.BufferGeometry(); for (const k of Object.keys(g.attributes)) q.setAttribute(k, g.attributes[k]); q.setIndex(g.index); q.boundingBox = g.boundingBox; q.boundingSphere = g.boundingSphere; return q; }

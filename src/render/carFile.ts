@@ -23,16 +23,19 @@ const entry = (car: CarSpec) => (fileMode.value === '0' ? undefined : CAR_FILES[
 export const FILE_TEX = { none: 0, atlas: 1, own: 2, mesh: 3, slats: 4, paint: 5, carbon: 6, grain: 7, gloss: 8, sheet: 9, pane: 10, /** in the middle and far version: spokes, seen while the wheel is slow, and the disc they blur into */ spoke: 11, spun: 12 } as const;
 export interface AxleMeta { /** outer plane of the left wheel, height and place of the axle */ x: number; y: number; z: number; /** of the tyre, then of the rim */ R: number; r: number; w: number }
 export interface LevelMeta { tris: number }
+/** Pictures of the painted skin, one set for all distances: kind_normal, kind_surface, kind_mask (.webp beside the .glb). `normal`: how much a full step of the normal sheet leans; `rows`: heights in the sheet where the top view ends, where the side views end, where the ends stop and where the top view's own part stops; `numbers`: squares for the start number, middle and half side in the sheet. */
+export interface Sheets { normal: number; rows: [number, number, number, number]; numbers: { chart: 'left' | 'right' | 'top'; at: [number, number]; half: number }[] }
+export type SheetSet = Sheets & Record<'tLean' | 'tSurface' | 'tDress', THREE.Texture>;
 /** What the file says about the car. x to the left, y up from the road, z forwards from halfway between the axles; metres. */
 export interface CarMeta {
   kind: string; /** half width, height, ends */ size: { w: number; h: number; nose: number; tail: number }; /** where the windscreen meets the bonnet, and how high that is */ foot: number; hood: number; front: AxleMeta; rear: AxleMeta;
   /** middle of the left lamps */ head: V3; tail: V3; /** mouth of the left tail pipe */ pipe: V3 | null; /** middle of the driver's helmet and of the steering wheel */ skull: V3; hands: V3;
-  smear: { spokes: number; profile: number[]; col: number; nor: number; w: number; h: number }; levels: LevelMeta[];
+  smear: { spokes: number; profile: number[]; col: number; nor: number; w: number; h: number }; levels: LevelMeta[]; sheets?: Sheets;
 }
 /** Wheels hold: tyre, spokes, round parts, tyre at speed. The first three make a slow wheel, the last two what is left of a fast one under its disc. Order of the stretches in the index of every distance; wheels (left front, right front, left rear, right rear, then their calipers) only where they ride in the mesh. */
 export enum Range { badge, main, aero, dress, plate, panes, shadow, shadowAero, wheels }
 interface Raw { attrs: Record<string, THREE.BufferAttribute>; index: Uint32Array; ranges: number[] }
-export interface RawCar { meta: CarMeta; mesh: Record<string, Raw>; smear: { col: THREE.DataTexture; nor: THREE.DataTexture } }
+export interface RawCar { meta: CarMeta; mesh: Record<string, Raw>; smear: { col: THREE.DataTexture; nor: THREE.DataTexture }; sheets?: SheetSet }
 
 /** Unpack a file. Also runs in tests, without a browser. */
 export async function readCar(buf: ArrayBuffer): Promise<RawCar> {
@@ -40,7 +43,7 @@ export async function readCar(buf: ArrayBuffer): Promise<RawCar> {
   const view = (i: number) => { const q = j.bufferViews[i], e = q.extensions?.EXT_meshopt_compression; if (!e) return bin.slice(q.byteOffset, q.byteOffset + q.byteLength); const out = new Uint8Array(e.count * e.byteStride); MeshoptDecoder.decodeGltfBuffer(out, e.count, e.byteStride, bin.subarray(e.byteOffset, e.byteOffset + e.byteLength), e.mode, e.filter); return out; };
   const mesh: Record<string, Raw> = {}; for (const [k, m] of (j.meshes as { name: string; extras: { chart: number; ranges: number[] }; primitives: { attributes: Record<string, number>; indices: number }[] }[]).entries()) {
     const A = m.primitives[0].attributes, S = j.nodes[k].scale[0] as number, d = (n: string) => view(j.accessors[A[n]].bufferView), n = j.accessors[A.POSITION].count as number, p16 = new Int16Array(d('POSITION').buffer), pos = new Float32Array(n * 3), chart = new Float32Array(n * 2), wheel = new Uint8Array(n);
-    for (let i = 0; i < n; i++) for (let q = 0; q < 3; q++) pos[i * 3 + q] = p16[i * 4 + q] * S; if (A._CHART !== undefined) { const c = new Int16Array(d('_CHART').buffer), s = m.extras.chart / 32767; for (let i = 0; i < n * 2; i++) chart[i] = c[i] * s; } if (A._WHEEL !== undefined) { const w = d('_WHEEL'); for (let i = 0; i < n; i++) wheel[i] = w[i * 4]; }
+    for (let i = 0; i < n; i++) for (let q = 0; q < 3; q++) pos[i * 3 + q] = p16[i * 4 + q] * S; if (A._CHART !== undefined) { const c = new Int16Array(d('_CHART').buffer), s = m.extras.chart / 32767; for (let i = 0; i < n * 2; i++) chart[i] = c[i] * s; if (meta.sheets) { const t = d('_AMAT'); for (let i = 0; i < n; i++) if (t[i * 4 + 3] === FILE_TEX.paint * 20) for (let q = i * 2; q < i * 2 + 2; q++) chart[q] = c[q] / 65534 + 0.5; } /* places in the sheets use the whole range */ } if (A._WHEEL !== undefined) { const w = d('_WHEEL'); for (let i = 0; i < n; i++) wheel[i] = w[i * 4]; }
     const attrs: Raw['attrs'] = { position: new THREE.BufferAttribute(pos, 3), normal: new THREE.BufferAttribute(new Int16Array(d('NORMAL').buffer), 4, true), chart: new THREE.BufferAttribute(chart, 2), aCol: new THREE.BufferAttribute(d('_ACOL'), 4, true), aMat: new THREE.BufferAttribute(d('_AMAT'), 4, true) }; if (A._WHEEL !== undefined) attrs.aWheel = new THREE.BufferAttribute(wheel, 1);
     mesh[m.name] = { attrs, index: new Uint32Array(view(j.accessors[m.primitives[0].indices].bufferView).buffer), ranges: m.extras.ranges };
   }
@@ -50,7 +53,7 @@ export async function readCar(buf: ArrayBuffer): Promise<RawCar> {
 /** One distance of a fitted body. */
 export interface FileLevel { body: THREE.BufferGeometry; /** what shows and what casts the shadow, as start and count in the index */ show: [number, number]; shadow: [number, number]; glass: THREE.BufferGeometry | null; /** corners of the wheels start here in the index; -1: none */ wheelsAt: number }
 export interface FileWheel { sharp: THREE.BufferGeometry; round: [left: THREE.BufferGeometry, right: THREE.BufferGeometry]; caliper: [left: THREE.BufferGeometry, right: THREE.BufferGeometry] | null; smear: THREE.BufferGeometry }
-export interface FileCar { meta: CarMeta; levels: FileLevel[]; wheel: [front: FileWheel, rear: FileWheel]; /** middle of the wheels on the left */ seat: [front: V3, rear: V3]; half: [number, number]; race: boolean; /** pictures of the wheel at speed */ smear: RawCar['smear']; sheet: THREE.Texture }
+export interface FileCar { meta: CarMeta; levels: FileLevel[]; wheel: [front: FileWheel, rear: FileWheel]; /** middle of the wheels on the left */ seat: [front: V3, rear: V3]; half: [number, number]; race: boolean; /** pictures of the wheel at speed */ smear: RawCar['smear']; sheet: THREE.Texture; sheets?: SheetSet }
 
 const N = new THREE.Vector3();
 /** Least and most room between a standing tyre and its arch, in metres. */
@@ -87,7 +90,7 @@ export function fitCar(raw: RawCar, car: CarSpec, wing: boolean, badge: boolean,
     const quick = r.index.subarray(r.ranges[2], r.ranges[4]), cal = c ? ([make(scaled(c), c.index), make(scaled(c, true), turned(c.index))] as [THREE.BufferGeometry, THREE.BufferGeometry]) : null, both = (g?: THREE.BufferGeometry) => { if (!g) return make(A, quick); const n = A.position.count, o = new Uint32Array(quick.length + g.index!.count); o.set(quick); for (let q = 0; q < g.index!.count; q++) o[quick.length + q] = g.index!.getX(q) + n; return make(append(A, g), o); };
     return { sharp: make(A, r.index.subarray(0, r.ranges[3])), caliper: cal, round: [both(cal?.[0]), both(cal?.[1])], smear: disc(M, (i ? M.rear : M.front).r * ws[i], half[i], sx) };
   }) as [FileWheel, FileWheel];
-  return { meta, levels, wheel, seat, half, race, smear: raw.smear, sheet };
+  return { meta, levels, wheel, seat, half, race, smear: raw.smear, sheet, sheets: raw.sheets };
 }
 /** Corners of one mesh and then those of another. */
 function append(a: Raw['attrs'], g: THREE.BufferGeometry): Raw['attrs'] {
@@ -105,7 +108,10 @@ const url = (f: string) => new URL(`${import.meta.env?.BASE_URL ?? './'}cars/${f
 /** When the last piece of any file came in. */
 let news = 0;
 async function body(r: Response) { if (!r.ok) throw new Error(`${r.status}`); if (!r.body) return r.arrayBuffer(); const parts: Uint8Array[] = [], from = r.body.getReader(); let n = 0; for (;;) { const { done, value } = await from.read(); news = performance.now(); if (done) break; parts.push(value); n += value.length; } const out = new Uint8Array(n); n = 0; for (const p of parts) { out.set(p, n); n += p.length; } return out.buffer; }
-const fetchCar = (kind: string) => files.get(kind) ?? files.set(kind, ((news = performance.now()), fetch(url(kind + '.glb'))).then(body).then(readCar).then((c) => (got.set(kind, c), c), (e) => { failed.add(kind); console.warn(`Body ${kind} did not load, the drawn one is used: ${e}`); return null; })).get(kind)!;
+/** Numbers, not colours: no colour space. The browser must not multiply the mask by its alpha; that alpha never falls below a half, so nothing is lost where it does. */
+const picture = (f: string) => new Promise<THREE.Texture>((ok, no) => { const i = new Image(); i.onload = () => { news = performance.now(); const t = new THREE.Texture(i); t.flipY = false; t.premultiplyAlpha = false; t.anisotropy = 8; t.needsUpdate = true; ok(t); }; i.onerror = () => no(new Error(f)); i.src = url(f); });
+async function withSheets(c: RawCar) { const k = c.meta.kind; if (c.meta.sheets) { const [tLean, tSurface, tDress] = await Promise.all(['normal', 'surface', 'mask'].map((q) => picture(`${k}_${q}.webp`))); c.sheets = { ...c.meta.sheets, tLean, tSurface, tDress }; } return c; }
+const fetchCar = (kind: string) => files.get(kind) ?? files.set(kind, ((news = performance.now()), fetch(url(kind + '.glb'))).then(body).then(readCar).then(withSheets).then((c) => (got.set(kind, c), c), (e) => { failed.add(kind); console.warn(`Body ${kind} did not load, the drawn one is used: ${e}`); return null; })).get(kind)!;
 /** A line that says nothing for STILL milliseconds is not waited for, nor one that takes longer than LONG. The file may still arrive for a later race. */
 const STILL = 5000, LONG = 20000;
 const patient = (all: Promise<unknown>) => new Promise<void>((ok) => { const t0 = (news = performance.now()), t = setInterval(() => { const now = performance.now(); if (now - news > STILL || now - t0 > LONG) end(); }, 250), end = () => { clearInterval(t); ok(); }; all.then(end, end); });

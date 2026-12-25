@@ -1,9 +1,32 @@
 import * as THREE from 'three';
 import { carAtlas } from './carAtlas';
-import { FILE_TEX as T } from './carFile';
+import { FILE_TEX as T, OWN, type SheetSet } from './carFile';
 import { COAT, flakes, GRIME, LACQUER, LAMP_LIGHT, paintMaterial, put, quiet, RED_LENS, ROAD, ROAD_FN, SUN_BELOW, TURN, type Livery } from './carPaint';
 import { DROPS } from './effects';
 import { alphaHint } from './post';
+
+/** The skin from its sheets (see Sheets in carFile.ts). No colour is in the files: the car's own comes from the garage, the other two from the team, films and print are white and black. */
+const SKIN = (s: SheetSet) => `#ifdef SHEETS
+  uniform mat3 normalMatrix; uniform sampler2D tLean,tSurface,tDress; uniform vec3 uSecond,uThird;
+  #define LEAN ${s.normal.toFixed(4)}
+  #define ROWS vec4(${s.rows.map((v) => v.toFixed(5)).join()})
+  vec4 crisp(vec4 k){ vec4 e=clamp(fwidth(k)*.8,vec4(.015),vec4(.5)); return smoothstep(.5-e,.5+e,k); } // letters stay sharp close by, and soft where the sheet is finer than the picture
+  #ifdef NUMBERS
+    uniform vec4 uNumbers[NUMBERS];
+  #endif
+  void dress(inout vec3 base,inout float me,inout float ro,inout float coat,inout float ao,inout float road){
+    vec3 sf=texture2D(tSurface,vChart).rgb; ao=min(1.,sf.r*1.04); road=clamp(sf.g*uDirt.x*1.5,0.,.85); bool pane=vCol.r<.5,panel=false; vec2 lay=vec2(0.);
+    #ifdef DRESS
+      vec4 k=texture2D(tDress,vChart,-.4); k.a=(1.-k.a)*2.; k=crisp(k); base=mix(mix(base,uSecond,k.r),uThird,k.g); me*=(1.-k.r)*(1.-k.g); ro=mix(ro,.35,max(k.r,k.g)); lay=k.ba;
+      #ifdef NUMBERS
+        for(int i=0;i<NUMBERS;i++){ vec2 q=(vChart-uNumbers[i].xy)/uNumbers[i].z; if(max(abs(q.x),abs(q.y))<1.06&&!pane) panel=true; if(max(abs(q.x),abs(q.y))<1.&&!pane){ q=uNumbers[i].w>1.5?q.yx:uNumbers[i].w>.5?vec2(-q.x,q.y):q; vec4 n=texture2D(tOwn,vec2(${OWN.number[0].toFixed(4)},${OWN.number[1].toFixed(4)})+(vec2(.5+q.x*.485,.5-q.y*.485))*vec2(${(OWN.number[2] - OWN.number[0]).toFixed(4)},${(OWN.number[3] - OWN.number[1]).toFixed(4)}),-.7); if(n.a>.5&&lay.x>.5){ base=n.rgb; me=0.; ro=.4; lay=vec2(0.); coat=.75; } } }
+      #endif
+    #else
+      if(pane) lay=vec2(1.);
+    #endif
+    vec3 white=dot(base,vec3(.3,.6,.1))>.34&&!panel?vec3(.012,.013,.015):vec3(.80,.80,.79); /* words turn dark on a light colour */ base=mix(mix(base,white,lay.x),vec3(.0075),lay.y); float film=max(lay.x,lay.y); me*=1.-film; ro=mix(ro,pane?.12:.42,film); coat*=mix(1.,pane?1.:.62,film); // vinyl is duller than lacquer
+  }
+#endif`;
 
 /** Codes are stored as twentieths, see scripts/packCars.ts. */
 const is = (...k: number[]) => k.map((v) => `tx==${v}`).join('||');
@@ -12,15 +35,16 @@ const is = (...k: number[]) => k.map((v) => `tx==${v}`).join('||');
  * with it (aCol, aMat). `turn` holds how each wheel has moved, as eight matrices: four that turn with the wheel and four that only steer (calipers),
  * for the versions that carry their wheels in the same mesh.
  */
-export function fileMaterial(color: string, year: number, coat: boolean, l: Livery, letters: THREE.Texture, sheet: THREE.Texture, turn: THREE.Matrix4[], /** 1 for each wheel that is so fast that its spokes run into one another; left front, right front, left rear, right rear */ blur: { value: THREE.Vector4 }) {
+export function fileMaterial(color: string, year: number, coat: boolean, l: Livery, letters: THREE.Texture, sheet: THREE.Texture, turn: THREE.Matrix4[], /** 1 for each wheel that is so fast that its spokes run into one another; left front, right front, left rear, right rear */ blur: { value: THREE.Vector4 }, /** the skin has sheets; no team: plain paint */ skin?: { sheets: SheetSet; team: { second: string; third: string; number?: boolean } | null }) {
   // The colour is mixed as for every other body
   const like = paintMaterial(color, year, coat, l), solid = !like.metalness, m = coat ? new THREE.MeshPhysicalMaterial({ clearcoat: 1, clearcoatRoughness: 0.02 }) : new THREE.MeshStandardMaterial(); m.color.copy(like.color); m.roughness = coat ? like.roughness : 0.1; m.metalness = like.metalness; like.dispose(); m.side = THREE.DoubleSide; m.shadowSide = THREE.FrontSide;
   const hsl = m.color.getHSL({ h: 0, s: 0, l: 0 }, THREE.SRGBColorSpace), pearl = !solid && hsl.h > 0.4 && hsl.h < 0.85 && hsl.s >= 0.14 ? 1 : 0, glow = { value: [0, 0, 0, 0, 0, 0, 0] };
-  const u = { tAtlas: { value: carAtlas() }, tOwn: { value: letters }, tSheet: { value: sheet }, tFlake: { value: flakes() }, uGlow: glow, uStripe: { value: l.stripe }, uBands: { value: l.bands }, uDirt: { value: l.dirt }, uTail: l.tail, uKind: { value: new THREE.Vector2(solid ? 0 : 1, pearl) }, uTurn: { value: turn }, uBlur: blur };
+  const u = { tAtlas: { value: carAtlas() }, tOwn: { value: letters }, tSheet: { value: sheet }, tFlake: { value: flakes() }, uGlow: glow, uStripe: { value: l.stripe }, uBands: { value: l.bands }, uDirt: { value: l.dirt }, uTail: l.tail, uKind: { value: new THREE.Vector2(solid ? 0 : 1, pearl) }, uTurn: { value: turn }, uBlur: blur, ...(skin && { tLean: { value: skin.sheets.tLean }, tSurface: { value: skin.sheets.tSurface }, tDress: { value: skin.sheets.tDress }, uSecond: { value: new THREE.Color(skin.team?.second) }, uThird: { value: new THREE.Color(skin.team?.third) }, uNumbers: { value: skin.sheets.numbers.map((n) => new THREE.Vector4(...n.at, n.half, n.chart === 'top' ? 2 : n.chart === 'left' ? 0 : 1)) } }) };
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u);
     s.vertexShader = put(put(put(s.vertexShader, 'common', 'attribute vec2 chart; attribute vec4 aCol,aMat; attribute float aWheel; uniform mat4 uTurn[8]; uniform vec4 uBlur; varying vec2 vChart; varying vec4 vCol,vMat; varying vec3 vBody; varying float vRim;'), 'beginnormal_vertex', 'int wh=int(aWheel+.5); if(wh>0) objectNormal=mat3(uTurn[wh-1])*objectNormal;'), 'begin_vertex', `if(wh>0) transformed=(uTurn[wh-1]*vec4(position,1.)).xyz; int tw=int(aMat.w*12.75+.5); vRim=wh>0&&(wh<5||tw==${T.spun})?1.:0.; if(tw==${T.spoke}||tw==${T.spun}){ bool quick=uBlur[(wh-1)&3]>.5; if(quick==(tw==${T.spoke})) transformed=vec3(0.); } vChart=chart; vCol=aCol; vMat=aMat; vBody=transformed;`);
     s.fragmentShader = put(quiet(s.fragmentShader), 'common', `varying vec2 vChart; varying vec4 vCol,vMat; varying vec3 vBody; varying float vRim; uniform sampler2D tAtlas,tOwn,tSheet,tFlake; uniform float uGlow[7]; uniform vec3 uStripe,uDirt; uniform vec4 uBands,uTail; uniform vec2 uKind;
+${skin ? SKIN(skin.sheets) : ''}
       ${DROPS}
       #define HEIGHT vBody.y
       #define BODY vBody
@@ -32,7 +56,10 @@ export function fileMaterial(color: string, year: number, coat: boolean, l: Live
       .replace('#include <fog_pars_fragment>', '#include <fog_pars_fragment>\n' + ROAD_FN).replace('#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('float roughness = max( material.clearcoatRoughness, 0.045 );', 'float roughness=max(material.clearcoatRoughness,.062);')).replace(/vec3 Fcc = [^;]*;/, 'vec3 Fcc=vec3(coatF(dotNVcc));')
       .replace('#include <color_fragment>', `
         bool outside=gl_FrontFacing||dot(vNormal,vViewPosition)>0.; int tx=int(vMat.w*12.75+.5),gl=int(vMat.z*12.75+.5); bool paint=tx==${T.paint}; float px=max(length(fwidth(vBody)),1e-5);
-        vec3 base=paint?diffuseColor.rgb:vCol.rgb*vCol.rgb; float ro=paint?roughness:vMat.x,me=paint?metalness:vMat.y,coatK=${is(T.paint, T.carbon)}?1.:tx==${T.gloss}?.6:0.,ao=vCol.a,plain=0.,trim=paint?0.:1.; vec2 lean=vec2(0.);
+        vec3 base=paint?diffuseColor.rgb:vCol.rgb*vCol.rgb; float ro=paint?roughness:vMat.x,me=paint?metalness:vMat.y,coatK=${is(T.paint, T.carbon)}?1.:tx==${T.gloss}?.6:0.,ao=vCol.a,plain=0.,trim=paint?0.:1.; vec2 lean=vec2(0.); float road_=0.;
+#ifdef SHEETS
+ if(paint) dress(base,me,ro,coatK,ao,road_);
+#endif
         if(tx==${T.atlas}){ vec4 q=texture2D(tAtlas,vChart); base*=q.rgb; ro=mix(1.,ro,q.a); }
         else if(tx==${T.own}){ vec4 q=texture2D(tOwn,vChart,-.7); if(q.a<.42) discard; base=q.rgb; coatK=.5; }
         else if(tx==${T.sheet}){ vec4 q=texture2D(tSheet,vChart,-.6); if(q.a<.45) discard; base=q.rgb*.86; coatK=.6; }
@@ -45,11 +72,17 @@ export function fileMaterial(color: string, year: number, coat: boolean, l: Live
           if(paint&&uBands.y>0.) base=mix(base,uStripe,clamp((uBands.y-abs(abs(vBody.x)-uBands.x))/px+.5,0.,1.)*step(.5,vBody.y));
         #endif
         float grime=0.; if(vRim<.5&&gl==0&&ao>.25){${GRIME.replace('float grime=', 'grime=')} }
-        base=mix(base,vec3(.082,.074,.064),grime*.85); coatK*=1.-grime; ro=mix(ro,.85,grime); me*=1.-grime; bool shell=paint||tx==${T.carbon}; if(!outside&&shell){ base=vec3(.006); coatK=0.; ro=.9; me=0.; }
+        grime=max(grime,road_); base=mix(base,vec3(.082,.074,.064),grime*.85); coatK*=1.-grime; ro=mix(ro,.85,grime); me*=1.-grime; bool shell=paint||tx==${T.carbon}; if(!outside&&shell){ base=vec3(.006); coatK=0.; ro=.9; me=0.; }
         diffuseColor.rgb=base; diffuseColor.a=1.;`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=ro;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=me;').replace('#include <normal_fragment_begin>', TURN)
       .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n#if defined(USE_CLEARCOAT)&&defined(USE_ENVMAP)\n if(paint&&uKind.x<.5) radiance=vec3(0.); /* the gloss of a solid colour comes from the lacquer alone */\n#endif\n' + ROAD)
       .replace('#include <normal_fragment_maps>', `vec2 led=vec2(0.); float ledFar=1.; bool redLamp=gl==3||gl==4;
+#ifdef SHEETS
+ redLamp=false; // these lamps are modelled: bars and light guides, no pattern of prisms
+#endif
+#ifdef SHEETS
+ if(paint&&vMat.y>.5&&gl_FrontFacing){ vec3 nb=normalize(normal*normalMatrix); vec2 q=(texture2D(tLean,vChart).rg*255.-128.)/127.; q*=abs(q)*LEAN; /* stored as roots, so that small angles have fine steps */ if(vChart.y<ROWS.x){ nb.xz+=q; nb.y=(nb.y<0.?-1.:1.)*sqrt(max(1.-dot(nb.xz,nb.xz),1e-4)); } else if(vChart.y<ROWS.y||vChart.y>ROWS.z&&vChart.x<ROWS.w){ nb.zy+=q; nb.x=(nb.x<0.?-1.:1.)*sqrt(max(1.-dot(nb.zy,nb.zy),1e-4)); } else { nb.xy+=q; nb.z=(nb.z<0.?-1.:1.)*sqrt(max(1.-dot(nb.xy,nb.xy),1e-4)); } normal=normalize(normalMatrix*nb); nonPerturbedNormal=normal; }
+#endif
         if(lean!=vec2(0.)){ vec3 a=dFdx(vViewPosition),b=dFdy(vViewPosition); vec2 c=dFdx(vChart),d=dFdy(vChart); float q=c.x*d.y-c.y*d.x; if(abs(q)>1e-14){ vec3 U=(a*d.y-b*c.y)*sign(q),V=(b*c.x-a*d.x)*sign(q); normal=normalize(normal-(normalize(U+1e-9)*lean.x+normalize(V+1e-9)*lean.y)); } }
 ${RED_LENS}
         #ifndef LITE
@@ -77,5 +110,5 @@ ${LACQUER}
         #endif
         }${SUN_BELOW(false)}`);
   };
-  m.defines = { ...m.defines, ...(coat ? {} : { LITE: 1 }), ...(l.bands.y > 0 ? { LIVERY: 1 } : {}) }; m.customProgramCacheKey = () => 'car-file'; const out = alphaHint(m, '2.0') as typeof m & { glow: number[] }; out.glow = glow.value; return out;
+  m.defines = { ...m.defines, ...(coat ? {} : { LITE: 1 }), ...(l.bands.y > 0 ? { LIVERY: 1 } : {}), ...(skin && { SHEETS: 1 }), ...(skin?.team && { DRESS: 1 }), ...(skin?.team && skin.team.number !== false && { NUMBERS: skin.sheets.numbers.length }) }; m.customProgramCacheKey = () => 'car-file'; const out = alphaHint(m, '2.0') as typeof m & { glow: number[] }; out.glow = glow.value; return out;
 }

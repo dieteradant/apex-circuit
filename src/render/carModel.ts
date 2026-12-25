@@ -26,7 +26,7 @@ export const carMaterials = () => ({
   wheel: partsMaterial(null, true), smear: smearMaterial(), glass: glassMaterial(),
 });
 export type CarMaterials = ReturnType<typeof carMaterials>;
-export interface ModelOptions { color: string; wheel?: number; number?: number; clearcoat?: boolean; shadows?: boolean; stripe?: string; mats?: CarMaterials; /** false: nobody in the car */ driver?: boolean }
+export interface ModelOptions { color: string; wheel?: number; number?: number; clearcoat?: boolean; shadows?: boolean; stripe?: string; mats?: CarMaterials; /** false: nobody in the car */ driver?: boolean; /** race cars from files with sheets: a team's second and third colour, or no dress at all; left out: a team is picked to go with the colour */ dress?: { second: string; third: string; number?: boolean } | 'plain' }
 
 /** Shows the detailed car near the camera, a light one further away and, if there is one, a very light one beyond three times that. What counts is size in the picture, so a long lens keeps the detail. */
 export class CarLod extends THREE.LOD {
